@@ -1,12 +1,13 @@
- ## Consolidate       
- Fix changes to an open project              ]Consolidate project [confirm]
- 
+~~~
+ Command        Description                        Syntax
+ =======        =============================      ==============================================
+ Consolidate    Fix project                        ]Consolidate project [confirm]
+ CreateProject  Create a new project               ]CreateProject folder [space]
+ Erase          Erase items from an open project   ]Erase item[s]
+ Load           Load project for use               ]LoadProject folder [space]
+ Open           Open project for development       ]OpenProject folder [space]
+ Redo           Redo last change ]Undo(ne)         ]Redo item[s]
+ Restore        Bring back items ]Erase(d)         ]Restore item[s]
+ Undo           Undo last saved change             ]Undo item[s]
+~~~
 
- ## CreateProject   shared      Create a new project                        ]CreateProject folder [space]
- Erase           item        Erase items from an open project            ]Erase item[s]
- Methods         shared      Display all methods, types and descriptions ]Methods
- OpenProject     shared      Load project code into ws for development   ]OpenProject folder [space]
- Redo            item        Redo last change ]undone                    ]Redo item[s]
- Restore         item        Bring back items ]erased                    ]Restore item[s]
- Run             project     Experimental or unexposed method            ]Run project args
- Undo            item        Undo last saved change                      ]Undo item[s]
