@@ -1,9 +1,8 @@
-APL Array Notation
-
 APL Array Notation (APLAN) is essentially APL code syntax including
 nested array (or strand) notation but with a relaxation that permits
 unquoted line-ends or diamonds within square brackets thus:
-   [
+
+   [  
      ]
 or
    [⋄]
@@ -42,4 +41,3 @@ Functions in this model:
   reset   - set all OPTIONS to their defaults.
   session - indent, await input, decode, format and output iteratively.
   value   - decode APLAN embedded in a dfn.
-⍝ Phil Last 2017-09-25 12.06
