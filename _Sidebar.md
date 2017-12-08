@@ -1,4 +1,4 @@
-## Acre Commands
+### Acre Commands
 
 [Consolidate](https://github.com/the-carlisle-group/Acre-Desktop/wiki/Quick-Reference#consolidate)
 
