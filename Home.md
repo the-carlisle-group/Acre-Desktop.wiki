@@ -1,1 +1,1 @@
-Welcome to the Acre-Desktop wiki!
+Welcome to the Acre Desktop wiki!
