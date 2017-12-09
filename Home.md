@@ -5,7 +5,7 @@ Download the latest release (under Releases on the Code tab) and install.
 
 Create a project!
 
-Once you start working with Acre Desktop, you will wonder how you lived with out it. 
+Once you start working with Acre Desktop, you will wonder how you lived without it. 
 
 Check out the few pages listed on the right.
 
