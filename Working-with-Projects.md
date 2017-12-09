@@ -60,6 +60,7 @@ c:\APLProjects\APLTeam\LogDog
 c:\APLProjects\APLTeam\Meddy
 ~~~~
 
+In this example, the folder c:\APLProjects maps directly to the root namespace #.
 
 ## Cross Project Calls
 Function in one project can obviously call functions in another project via absolute paths.
