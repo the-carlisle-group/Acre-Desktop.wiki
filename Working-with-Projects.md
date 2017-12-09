@@ -1,5 +1,5 @@
 ## Moving a Project
-To move a projects location in the workspace, edit the acreconfig.txt and change the ProjectSpace parameter.
+To move the location of a project in the workspace, edit the acreconfig.txt and change the ProjectSpace parameter.
 To move a project on the disk, move the folder.
 
 ## Copying a project
@@ -30,14 +30,14 @@ any additional project.
 
 There is not much reason to instantiate projects very deeply in a namespace hierarchy either.
 
-If you only have one project, and it's name is likely to be unique, then it may be instantiated
+If you only have one project, and its name is likely to be unique, then it may be instantiated
 directly under the root. For example:
 
 ~~~
 #.Rumba
 ~~~
 
-If you are likely to have multiple projects, or if your project names are not distintive,
+If you are likely to have multiple projects, or if your project names are not distinctive,
 then it is better to instantiate all of your projects one level down, under a common namespace.
 It is customary to use your company name. For example:
 
@@ -48,7 +48,7 @@ It is customary to use your company name. For example:
 ~~~
 A large company might introduce another level in the hierarchy to organize projects by department.
 
-It is a good idea to organize your projects on disk in they same way; mimic the namespace hierarchy
+It is a good idea to organize your projects on disk in the same way; mimic the namespace hierarchy
 in your folder hierarchy. A typical programmer might work on multiple projects within his company,
 contribute to several open source projects, and use multiple projects from other companies. Thus 
 the folder structure might look like: 
