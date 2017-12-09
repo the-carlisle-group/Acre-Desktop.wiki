@@ -1,11 +1,15 @@
-## Getting Started 
+## Getting Started with Acre Desktop
 
-Download the lastest release from . Read the Read Me document on the Code tab, which serves as an executive summary and q quick start guide. 
+Read the README.md document on the Code tab, which serves as an executive summary and a quick start guide.
+Download the latest release (under Releases on the Code tab) and install.
+
+Create a project!
 
 Once you start working with Acre Desktop, you will wonder how you lived with out it. 
 
+Check out the few pages listed on the right.
 
-Check out the few pages listed on the right. It has taken a lot
+Contribute! Report bugs, give us feedback and ideas for enhancements. 
 
 ## Credits
 Acre Desktop is an open source project funded by The Carlisle Group.
