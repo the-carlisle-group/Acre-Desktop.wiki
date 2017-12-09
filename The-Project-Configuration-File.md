@@ -32,7 +32,8 @@ is equivalent to this:
 
 ## Configuration Parameters
 
-**ProjectName** is the name of the project.
+**ProjectName** is the name of the project. This must be a valid APL name. Generally is should 
+be the same 
 This defaults to the leaf-node name of the project folder. 
 
 **ProjectSpace** defines the target namespace for the project. This defaults to the ProjectName.
