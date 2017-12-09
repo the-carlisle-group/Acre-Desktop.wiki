@@ -32,15 +32,19 @@ is equivalent to this:
 
 ## Configuration Parameters
 
-**ProjectName** defines the name of the project. 
+**ProjectName** is the name of the project.
+This defaults to the leaf-node name of the project folder. 
 
-**ProjectSpace**
+**ProjectSpace** defines the target namespace for the project. This defaults to the ProjectName.
+This parameter is overridden a second argument is supplied by the OpenProject or LoadProject command.
+ 
+**Open** is a list of zero or more additional projects to open. Each item of the list may be a simple
+string containing the project folder, or a list itself of two strings, being the project folder
+and the target namespace.
 
-**Open**
+**Load** is a list of zero or more additional projects to load. The format is the same as for the Open parameter. 
 
-**Load**
-
-**StartUp**
+**StartUp** is an expression to be executed in the project, after all included projects are opened or loaded.
 
 
 
