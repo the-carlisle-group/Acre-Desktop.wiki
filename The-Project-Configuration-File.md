@@ -40,7 +40,7 @@ This parameter is overridden if a second argument is supplied by the OpenProject
  
 **Open** is a list of zero or more additional projects to open. Each item of the list may be a simple
 string containing the project folder, or a list itself of two strings, being the project folder
-and the target namespace. The project folder may be a fully qualified, relative, or 
+and the target namespace. The project folder may be a fully qualified or relative to the main project folder.   
 
 **Load** is a list of zero or more additional projects to load. The format is the same as for the Open parameter. 
 
