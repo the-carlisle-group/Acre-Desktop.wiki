@@ -9,12 +9,12 @@ Alternatively, you can copy the project folder in the operating system. In this 
 to edit the acreconfig.txt if you want to change the change the project name and the project space.
 
 ## Combining Projects
-To combine two or more projects, Oopen all of the desired projects under a single namespace, and then 
+To combine two or more projects, load all of the desired projects under a single namespace, and then 
 create a new project from this namespace:
 ~~~
-]OpenProject c:/project1 #.Combined.Project1
-]OpenProject c:/project2 #.Combined.Project2
-]OpenProject c:/project3 #.Combined.Project3
+]LoadProject c:/project1 #.Combined.Project1
+]LoadProject c:/project2 #.Combined.Project2
+]LoadProject c:/project3 #.Combined.Project3
 ]CreateProject c:/combined #.Combined  
 ~~~
 
@@ -48,7 +48,17 @@ It is a good idea to organize your projects on disk in they same way; mimic the 
 in your folder hierarchy.
 
 ## Cross Project Calls
+Function in one project can obviously call functions in another project via absolute paths.
+Alternatively, and preferably, relative paths may be used. However, using ## one or more times to 
+move up and over in the hierarchy is still awkward and verbose, and somewhat rigid.
 
-## Relocateable
+When one project relies heavily on another, it is better to establish a reference in the main project
+to the sub-project. This is typical with utility projects. For example, if project Rumba relies heavily on project Utilities, then establishing
+
+ 
+
+
+#.Car
+
 
 
