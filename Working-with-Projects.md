@@ -52,13 +52,17 @@ Function in one project can obviously call functions in another project via abso
 Alternatively, and preferably, relative paths may be used. However, using ## one or more times to 
 move up and over in the hierarchy is still awkward and verbose, and somewhat rigid.
 
-When one project relies heavily on another, it is better to establish a reference in the main project
-to the sub-project. This is typical with utility projects. For example, if project Rumba relies heavily on project Utilities, then establishing
+When one project relies heavily on another, it is better to establish a reference in the main project (and in all
+of the main project's sub-spaces) to the sub-project. This is typical with utility projects, where 
+it also convenient to shorten the name of the project when naming the reference 
+For example, if project Rumba relies heavily on project Utilities, then if:
+~~~
+U←#.CarlisleGroup.Utilities
+~~~
+is executed inside every namespace in Rumba, calling a utility function from anywhere in Rumba is a simple as:
 
- 
+~~~
+U.foo
+~~~
 
-
-#.Car
-
-
-
+This puts the full path to the utility project in one and only place in your application.
