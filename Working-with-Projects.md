@@ -1,3 +1,7 @@
+## Moving a Project
+To move a projects location in the workspace, edit the acreconfig.txt and change the ProjectSpace parameter.
+To move a project on the disk, move the folder.
+
 ## Copying a project
 To copy a project, load it and create a new project:
 ~~~
