@@ -45,7 +45,21 @@ It is customary to use your company name. For example:
 A large company might introduce another level in the hierarchy to organize projects by department.
 
 It is a good idea to organize your projects on disk in they same way; mimic the namespace hierarchy
-in your folder hierarchy.
+in your folder hierarchy. A typical programmer might work on multiple projects within his company,
+contribute to several open source projects, and use multiple projects from other companies. Thus 
+the folder structure might look like: 
+
+~~~
+c:\APLProjects
+c:\APLProjects\CarliseGroup\Rumba
+c:\APLProjects\CarlisleGroup\FlipDB
+c:\APLProjects\Dyalog\dfns
+c:\APLProjects\Dyalog\MiServer
+c:\APLProjects\Dyalog\HTTPUtils
+c:\APLProjects\APLTeam\LogDog
+c:\APLProjects\APLTeam\Meddy
+~~~~
+
 
 ## Cross Project Calls
 Function in one project can obviously call functions in another project via absolute paths.
