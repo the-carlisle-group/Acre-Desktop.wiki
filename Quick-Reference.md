@@ -15,7 +15,7 @@
  Undo           Undo last saved change             ]Undo item[s]
 ~~~
 
-##.Configuration Parameters
+## Configuration Parameters
 
 ~~~
 Parameter       Description
