@@ -9,7 +9,7 @@ This may be changed by *editing the project configuration file {projectfolder}/a
 
 ## OpenProject
  
-`OpenProject projectfolder [projectspace] `
+`]Acre.OpenProject projectfolder [projectspace] `
 
 Opens *projectfolder* into the *projectspace*, if provided, else into the projectspace specified in acreconfig.txt file, if provided, else into #.{ProjectName}.
 
@@ -20,9 +20,11 @@ If the target projectspace is the root, #, the workspace is effectively cleared 
 Each path segment of the projectspace will be created if necessary.
 A project may not be opened underneath another project. 
 
+A project is closed by expunging its projectspace, or by opening another project into the same target space.
+
 ## LoadProject
 
-`LoadProject projectfolder [projectspace]`
+`]Acre.LoadProject projectfolder [projectspace]`
 
 Loads *projectfolder* into the *projectspace*, if provided, else into the projectspace specified in acreconfig.txt file, if provided, else into #.{ProjectName}.
 
@@ -45,4 +47,13 @@ Acre Desktop.
 
 ## Projects
 
+`]Acre.Projects`
+
+List open projects. Acre displays the project name, the project folder, and the project namespace. 
+
 ## Stats
+
+`]Stats projectname`
+
+Display project statistics.
+
