@@ -22,11 +22,16 @@ create a new project from this namespace:
 ]CreateProject c:/combined #.Combined  
 ~~~
 
+## Moving or Copying Items 
+A single item or an entire tree of items may be moved or copied, within or between projects, 
+by using the operating system to copy or move the desired files or folders. You may also 
+want to rename the files or folders.
+
 ## Organizing Projects
-A project may be instantiated (opened or loaded) in any namespace, at any depth, including the root namespace, #.
-However, no project may be instantiated under another project. This means that in practice,
+A project may be opened or loaded into any namespace, at any depth, including the root namespace, #.
+However, no project may be opened under another project. This means that in practice,
 one should avoid root projects, as a root project precludes opening
-any additional project.
+any additional project. This restriction applies only to OpenProject, and not to LoadProject.
 
 There is not much reason to instantiate projects very deeply in a namespace hierarchy either.
 
