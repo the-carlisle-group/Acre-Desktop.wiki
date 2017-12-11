@@ -12,6 +12,6 @@ Each one of these item types, with the exception of variables, is stored in a te
 
 Variables are a special case. Acre Desktop introduces APLAN (APL Array Notation) to define arrays in code, similar to JSON, and :Array to facilitate storing APLAN in text files, distinguishing arrays from functions. 
 
-** More to come ...**
+**More to come ...**
 
    
