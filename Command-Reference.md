@@ -1,15 +1,39 @@
 ## CreateProject
 
-Syntax: `CreateProject *projectfolder* projectspace `
+`CreateProject projectfolder projectspace `
 
-projectfolder must not exist.
+Creates a new project *projectfolder* with source code in *projectspace*.  
+The project folder must not exist. If you want to override an existing project folder, you must first delete it in the operating system. The project name is automatically specified as the leaf-node name of the project folder. 
+This may be changed by *editing the project configuration file {projectfolder}/acreconfig.txt.
+
 
 ## OpenProject
+ 
+`OpenProject projectfolder [projectspace] `
 
-Syntax: `OpenProject projectfolder [projectspace] `
+Opens *projectfolder* into the *projectspace*, if provided, else into the projectspace specified in acreconfig.txt file, if provided, else into #.{ProjectName}.
 
+*Opening* a project is distinguished from *loading* a project. Opening a project instantiates the code in the workspace for development. Acre Desktop monitors all changes made in the APL session to the code in the project. Loading a project instantiates the code in the workspace, but Acre does not monitor it.
+
+If the target projectspace already exists, it is completely overwritten. 
+If the target projectspace is the root, #, the workspace is effectively cleared before instantiating the project code.
+Each path segment of the projectspace will be created if necessary.
+A project may not be opened underneath another project. 
 
 ## LoadProject
+
+`LoadProject projectfolder [projectspace]`
+
+Loads *projectfolder* into the *projectspace*, if provided, else into the projectspace specified in acreconfig.txt file, if provided, else into #.{ProjectName}.
+
+*Opening* a project is distinguished from *loading* a project. Opening a project instantiates the code in the workspace for development. Acre Desktop monitors all changes made in the APL session to the code in the project. Loading a project instantiates the code in the workspace, but Acre does not monitor it.
+
+If the target projectspace already exists, it is completely overwritten. 
+If the target projectspace is the root, #, the workspace is effectively cleared before instantiating the project code.
+Each path segment of the projectspace will be created if necessary.
+
+LoadProject is identical to OpenProject, with the exception that a project may be loaded anywhere, and is NOT subject to the restriction that it may not be opened underneath another project. In addition, a loaded project is not monitored by
+Acre Desktop. 
 
 ## Erase
 
