@@ -1,6 +1,6 @@
 ## CreateProject
 
-`CreateProject projectfolder projectspace `
+`]Acre.CreateProject projectfolder projectspace `
 
 Creates a new project *projectfolder* with source code in *projectspace*.  
 The project folder must not exist. If you want to override an existing project folder, you must first delete it in the operating system. The project name is automatically specified as the leaf-node name of the project folder. 
