@@ -39,11 +39,28 @@ Acre Desktop.
 
 ## Erase
 
+`]Acre.Erase items`
+
+Erase one or more items.  
+
 ## Restore
+
+`]Acre.Restore items`
+
+Restore one or more deleted item, subject to local change history.
 
 ## Undo
 
+`]Acre.Undo items`
+
+Undo most recent change to one or more items. Subject to local change history.
+
 ## Redo
+
+`]Acre.Redo itmes`
+
+Redo the most recent undo. 
+
 
 ## Projects
 
