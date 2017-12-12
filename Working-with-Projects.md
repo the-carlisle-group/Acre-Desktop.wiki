@@ -1,3 +1,12 @@
+## Creating a Project
+Use the `]acre.CreateProject` command to create a new project.
+
+It is also possible to create a project from scratch in the operating system by creating a new folder for the project,
+and putting in either a sub folder named *APLSource* or a text file named acreconfig.txt. The existence of either one of these items in a folder indicates to Acre Desktop that the folder is an Acre project folder. Both the APLSource sub folder and the configuration file may be empty.    
+
+## Deleting a Project
+To delete a project, delete the project folder in the operating system.
+
 ## Moving a Project
 To move the location of a project in the workspace, edit the acreconfig.txt and change the ProjectSpace parameter.
 To move a project on the disk, move the folder.
