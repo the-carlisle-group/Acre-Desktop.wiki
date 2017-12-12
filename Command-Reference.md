@@ -6,6 +6,8 @@ Creates a new project *projectfolder* with source code in *projectspace*.
 The project folder must not exist. If you want to override an existing project folder, you must first delete it in the operating system. The project name is automatically specified as the leaf-node name of the project folder. 
 This may be changed by *editing the project configuration file {projectfolder}/acreconfig.txt.
 
+It is also possible to create a project from scratch in the operating system by creating a new folder for the project,
+and putting in either a sub folder named *APLSource* or a text file named acreconfig.txt. The existence of either one of these items in a folder indicates to Acre Desktop that the folder is an Acre project folder. Both the APLSource sub folder and the configuration file may be empty.    
 
 ## OpenProject
  
