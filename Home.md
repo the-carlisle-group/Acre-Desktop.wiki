@@ -1,7 +1,7 @@
 ## Getting Started with Acre Desktop
 
 Read the [README.md](https://github.com/the-carlisle-group/Acre-Desktop/blob/master/README.md) document on the Code tab, which serves as an executive summary and a quick start guide.
-[Download](https://github.com/the-carlisle-group/Acre-Desktop/releases/download/latest/acre.zip) the latest release (under Releases on the Code tab) and install.
+[Download](https://github.com/the-carlisle-group/Acre-Desktop/releases/latest) the latest release (under Releases on the Code tab) and install.
 
 Create a project!
 
