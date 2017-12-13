@@ -32,8 +32,7 @@ is equivalent to this:
 
 ## Configuration Parameters
 
-**ProjectSpace** is the fully qualified path of the namespace for the project. This defaults to #.{ProjectName}.
-This parameter is overridden if a second argument is supplied by the OpenProject or LoadProject command.
+**ProjectSpace** is the fully qualified path of the namespace for the project. This defaults to a root level namespace named after the last node name of the project folder. This parameter is overridden if a second argument is supplied by the OpenProject or LoadProject command.
  
 **Open** is a list of zero or more additional projects to open. Each item of the list may be a simple
 string containing the project folder, or a list itself of two strings, being the project folder
