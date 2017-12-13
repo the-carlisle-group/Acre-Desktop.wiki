@@ -10,9 +10,9 @@
  Stats          Display project statistics         ]Stats space
  Changes        List recent changes                ]Changes (space|Item)
  PurgeHistory   Purge change history               ]PurgeHistory (folder|space)
- Undo           Undo last saved change             ]Undo item[s]
- Redo           Redo last change ]Undo(ne)         ]Redo item[s]
- Erase          Erase items from a project         ]Erase item[s]
+ Undo           Undo last saved change             ]Undo item
+ Redo           Redo last change ]Undo(ne)         ]Redo item
+ Erase          Erase items from a project         ]Erase (namespace|item[s])
  Restore        Bring back items ]Erase(d)         ]Restore item[s]
 ~~~
 
