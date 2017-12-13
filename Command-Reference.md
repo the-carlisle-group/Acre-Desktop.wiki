@@ -70,7 +70,7 @@ List open projects. Acre displays the project name, the project folder, and the 
 
 ## Stats
 
-`]Stats projectname`
+`]Stats projectspace`
 
 Display project statistics.
 
