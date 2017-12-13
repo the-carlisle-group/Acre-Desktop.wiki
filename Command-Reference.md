@@ -37,31 +37,6 @@ Each path segment of the projectspace will be created if necessary.
 LoadProject is identical to OpenProject, with the exception that a project may be loaded anywhere, and is NOT subject to the restriction that it may not be opened underneath another project. In addition, a loaded project is not monitored by
 Acre Desktop. 
 
-## Erase
-
-`]Acre.Erase items`
-
-Erase one or more items.  
-
-## Restore
-
-`]Acre.Restore items`
-
-Restore one or more deleted item, subject to local change history.
-
-## Undo
-
-`]Acre.Undo items`
-
-Undo most recent change to one or more items. Subject to local change history.
-
-## Redo
-
-`]Acre.Redo itmes`
-
-Redo the most recent undo. 
-
-
 ## Projects
 
 `]Acre.Projects`
@@ -74,3 +49,38 @@ List open projects. Acre displays the project name, the project folder, and the 
 
 Display project statistics.
 
+## Changes
+
+`]Changes (projectspace|Item)`
+
+Display recent changes to project or to specific item.
+
+## PurgeHistory
+
+`]PurgeHistory (projectfolder|projectspace)`
+
+Purge change history for a project.
+
+## Undo
+
+`]Acre.Undo item`
+
+Undo most recent change to an item. Subject to local change history.
+
+## Redo
+
+`]Acre.Redo item`
+
+Redo the most recent undo. 
+
+## Erase
+
+`]Acre.Erase (namespace|item[s])`
+
+Erase one or more items.  
+
+## Restore
+
+`]Acre.Restore item`
+
+Restore deleted item subject to local change history.
