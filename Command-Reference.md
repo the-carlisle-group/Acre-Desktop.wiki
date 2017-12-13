@@ -41,19 +41,19 @@ Acre Desktop.
 
 `]Acre.Projects`
 
-List open projects. Acre displays the project name, the project folder, and the project namespace. 
+List open projects. Acre displays the project folder, the project namespace, and possibly other useful information for each project.
 
 ## Stats
 
 `]Stats projectspace`
 
-Display project statistics.
+Display detailed project statistics, including number of functions, variables, etc.
 
 ## Changes
 
-`]Changes (projectspace|Item)`
+`]Changes (projectspace|item)`
 
-Display recent changes to project or to specific item.
+Display recent changes to project or to specific item. If a project space is provided, a list of recent changed items names is displayed. If a specific item is provided, a list of the recent source code is displayed.
 
 ## PurgeHistory
 
