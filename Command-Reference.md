@@ -3,8 +3,7 @@
 `]Acre.CreateProject projectfolder projectspace `
 
 Creates a new project *projectfolder* with source code in *projectspace*.  
-The project folder must not exist. If you want to override an existing project folder, you must first delete it in the operating system. The project name is automatically specified as the leaf-node name of the project folder. 
-This may be changed by *editing the project configuration file {projectfolder}/acreconfig.txt.
+The project folder must not exist. If you want to override an existing project folder, you must first delete it in the operating system. 
 
 The minimum requirement for a folder to be considered a project folder is the existence of a sub folder named *APLSource* or a text file named acreconfig.txt. It is thus very easy to create a project by hand in the operating system.    
 
@@ -12,7 +11,7 @@ The minimum requirement for a folder to be considered a project folder is the ex
  
 `]Acre.OpenProject projectfolder [projectspace] `
 
-Opens *projectfolder* into the *projectspace*, if provided, else into the projectspace specified in acreconfig.txt file, if provided, else into #.{ProjectName}.
+Opens *projectfolder* into the *projectspace*, if provided, else into the projectspace specified in acreconfig.txt file, if provided, else into a root level namespace named after last node name of the project folder.
 
 *Opening* a project is distinguished from *loading* a project. Opening a project instantiates the code in the workspace for development. Acre Desktop monitors all changes made in the APL session to the code in the project. Loading a project instantiates the code in the workspace, but Acre does not monitor it.
 
@@ -27,7 +26,7 @@ A project is closed by expunging its projectspace, or by opening another project
 
 `]Acre.LoadProject projectfolder [projectspace]`
 
-Loads *projectfolder* into the *projectspace*, if provided, else into the projectspace specified in acreconfig.txt file, if provided, else into #.{ProjectName}.
+Loads *projectfolder* into the *projectspace*, if provided, else into the projectspace specified in acreconfig.txt file, if provided, else into a root level namespace named after last node name of the project folder.
 
 *Opening* a project is distinguished from *loading* a project. Opening a project instantiates the code in the workspace for development. Acre Desktop monitors all changes made in the APL session to the code in the project. Loading a project instantiates the code in the workspace, but Acre does not monitor it.
 
