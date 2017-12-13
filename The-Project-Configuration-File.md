@@ -32,9 +32,6 @@ is equivalent to this:
 
 ## Configuration Parameters
 
-**ProjectName** is the name of the project. This must be a valid APL name.
-This defaults to the leaf-node name of the project folder. 
-
 **ProjectSpace** is the fully qualified path of the namespace for the project. This defaults to #.{ProjectName}.
 This parameter is overridden if a second argument is supplied by the OpenProject or LoadProject command.
  
