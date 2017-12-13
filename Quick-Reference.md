@@ -4,16 +4,17 @@
  Command        Description                        Syntax
  =======        =============================      ==============================================
  CreateProject  Create a new project               ]CreateProject folder space
- Erase          Erase items from a project         ]Erase item[s]
- Load           Load project for use               ]LoadProject folder [space]
- Open           Open project for development       ]OpenProject folder [space]
+ OpenProject    Open project for development       ]OpenProject folder [space]
+ LoadProject    Load project for use               ]LoadProject folder [space]
  Projects       List projects                      ]Projects
- Redo           Redo last change ]Undo(ne)         ]Redo item[s]
- Restore        Bring back items ]Erase(d)         ]Restore item[s]
  Stats          Display project statistics         ]Stats space
+ Changes        List recent changes                ]Changes (space|Item)
+ PurgeHistory   Purge change history               ]PurgeHistory (folder|space)
  Undo           Undo last saved change             ]Undo item[s]
+ Redo           Redo last change ]Undo(ne)         ]Redo item[s]
+ Erase          Erase items from a project         ]Erase item[s]
+ Restore        Bring back items ]Erase(d)         ]Restore item[s]
 ~~~
-
 
 ## Configuration Parameters
 
