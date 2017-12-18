@@ -4,7 +4,7 @@ _This page is a proposal. Nothing is implemented. It is here to support discussi
  
 Every item in a project has a file name associated with it. 
 APL is case sensitive. Some operating systems, like Windows and Mac OS, are not. This presents a problem. 
-Acre Desktop solves this by inserting a case code between the file name and the extension. 
+Acre Desktop solves this by inserting a **case code** between the file name and the extension. 
 Consider the four functions getdata, getData, GetData, and GetData. These are named as: 
 
 ~~~
@@ -34,7 +34,7 @@ Regardless of any inconsistency, Acre Desktop fixes the item in the workspace if
 ## Computing the Case Code
 The case code is computed with:
 ~~~
-            f←{2⊥⍵=819⌶
+            f←{2⊥⍵≠819⌶⍵}
             f¨'getdata' 'getData'  'GetData'  'GetDATA'
       0 8 72 79
 ~~~
