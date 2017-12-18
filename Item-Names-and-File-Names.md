@@ -1,6 +1,6 @@
 _This page is a proposal. Nothing is implemented. It is here to support discussion over on the issues tab._
 
-# Item names and File Names
+# Item Names and File Names
  
 Every item in a project has a file name associated with it. 
 APL is case sensitive. Some operating systems, like Windows and Mac OS, are not. This presents a problem. 
@@ -38,7 +38,7 @@ The case code is computed with:
             f¨'getdata' 'getData'  'GetData'  'GetDATA'
       0 8 72 79
 ~~~
-## Caseless Projects.
+## Caseless Projects
 If a project has no case name conflicts, and none are expected to arise, the project may be created as a caseless project.  In a caseless project, Acre Desktop dispenses with the case code, and does not allow “duplicate” names.  Furthermore, no effort is made to preserve case of file or folder names; it is expected that the operating system does this. The case code schema is designed to gracefully disappear for projects where it is not needed, or for use on operating systems that are case sensitive.
 
 With caseless projects, a slightly different, simpler set of rules applies for inconsistent names:
