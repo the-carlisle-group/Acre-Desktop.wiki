@@ -43,8 +43,8 @@ If a project has no case name conflicts, and none are expected to arise, the pro
 
 With caseless projects, a slightly different, simpler set of rules applies for inconsistent names:
 
-1. The internal and external names loosely match. It is assumed that the external name's case has been lost by the operating system or third party software. Acre Desktop rewrites the external name. A light warning message is issued on opening the project, displaying the specific renamed item.
+1. **The internal and external names loosely match.** It is assumed that the external name's case has been lost by the operating system or third party software. Acre Desktop rewrites the external name. A light warning message is issued on opening the project, displaying the specific renamed item.
 
-2. The internal and external names do not loosely match. It is assumed that something is fundamentally wrong with the item. A strongly worded warning message is displayed in the session, displaying the specific items.  The programmer is urged to take immediate action to resolve the conflict manually by editing or renaming the offending files.
+2. **The internal and external names do not loosely match.** It is assumed that something is fundamentally wrong with the item. A strongly worded warning message is displayed in the session, displaying the specific items.  The programmer is urged to take immediate action to resolve the conflict manually by editing or renaming the offending files.
 
   
