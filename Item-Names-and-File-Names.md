@@ -4,6 +4,7 @@ _This page is a proposal. Nothing is implemented. It is here to support discussi
  
 Every item in a project has a file name associated with it. 
 APL is case sensitive. Some operating systems, like Windows and Mac OS, are not. This presents a problem. 
+
 Acre Desktop solves this by inserting a **case code** between the file name and the extension. 
 Consider the four functions getdata, getData, GetData, and GetDATA. These are named as: 
 
@@ -38,13 +39,22 @@ The case code is computed with:
             f¨'getdata' 'getData'  'GetData'  'GetDATA'
       0 8 72 79
 ~~~
-## Caseless Projects
-If a project has no case name conflicts, and none are expected to arise, the project may be created as a **caseless** project.  In a caseless project, Acre Desktop dispenses with the case code, and does not allow “duplicate” names.  Furthermore, no effort is made to preserve case for namespaces (folder names), or for items that do not have internal names like arrays. The case code schema is designed to gracefully disappear for projects where it is not needed, or for use on operating systems that are case sensitive.
+## The CaseCode Configuration Parameter
+The use of case codes in file names is controlled by the CaseCode configuration parameter in the project's configuration file. If CaseCode is 1, the default, case codes are inserted and enforced in file names. If CaseCode is 0, case codes are not used. The CaseCode parameter may be explicitly set when creating a project by supplying a 3rd argument:
 
-With caseless projects, a slightly different, simpler set of rules applies for inconsistent names:
+~~~
+      CreateProject ProjectFolder ProjectSpace [CaseCode]  
+~~~
+
+If a potential project has no case name conflicts, and none are expected to arise, it may be appropriate set the CaseCode to 0.  When the CaseCode is 0, Acre Desktop dispenses with the case code in the file, and does not allow “duplicate” names.  Furthermore, no effort is made to preserve case for namespaces (folder names), or for items that do not have internal names like arrays. The case code schema is designed to gracefully disappear for projects where it is not needed, or for use on operating systems that are case sensitive.
+
+When the CaseCode is 0, a slightly different, simpler set of rules applies for inconsistent names:
 
 1. **The internal and external names loosely match.** It is assumed that the external name's case has been lost by the operating system or third party software. Acre Desktop rewrites the external name. A light warning message is issued on opening the project, displaying the specific renamed item.
 
 2. **The internal and external names do not loosely match.** It is assumed that something is fundamentally wrong with the item. A strongly worded warning message is displayed in the session, displaying the specific items.  The programmer is urged to take immediate action to resolve the conflict manually by editing or renaming the offending files.
 
-  
+In general, the CaseCode parameter is set once when the project is created and not changed. However, it may be changed, and AcreDesktop does nothing special; it simply applies the rules above. Thus, if an existing project's CaseCode property is changed from 0 o 1, then upon opening, Acre will rename every file and folder in the project, inserting the case code. Conversely if the CaseCode parameter is changed from 1 to 0, then upon opening, Acre Desktop will warn that every single file has a name that does not match the internal item name, and that action should be taken to correct this.
+
+The appropriate way change the CaseCode property of a project is to _load_ the project and then create a new project.
+   
