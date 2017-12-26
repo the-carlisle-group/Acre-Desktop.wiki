@@ -6,13 +6,15 @@ Every item in a project has a file name associated with it.
 APL is case sensitive. Some operating systems, like Windows and Mac OS, are not. This presents a problem. 
 
 Acre Desktop solves this by inserting a **case code** between the file name and the extension. 
-Consider the four functions getdata, getData, GetData, and GetDATA. These are named as: 
+Consider the six functions getdata, GetData, getData, GetData, GetDATA, and GETDATA. These are named as: 
 
 ~~~
-getdata.0.function
-getData.8.function
-GetData.72.function
-GetDATA.79.function
+getdata-0.function
+Getdata-1.function
+getData-8.function
+GetData-9.function
+GetDATA-79.function
+GETDATA-7f.function
 ~~~
 
 The case code serves two separate but related purposes; it guarantees a unique file name, and it encodes the casing of the item name.  If the file casing should ever be lost due to the operating system or some ill-behaved third party software, Acre will know about it and can restore the casing.
@@ -35,10 +37,19 @@ Regardless of any inconsistency, Acre Desktop fixes the item in the workspace ac
 ## Computing the Case Code
 The case code is computed with:
 ~~~
-            f←{2⊥⍵≠819⌶⍵}
-            f¨'getdata' 'getData'  'GetData'  'GetDATA'
-      0 8 72 79
+      f←{
+            b←{(~∧\⍵=0)/⍵}⌽⍵≠819⌶⍵
+            n←1⌈⌈(≢b)÷4
+            r←(n,4)⍴(-n×4)↑b
+            l←⍉(4/2)⊤⍳16
+            '0123456789abcdef'[l⍳r]
+         }  
+
+
+      f¨'getdata' 'Getdata' 'getData' 'GetData' 'GetDATA' 'GETDATA' 
+0  1  8  9  79  7f
 ~~~
+
 ## The CaseCode Configuration Parameter
 The use of case codes in file names is controlled by the CaseCode configuration parameter in the project's configuration file. If CaseCode is 1, the default, case codes are inserted and enforced in file names. If CaseCode is 0, case codes are not used. The CaseCode parameter may be explicitly set when creating a project by supplying a 3rd argument:
 
