@@ -1,5 +1,3 @@
-_This page is a proposal. Nothing is implemented. It is here to support discussion over on the issues tab._
-
 # Item Names and File Names
  
 Every item in a project has a file name associated with it. 
