@@ -70,5 +70,5 @@ When the CaseCode is set to 0, a slightly different, simpler set of rules applie
 
 In general, the CaseCode parameter is set once when the project is created and not changed. However, nothing prevents it from being changed, and AcreDesktop does nothing special; it simply applies the rules above. Thus, if an existing project's CaseCode property is changed from 0 o 1, then upon opening, Acre will rename every file and folder in the project, inserting the case code. Conversely if the CaseCode parameter is changed from 1 to 0, then upon opening, Acre Desktop will warn that every single file has a name that does not match the internal item name, and that action should be taken to correct this.
 
-The appropriate way change the CaseCode property of a project is to open or load the project and then create a new project.
+The appropriate way to change the CaseCode property of a project is to open or load the project and then create a new project.
    
