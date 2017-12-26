@@ -1,5 +1,3 @@
-# Item Names and File Names
- 
 Every item in a project has a file name associated with it. 
 APL is case sensitive. Some operating systems, like Windows and Mac OS, are not. This presents a problem. 
 
