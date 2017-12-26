@@ -35,7 +35,7 @@ It is assumed that something is fundamentally wrong with the item. A strongly wo
 Regardless of any inconsistency, Acre Desktop fixes the item in the workspace according to the internal name if possible. 
 
 ## Computing the Case Code
-The case code is computed with:
+The case code is computed by taking the base 16 representation of the base 2 number indicated by flagging uppercase letters in reverse order:
 ~~~
       f←{
             b←{(~∧\⍵=0)/⍵}⌽⍵≠819⌶⍵
@@ -49,6 +49,9 @@ The case code is computed with:
       f¨'getdata' 'Getdata' 'getData' 'GetData' 'GetDATA' 'GETDATA' 
 0  1  8  9  79  7f
 ~~~
+This technique has several useful properties. An all-lowercase name has a case code of 0. A name with one and only one uppercase letter in the first position has a case code of 1. Pascal cased names tend to be relatively low numbers. Finally, there is no limit on the length of the name. 
+
+
 
 ## The CaseCode Configuration Parameter
 The use of case codes in file names is controlled by the CaseCode configuration parameter in the project's configuration file. If CaseCode is 1, the default, case codes are inserted and enforced in file names. If CaseCode is 0, case codes are not used. The CaseCode parameter may be explicitly set when creating a project by supplying a 3rd argument:
