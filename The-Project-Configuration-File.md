@@ -41,3 +41,6 @@ and the target namespace. The project folder may be a fully qualified or relativ
 **Load** is a list of zero or more additional projects to load. The format is the same as for the Open parameter. 
 
 **StartUp** is an expression to be executed in the project namespace, after all included projects are opened or loaded.
+
+**CaseCode** is a boolean flag indicating whether or not Acre Desktop should use case-codes when creating file names.
+The default value is 1. 
