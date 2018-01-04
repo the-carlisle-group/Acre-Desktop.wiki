@@ -1,17 +1,23 @@
-Acre Desktop stores every APL item in the project in its own text file with a .dyalog extension. 
-APL item types are:
+Acre Desktop stores every APL item in the project in its own text file. 
+Acre Desktop classifies items as:
 
-* Variables
-* Functions
-* Operators
-* Classes
-* Interfaces
-* Namespace Scripts
+* Array
+* Function
+* Operator
+* Class
+* Interface
+* Script
 
-Each one of these item types, with the exception of variables, is stored in a text file exactly as one would type it into the APL session editor, and is thus fixed in the workspace with ⎕FX or ⎕FIX. There is no metadata stored in the text file. It is easy to create new items in your project in the operating system by just creating a text file and typing in a function definition.
+and uses these as file name extensions for identification. Thus the type of an item is known from simply examining the file name extension. 
 
-Variables are a special case. Acre Desktop introduces APLAN (APL Array Notation) to define arrays in code, similar to JSON, and :Array to facilitate storing APLAN in text files, distinguishing arrays from functions. 
+Each one of these item types, with the exception of array, is stored in a text file exactly as one would type it into the APL session editor, and is thus fixed in the workspace with ⎕FX or ⎕FIX. There is no metadata stored in the text file. It is easy to create new items in your project in the operating system by just creating a text file and typing in a function definition.
 
-**More to come ...**
+Arrays are a special case. Acre Desktop introduces APLAN (APL Array Notation) to define arrays in code, similar to JSON.
+
+In addition, Acre Desktop defines a few additional extensions for special cases for commonly occurring array types:
+
+* charlist
+* charmat
+
 
    
