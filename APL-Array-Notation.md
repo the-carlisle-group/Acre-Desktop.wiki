@@ -1,3 +1,6 @@
+
+_Just noodling around here - based on Phil's comments about rank and depth_
+
 APL array notation (APLAN) provides a way to serialize APL arrays into text files. In addition,
 it provides an easy way to write APL arrays by hand.
 
