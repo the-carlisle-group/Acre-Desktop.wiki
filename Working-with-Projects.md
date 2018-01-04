@@ -19,7 +19,7 @@ To copy a project, load it and create a new project:
 ~~~
 
 Alternatively, you can copy the project folder in the operating system. In this case you will need
-to edit the acreconfig.txt if you want to change the change the project name and the project space.
+to edit the acreconfig.txt if you want to change the change the project space.
 
 ## Combining Projects
 To combine two or more projects, load all of the desired projects under a single namespace, and then 
