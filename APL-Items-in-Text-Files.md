@@ -22,4 +22,9 @@ In addition, Acre Desktop defines two additional extensions for commonly occurri
 
 No notation or special syntax is used for these. These are just text files where where each line
 is either an item in a vector, or a row in a matrix.
-   
+
+## Resolving Inconsistent Extension and Content
+Acre Desktop will attempt to fix the item in the file according to the extension. It is possible that this will work even if the extension does not correspond to the content. If the fixed item does not correspond with the extension, Acre Desktop prints a warning in the session.
+
+If Acre Desktop cannot fix the item, a warning is printed in the session.
+    
