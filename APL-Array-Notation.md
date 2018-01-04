@@ -1,8 +1,62 @@
 
 _Just noodling around here - based on Phil's comments about rank and depth_
 
-APL array notation (APLAN) provides a way to serialize APL arrays into text files. In addition,
-it provides an easy way to write APL arrays by hand.
+APL array notation (APLAN) provides a way to serialize APL arrays into text files.
+
+APLAN extends standard APL notation by allowing matching parentheses and brackets to spread over multiple lines, and imbues these previously invalid structures with meaning. A line break or diamond between matching parentheses separates items in a vector (can we say "separates major cells in a rank 1 array?" Same thing?). Consider a nested vector in conventional notation:
+
+~~~
+      (1 2 3) (4 5) (6 7 8 9)
+~~~
+
+This may be written in APLAN as:
+
+~~~
+      ( 1 2 3
+        4 5
+        6 7 8 9)
+~~~ 
+
+The line breaks may be thought of as inserting closing and opening parentheses. 
+
+A line break or diamond between matching brackets separates major cells in a rank 2 or greater array.
+Thus a 4 by 7 character matrix may be written as:
+
+~~~
+      [
+        'Phil'
+        'Paul'
+        'Kai'
+        'Norbert'
+      ]
+~~~ 
+
+These two concepts may be combined. Consider a vector of matrices: 
+
+~~~
+( 
+  [1 2
+   3 4]
+  [5 6
+   7 8]
+  [9 10 
+   11 12] 
+)  
+~~~
+
+Or a matrix 
+
+~~~
+[
+  ('Paul'
+   'Florida'
+  )
+  (
+  
+)
+]
+~~~
+
 
 Standard APL syntax is also APLAN. Thus a simple vector:
 
