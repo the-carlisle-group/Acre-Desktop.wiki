@@ -44,3 +44,4 @@ and the target namespace. The project folder may be a fully qualified or relativ
 
 **CaseCode** is a boolean flag indicating whether or not Acre Desktop should use case-codes when creating file names.
 The default value is 1. 
+See [Item Names and File Names](https://github.com/the-carlisle-group/Acre-Desktop/wiki/Item-Names-and-File-Names) for details.
