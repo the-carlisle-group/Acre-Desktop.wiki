@@ -3,7 +3,10 @@ _Just noodling around here - based on Phil's comments about rank and depth_
 
 APL array notation (APLAN) provides a way to serialize APL arrays into text files.
 
-APLAN extends standard APL notation by allowing matching parentheses and brackets to spread over multiple lines, and imbues these previously invalid structures with meaning. A line break or diamond between matching parentheses separates items in a vector (can we say "separates major cells in a rank 1 array?" Same thing?). Consider a nested vector in conventional notation:
+APLAN extends standard APL notation by allowing matching parentheses and brackets to spread over multiple lines, imbuing these previously invalid structures with meaning. 
+
+An opening parenthesis signals an increase in depth. A line break or diamond between matching parentheses separates items in a vector (can we say "separates major cells in a rank 1 array?" Same thing?). Consider a nested vector in conventional,
+single-line, notation:
 
 ~~~
       (1 2 3) (4 5) (6 7 8 9)
@@ -19,7 +22,7 @@ This may be written in APLAN as:
 
 The line breaks may be thought of as inserting closing and opening parentheses. 
 
-A line break or diamond between matching brackets separates major cells in a rank 2 or greater array.
+An opening bracket indicates an increase in rank. A line break or diamond between matching brackets separates major cells in.
 Thus a 4 by 7 character matrix may be written as:
 
 ~~~
