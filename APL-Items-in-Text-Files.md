@@ -1,12 +1,12 @@
 Acre Desktop stores every APL item in the project in its own text file. 
 Acre Desktop classifies items as:
 
-* Array
-* Function
-* Operator
-* Class
-* Interface
-* Script
+* array
+* function
+* operator
+* class
+* interface
+* script
 
 and uses these as file name extensions for identification. Thus the type of an item is known from simply examining the file name extension. 
 
