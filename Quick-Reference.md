@@ -25,6 +25,7 @@ ProjectSpace    The namespace for the project.
 Open            A list of additional projects to open.
 Load            A list of additional projects to load.
 Startup         An expression to execute on open or load.
+CaseCode        Use case codes (1) or not (0).
 ~~~
 
   
