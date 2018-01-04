@@ -12,12 +12,14 @@ and uses these as file name extensions for identification. Thus the type of an i
 
 Each one of these item types, with the exception of array, is stored in a text file exactly as one would type it into the APL session editor, and is thus fixed in the workspace with ⎕FX or ⎕FIX. There is no metadata stored in the text file. It is easy to create new items in your project in the operating system by just creating a text file and typing in a function definition.
 
-Arrays are a special case. Acre Desktop introduces APLAN (APL Array Notation) to define arrays in code, similar to JSON.
+Arrays are a special case. Acre Desktop introduces 
+APLAN ([APL Array Notation](https://github.com/the-carlisle-group/Acre-Desktop/wiki/APL-Array-Notation)) to define arrays in code, similar to JSON. The APL programmer is free to remain blissfully unaware of APLAN, and let ACRE Desktop read and write arrays.
 
-In addition, Acre Desktop defines a few additional extensions for special cases for commonly occurring array types:
+In addition, Acre Desktop defines two additional extensions for commonly occurring array types:
 
-* charlist
-* charmat
+* charlist - for a vector of simple character vectors
+* charmat - for a simple character matrix
 
-
+No notation or special syntax is used for these. These are just text files where where each line
+is either an item in a vector, or a row in a matrix.
    
