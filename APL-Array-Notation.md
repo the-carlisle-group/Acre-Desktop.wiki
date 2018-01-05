@@ -21,12 +21,22 @@ or explicitly by matching parentheses broken over multiple lines:
 Each line break inside matching parenthesis separates the items of the array. This may be thought of as strand
 notation over multiple lines, where each line break is a pair of closing and opening parentheses. 
 
-Matrices, or arrays of rank 2, must be defined explicitly by matching brackets broken over two or more lines:
+Matrices, or arrays of rank 2, must be defined explicitly by matching brackets broken over two or more lines.
+A 2 by 3 numeric matrix is:
 
 ~~~
 [ 1 2 
   3 4
   5 6 ]  
+~~~
+
+And a 3 by 7 character matrix is:
+
+~~~
+[ 'Paul'
+  'Kai'
+  'Norbert'
+]
 ~~~
 
 Each line break inside matching brackets separates the rows of the matrix. 
