@@ -40,13 +40,39 @@ A rank n array starts with n-1 open brackets, and ends with n-1 closing brackets
 with zero brackets.
 
 Brackets indicate an increase in rank, parentheses generally an increase in depth, and can be combined
-to represent any array:
+to represent any array. Consider the following matrix:
 
 ~~~
-2 2 
+      2 2 ⍴'Paul' (3 3⍴⍳9) 0 ('Phil' 'Kai') 
+┌→────────────────────────┐
+↓ ┌→───┐ ┌→────┐          │
+│ │Paul│ ↓0 1 2│          │
+│ └────┘ │3 4 5│          │
+│        │6 7 8│          │
+│        └~────┘          │
+│        ┌→─────────────┐ │
+│ 0      │ ┌→───┐ ┌→──┐ │ │
+│        │ │Phil│ │Kai│ │ │
+│        │ └────┘ └───┘ │ │
+│        └∊─────────────┘ │
+└∊────────────────────────┘
+~~~
 
+This may be written in APLAN as:
 
 ~~~
- 
+     [ 
+      ('Paul'
+        [0 1 2
+         3 4 5
+         6 7 8]
+      )
+        (0
+         ('Kai'
+          'Phil'
+         )
+      )
+     ]
+~~~ 
 
 ## Edge Conditions
