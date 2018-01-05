@@ -2,8 +2,7 @@ APL array notation (APLAN) provides a way to serialize APL arrays into text file
 
 The design goal of APLAN is to make it possible to represent any arbitrary array, but to make it easy to specify the most common types of arrays, lists and matrices, with no special symbols, and a minimum of syntax. Executable APL code is strictly prohibited.
 
-APLAN extends standard APL notation by allowing matching parentheses and brackets to spread over multiple lines, imbuing these previously invalid structures with meaning. 
-
+APLAN extends standard APL notation by allowing matching parentheses and brackets to spread over multiple lines, imbuing this previously invalid syntax with meaning. 
 
 Vectors, or arrays of rank 1, may be defined by juxtaposition as is normal in APL:
 
@@ -81,6 +80,26 @@ This may be written in APLAN as:
       )
      ]
 ~~~ 
+
+Blank lines and white space before or after a parenthesis or bracket are ignored. Thus the following are all equivalent:
+
+~~~
+[1 2 3
+ 2 3 3]
+
+[
+ 1 2 3
+ 4 5 6
+]
+
+[ 
+
+  1 2 3
+  3 4 6
+
+]
+~~~
+
 ## Common Structures
 The most common structures for arrays that tend to be permanent, saved as part of the source code, are lists and matrices.  Long lists can conveniently be spread over multiple lines for easy readability:
 
