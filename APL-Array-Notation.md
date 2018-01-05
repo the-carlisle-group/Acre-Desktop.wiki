@@ -21,25 +21,29 @@ notation over multiple lines, where each line break is a pair of closing and ope
 
 Matrices, or arrays of rank 2, must be defined explicitly by matching brackets broken over two or more lines:
 
+~~~
 [ 1 2 
   3 4
   5 6 ]  
+~~~
 
 Each line break inside matching brackets separates the rows of the matrix. 
 
 Higher rank arrays are also explicitly defined extending the matrix notation. For example a 2 by 2 by 2 cube:
 
+~~~
 [[1 2   
   3 4]
   [5 6
    7 8]]
+~~~
 
 In all of these cases we may formally say that line breaks separate the major cells of the array defined by the closest pair of enclosing parentheses or brackets.
 
 A rank n array starts with n-1 open brackets, and ends with n-1 closing brackets. Thus a rank 1 array starts 
 with zero brackets.
 
-Brackets indicate an increase in rank, parentheses generally an increase in depth, and can be combined
+Brackets indicate an increase in rank, parentheses generally an increase in depth. Brackets and parenthesis can be combined
 to represent any array. Consider the following matrix:
 
 ~~~
