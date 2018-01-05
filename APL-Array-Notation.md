@@ -1,6 +1,9 @@
 APL array notation (APLAN) provides a way to serialize APL arrays into text files.
 
+The design goal of APLAN is to make it possible to represent any arbitrary array, but to make it easy to specify the most common types of arrays, lists and matrices, with no special symbols, and a minimum of syntax. Executable APL code is strictly prohibited.
+
 APLAN extends standard APL notation by allowing matching parentheses and brackets to spread over multiple lines, imbuing these previously invalid structures with meaning. 
+
 
 Vectors, or arrays of rank 1, may be defined by juxtaposition as is normal in APL:
 
@@ -80,8 +83,5 @@ This may be written in APLAN as:
 ~~~ 
 
 ## Edge Conditions
-Empty arrays, deeply nested zero-rank items, and 1-item vectors all require special care to specify. Three APL primitives are allowed to specify these cases:  reshape, enclose, and ravel.  For example:
-
-
-,'A'
- 
+Empty arrays and deep, zero-rank items require special care to specify. These cases are handled by reshape and 
+enclose primitives respectively.  
