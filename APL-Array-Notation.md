@@ -80,3 +80,8 @@ This may be written in APLAN as:
 ~~~ 
 
 ## Edge Conditions
+Empty arrays, deeply nested zero-rank items, and 1-item vectors all require special care to specify. Three APL primitives are allowed to specify these cases:  reshape, enclose, and ravel.  For example:
+
+
+,'A'
+ 
