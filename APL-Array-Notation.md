@@ -11,7 +11,7 @@ Vectors, or arrays of rank 1, may be defined by juxtaposition as is normal in AP
    'Phil' 'Paul' 'Bob'
 ~~~
 
-or explicitly by matching parenthesis broken over multiple lines:
+or explicitly by matching parentheses broken over multiple lines:
 
 ~~~
  ('Paul'
@@ -32,7 +32,7 @@ Matrices, or arrays of rank 2, must be defined explicitly by matching brackets b
 
 Each line break inside matching brackets separates the rows of the matrix. 
 
-Higher rank arrays are also explicitly defined extending the matrix notation. For example a 2 by 2 by 2 cube:
+Higher rank arrays are also explicitly defined, by extending the matrix notation. For example a 2 by 2 by 2 cube:
 
 ~~~
 [[1 2   
@@ -46,7 +46,7 @@ In all of these cases we may formally say that line breaks separate the major ce
 A rank n array starts with n-1 open brackets, and ends with n-1 closing brackets. Thus a rank 1 array starts 
 with zero brackets.
 
-Brackets indicate an increase in rank, parentheses generally an increase in depth. Brackets and parenthesis can be combined
+Brackets indicate an increase in rank, parentheses generally an increase in depth. Brackets and parentheses can be combined
 to represent any array. Consider the following matrix:
 
 ~~~
@@ -81,7 +81,60 @@ This may be written in APLAN as:
       )
      ]
 ~~~ 
+## Common Structures
+The most common structures for arrays that tend to be permanent, saved as part of the source code, are lists and matrices.  Long lists can conveniently be spread over multiple lines for easy readability:
+
+~~~
+     ('California'
+      'New York'
+      'Pennsylvania'
+      'Florida')
+~~~
+ 
+Tables that a not too wide may specified as one row per line: 
+
+~~~
+     [
+         100 'Continue'
+         101 'Switching Protocols'
+         200 'OK'
+         201 'Created'
+         202 'Accepted'
+         203 'Non-Authoritative Information'
+         204 'No Content'
+         205 'Reset Content'
+     ]
+~~~
+
+## Tips and Tricks 
+A one-item vector is defined by breaking parentheses over two lines: 
+
+~~~
+      (5 
+      )
+~~~
+
+and a shape 1, depth 2, vector of characters is:
+
+~~~
+     ('Paul'
+     )
+~~~
+
+A matrix with one column containing character strings is thus:
+
+~~~
+      [ 
+        ('Paul'
+        )
+        ('Phil'
+        )
+        ('Norbert'
+        ) 
+      ]
+~~~
+
 
 ## Edge Conditions
-Empty arrays and deep, zero-rank items require special care to specify. These cases are handled by reshape and 
+Empty arrays and gratuitously enclosed items require special care to specify. These cases are handled by the reshape and 
 enclose primitives respectively.  
