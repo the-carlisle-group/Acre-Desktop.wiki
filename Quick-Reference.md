@@ -3,7 +3,7 @@
 ~~~
  Command        Description                        Syntax
  =======        =============================      ==============================================
- CreateProject  Create a new project               ]CreateProject folder space
+ CreateProject  Create a new project               ]CreateProject folder space [casecode]
  OpenProject    Open project for development       ]OpenProject folder [space]
  LoadProject    Load project for use               ]LoadProject folder [space]
  Projects       List projects                      ]Projects
