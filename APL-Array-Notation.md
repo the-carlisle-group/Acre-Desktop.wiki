@@ -161,9 +161,59 @@ A matrix with one column containing character strings is thus:
         ('Norbert'
         ) 
       ]
-~~~
+~~~#
 
 
 ## Edge Conditions
 Empty arrays and gratuitously enclosed items require special care to specify. These cases are handled by the reshape and 
-enclose primitives respectively.  
+enclose primitives respectively.
+
+## Namespaces
+
+A namespace:
+~~~
+[
+ FirstName←'Paul'
+ LastName←'Mansour'
+ City←'Key West'
+ State←'FL'
+]
+~~~
+
+A vector of namespaces:
+~~~
+([
+ FirstName←'Paul'
+ LastName←'Mansour'
+ City←'Key West'
+ State←'FL'
+]
+([
+ FirstName←'Norbert'
+ LastName←'Jurkiewicz'
+ City←'Austin'
+ State←'TX'
+])
+
+A namespace of namespaces:
+
+~~~
+[ Paul←[
+        FirstName←'Paul'
+        LastName←'Mansour' 
+        City←'Key West'
+        State←'FL'
+       ]
+
+  Norbert←[
+           FirstName←'Norbert'
+           LastName←'Jurkiewicz'
+           City←'Austin'
+           State←'TX'
+          ]
+]
+~~~
+
+
+
+
