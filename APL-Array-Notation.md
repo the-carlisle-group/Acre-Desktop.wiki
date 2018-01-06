@@ -215,10 +215,12 @@ A namespace of namespaces:
 ]
 ~~~
 ## More on Multidimensional Arrays
-A list of scalars makes a vector. The scalars are the **sub-arrays** from which the vector is built. We call these sub-arrays **cells** for short (I wonder why we don't call them "blocks",?).  Because scalars have zero rank, the scalars are called the rank-0 cells of the vector. Because the scalars are the largest component (and only component, in this case), we also call the scalars the **major** cells of the vector.
+A list of scalars makes a vector. The scalars are the **sub-arrays** from which the vector is built. We call these sub-arrays **cells** for short, though it might help to think of them as building blocks or components. Because scalars have zero rank, the scalars are called the rank-0 cells of the vector. Because the scalars are the largest component (and only component, in this case), we also call the scalars the **major** cells of the vector.
 
-A list of vectors makes a matrix, where each vector is a row. The vectors are the cells from which the matrix is built. Because vectors have a rank of 1, the vectors are called the rank-1 cells of the matrix. Because the vectors are the largest cells from which the matrix is built, we also call the vectors the major cells   
+A list of vectors makes a matrix, where each vector is a row. The vectors are the cells from which the matrix is built. Because vectors have a rank of 1, the vectors are called the rank-1 cells of the matrix. Because the vectors are the largest cells from which the matrix is built, we also call the vectors the major cells of the matrix.
 
+A list of matrices makes a cube, or a 3-d array, where each matrix is a slice. The matrices are the cells from which the cube is built. Because matrices have a rank of 2, the matrices are called the rank-2 cells of the cube. Because the matrices are the largest cells from which the cube is built, we also call the vectors the major cells of the matrix.
 
+You can see the pattern, which continues on for rank 4 arrays and beyond. The major cells of an array are always 1 rank less than the array itself, and thus always the largest (in terms of rank) sub array. 
 
 
