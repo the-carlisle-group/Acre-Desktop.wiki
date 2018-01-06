@@ -1,8 +1,10 @@
 ## CreateProject
 
-`]Acre.CreateProject projectfolder projectspace `
+`]Acre.CreateProject projectfolder projectspace [casecode]
 
-Creates a new project *projectfolder* with source code in *projectspace*.  
+Creates a new project *projectfolder* with source code in *projectspace*.
+If the optional parameter casecode is 1 (the default value), item file names are written with case codes.
+ 
 The project folder must not exist. If you want to override an existing project folder, you must first delete it in the operating system. 
 
 The minimum requirement for a folder to be considered a project folder is the existence of a sub folder named *APLSource* or a text file named acreconfig.txt. It is thus very easy to create a project by hand in the operating system.    
