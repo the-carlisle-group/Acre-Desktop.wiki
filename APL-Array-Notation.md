@@ -239,6 +239,13 @@ The shape and rank of the array:
 4
 ~~~
 
+It is useful to read the shape of an array by taking each dimension in turn, and applying it to the remaining dimnensions.
+Thus  array a is 2 , 3x4x5 cubes, or 6 4×5 matrices, or 24 vectors of length 5, or simply 120 scalars. 
+
+or, array is 2, 3×4×5 cubes, which in turn are 3 4×5 matrices, which in turn are 4 vectors of length 5, which in turn are 5 scalars.
+
+The major cells of a are two cubes, the major cells of which are 3 matrices, the major cells of which are 4 vectors, the major cells of which are 5 scalars. 
+
 We know that the major cells are cubes with shape 3 4 5. We can think of the whole array as a list of 2 of these cubes.
 Each cube may be though of as a list of 3 matrices, each with shape 4 5. We could carry this further for vectors and scalars, but the matrix is the sweet spot in terms od thinking of multidimentional arrays on two dimenensinoak paper in APLAN.
 
@@ -254,21 +261,84 @@ in APLAN is:
       ]
 ~~~
 
-Let's abreviate the four rows of numbers inside the brackets as m1. Thus the first matrix is:
+Let's abbreviate the four rows of numbers inside the brackets as m1. Thus the first matrix is:
 
 ~~~
       [m1
          ]
 ~~~
 
-
+and the first 3 matrices are:
 
 ~~~
-
       [m1
          ]
       [m2
          ]
       [m3
          ] 
-       
+~~~
+This is just  we have the line breaks, separating the major cells,  Thus, to make the above a single, 3 dimensional array
+we add surrounding brackets:
+
+~~~
+     [
+       [m1
+         ]
+       [m2
+         ]
+       [m3
+         ]
+      ] 
+~~~
+
+But we need another one of these, made with m4 m5 and m6:
+
+~~~
+     [
+       [m1
+         ]
+       [m2
+         ]
+       [m3
+         ]
+      ] 
+
+      [
+       [m4
+         ]
+       [m5
+         ]
+       [m6
+         ]
+      ] 
+
+~~~
+
+Now we have two cubes, but they need to part of a single four dimensional array, so we add a surrounding pair of brackets
+again:
+
+~~~
+    [
+     [
+       [m1
+         ]
+       [m2
+         ]
+       [m3
+         ]
+      ] 
+
+      [
+       [m4
+         ]
+       [m5
+         ]
+       [m6
+         ]
+      ] 
+   ]
+~~~
+
+
+
