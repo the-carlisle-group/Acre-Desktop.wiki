@@ -223,4 +223,52 @@ A list of matrices makes a cube, or a 3-d array, where each matrix is a slice. T
 
 You can see the pattern, which continues on for rank 4 arrays and beyond. The major cells of an array are always 1 rank less than the array itself, and thus always the largest (in terms of rank) sub array. 
 
+Consider the 4 dimensional array:
 
+~~~
+      a←{⍵⍴⍳×/⍵}2 3 4 5
+       
+~~~
+
+The shape and rank of the array:
+      
+~~~
+      ⍴a
+2 3 4 5
+      ⍴⍴a
+4
+~~~
+
+We know that the major cells are cubes with shape 3 4 5. We can think of the whole array as a list of 2 of these cubes.
+Each cube may be though of as a list of 3 matrices, each with shape 4 5. We could carry this further for vectors and scalars, but the matrix is the sweet spot in terms od thinking of multidimentional arrays on two dimenensinoak paper in APLAN.
+
+We know we have two cubes, each with 3 matrices, so we must have 6 matrices to represent. The first matrix
+in APLAN is:
+
+~~~
+      [
+       1  2  3  4  5
+       6  7  8  9 10 
+       11 12 13 14 15
+       16 17 18 19 20
+      ]
+~~~
+
+Let's abreviate the four rows of numbers inside the brackets as m1. Thus the first matrix is:
+
+~~~
+      [m1
+         ]
+~~~
+
+
+
+~~~
+
+      [m1
+         ]
+      [m2
+         ]
+      [m3
+         ] 
+       
