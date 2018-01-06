@@ -214,3 +214,11 @@ A namespace of namespaces:
           ]
 ]
 ~~~
+## More on Multidimensional Arrays
+A list of scalars makes a vector. The scalars are the **sub-arrays** from which the vector is built. We call these sub-arrays **cells** for short (I wonder why we don't call them "blocks",?).  Because scalars have zero rank, the scalars are called the rank-0 cells of the vector. Because the scalars are the largest component (and only component, in this case), we also call the scalars the **major** cells of the vector.
+
+A list of vectors makes a matrix, where each vector is a row. The vectors are the cells from which the matrix is built. Because vectors have a rank of 1, the vectors are called the rank-1 cells of the matrix. Because the vectors are the largest cells from which the matrix is built, we also call the vectors the major cells   
+
+
+
+
