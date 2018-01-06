@@ -161,7 +161,7 @@ A matrix with one column containing character strings is thus:
         ('Norbert'
         ) 
       ]
-~~~#
+~~~
 
 
 ## Edge Conditions
@@ -194,6 +194,7 @@ A vector of namespaces:
  City←'Austin'
  State←'TX'
 ])
+~~~
 
 A namespace of namespaces:
 
@@ -213,7 +214,3 @@ A namespace of namespaces:
           ]
 ]
 ~~~
-
-
-
-
