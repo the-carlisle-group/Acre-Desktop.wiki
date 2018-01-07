@@ -188,7 +188,7 @@ A vector of namespaces:
  City←'Key West'
  State←'FL'
 ]
-([
+[
  FirstName←'Norbert'
  LastName←'Jurkiewicz'
  City←'Austin'
@@ -249,98 +249,4 @@ or, array is 2, 3×4×5 cubes, which in turn are 3 4×5 matrices, which in turn 
 The major cells of a are two cubes, the major cells of which are 3 matrices, the major cells of which are 4 vectors, the major cells of which are 5 scalars. 
 
 We know that the major cells are cubes with shape 3 4 5. We can think of the whole array as a list of 2 of these cubes.
-Each cube may be though of as a list of 3 matrices, each with shape 4 5. We could carry this further for vectors and scalars, but the matrix is the sweet spot in terms od thinking of multidimentional arrays on two dimenensinoak paper in APLAN.
-
-We know we have two cubes, each with 3 matrices, so we must have 6 matrices to represent. The first matrix
-in APLAN is:
-
-~~~
-      [
-       1  2  3  4  5
-       6  7  8  9 10 
-       11 12 13 14 15
-       16 17 18 19 20
-      ]
-~~~
-
-Let's abbreviate the four rows of numbers inside the brackets as m1. Thus the first matrix is:
-
-~~~
-      [m1
-         ]
-~~~
-
-and the first 3 matrices are:
-
-~~~
-      [m1
-         ]
-      [m2
-         ]
-      [m3
-         ] 
-~~~
-This is just  we have the line breaks, separating the major cells,  Thus, to make the above a single, 3 dimensional array
-we add surrounding brackets:
-
-~~~
-     [
-       [m1
-         ]
-       [m2
-         ]
-       [m3
-         ]
-      ] 
-~~~
-
-But we need another one of these, made with m4 m5 and m6:
-
-~~~
-     [
-       [m1
-         ]
-       [m2
-         ]
-       [m3
-         ]
-      ] 
-
-      [
-       [m4
-         ]
-       [m5
-         ]
-       [m6
-         ]
-      ] 
-
-~~~
-
-Now we have two cubes, but they need to part of a single four dimensional array, so we add a surrounding pair of brackets
-again:
-
-~~~
-    [
-     [
-       [m1
-         ]             
-       [m2
-         ]
-       [m3
-         ]
-      ] 
-                      <--- this line break separates the major cells, the two cubes, of a.
-      [
-       [m4
-         ]
-       [m5
-         ]
-       [m6
-         ]
-      ] 
-   ]
-~~~
-
-
-
+Each cube may be though of as a list of 3 matrices, each with shape 4 5. We could carry this further for vectors and scalars, but the matrix is the sweet spot in terms of thinking of multidimensional arrays paper in APLAN.
