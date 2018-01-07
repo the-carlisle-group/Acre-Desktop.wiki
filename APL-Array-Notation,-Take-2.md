@@ -66,4 +66,32 @@ Or as:
         3 4]
        [5 6
        7 8]]
-~~  
+~~~
+
+Consider the following vector:
+
+~~~
+      (2 3⍴⍳6) 5 (1 2 3)
+┌→──────────────────┐
+│ ┌→────┐   ┌→────┐ │
+│ ↓0 1 2│ 5 │1 2 3│ │
+│ │3 4 5│   └~────┘ │
+│ └~────┘           │
+└∊──────────────────┘
+~~~
+
+This is defined as:
+
+~~~
+ ([(0 1 2)(3 4 5)] 5 (1 2 3))
+~~~
+ 
+One item vectors may be defined as:
+
+~~~
+     (5 ⋄)
+
+     ('Paul' ⋄ )
+~~~
+
+This is basically forcing a ravel enclose.
