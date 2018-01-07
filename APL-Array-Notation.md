@@ -221,6 +221,8 @@ A list of vectors makes a matrix, where each vector is a row. The vectors are th
 
 A list of matrices makes a cube, or a 3-d array, where each matrix is a slice. The matrices are the cells from which the cube is built. Because matrices have a rank of 2, the matrices are called the rank-2 cells of the cube. Because the matrices are the largest cells from which the cube is built, we also call the vectors the major cells of the matrix.
 
+Building a new array from arrays of rank n, produces an array of rank n+1.
+
 You can see the pattern, which continues on for rank 4 arrays and beyond. The major cells of an array are always 1 rank less than the array itself, and thus always the largest (in terms of rank) sub array. 
 
 Consider the 4 dimensional array:
