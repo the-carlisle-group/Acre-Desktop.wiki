@@ -150,14 +150,11 @@ converted to a vector of matrices:
 
 1. Determine the rank of the array. 
 
-If 0, put down the value. And if the last cell, close paren.
-
 If greater than or equal to 2, open a bracket. 
 If equal to 1, open a parenthesis. 
 
-
-If the last 
-
 2. Consider the first sub-array or major cell. Go back to step 1.
 
+...
 
+This is not easy to write....
