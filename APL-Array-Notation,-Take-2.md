@@ -148,8 +148,12 @@ converted to a vector of matrices:
 
 ## Building an Array in APLAN, Step by Step
 
-1. Determine the rank of the array. If greater than or equal to 2, open a bracket. 
-If equal to 1, open a parenthesis. If 0, put down the value.
+1. Determine the rank of the array. 
+
+If 0, put down the value. And if the last cell, close paren.
+
+If greater than or equal to 2, open a bracket. 
+If equal to 1, open a parenthesis. 
 
 
 If the last 
