@@ -1,4 +1,4 @@
-_In the following discussion, assume that bracket indexing does not exist, or does not conflict. _
+_In the following discussion, assume that bracket indexing does not exist, or does not conflict._
 _Line break notation for rank 2 and greater arrays might need to be forced to avoid conflict when paring APLAN_
 _inside APL code._
 
@@ -38,7 +38,7 @@ Consider a cube. The rank is 3, so the outer boundary is defined by brackets. Th
 
 Thus we may say that parentheses and brackets delimit the major cells of an array.
 
-Line breaks may be used in place of parentheses to delimit _simple_ major cells. Thus the vector of vectors, the matrix, and the cube above may be written as:
+Line breaks may be used in place of parentheses (but not brackets) to delimit _simple_ major cells. Thus the vector of vectors, the matrix, and the cube above may be written as:
 
 ~~~
       (1 2 3 ⋄ 4 5 ⋄ 6 7 8 9)
@@ -133,4 +133,16 @@ A one column matrix of character vectors is:
 [('Paul' ⋄) ('Phil' ⋄) ('Norbert' ⋄)
 ~~~
 
+An array of rank 2 or greater can be turned into a vector of its major cells by replacing its outer brackets with 
+parentheses. A cube:
+
+~~~
+[[(1 2) (3 4)][(5 6) (7 8)]]
+~~~
+
+converted to a vector of matrices:
+
+~~~
+([(1 2) (3 4)][(5 6) (7 8)])
+~~~
 
