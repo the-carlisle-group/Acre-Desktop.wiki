@@ -1,30 +1,24 @@
+NB: _In the following discussion, assume that bracket indexing does not exist, or does not conflict. _
+_Line break notation for rank 2 and greater arrays might need to be forced to avoid conflict when paring APLAN_
+_inside APL code._
+
 Parentheses and brackets are used to delimit arrays.
 
-Parentheses delimit arrays of rank 1 or less, brackets delimit arrays of rank 2 or more.
+Parentheses delimit arrays of rank 1 or less, brackets delimit arrays of rank 2 or more. Simple scalars require no delimiters.
 
 An array is composed of its major cells. To define an array, we define its major cells, listing them out in order.
 The major cells are of course arrays themselves, and must be defined in turn, by listing out their major cells.  
 
-Consider a scalar, its rank is 0. Therefore it is delimited by parentheses:
-
-~~~
-     (5)
-~~~
-
-For scalars we may drop the parentheses, so we have just:
-
-~~~
-     5
-~~~
-
-Consider the vector 1 2 3. Its rank is 1, so again we start with parentheses.
-The vector's major cells are the scalars 1, 2, and 3, so we may write:
+Consider the vector 1 2 3. Its rank is 1, so we start with an opening parenthesis.
+The vector's major cells are the simple scalars 1, 2, and 3, so we list them out, and finish with a closing parenthesis:
 
 ~~~
      (1 2 3)
 ~~~
 
-Consider a vector of vectors. We start with parentheses as we have a vector. All of the major cells are vectors as well, and so are grouped by parentheses. (This last sentence is not correct. What is going on here? Some implicit nesting?)
+Consider a vector of vectors. We start with parentheses as we have a vector. 
+Each major cell is itself a vector, and so is grouped by parentheses, (the
+required level of nesting is achieved via juxtaposition):
 
 ~~~
   ((1 2 3) (4 5) (6 7 8 9))
@@ -41,6 +35,8 @@ Consider a cube. The rank is 3, so the outer boundary is defined by brackets. Th
 ~~~
       [[(1 2) (3 4)][(5 6)(7 8)]]
 ~~~
+
+Thus we may say that parentheses and brackets delimit the major cells of an array.
 
 Line breaks may be used in place of parentheses to delimit _simple_ major cells. Thus the vector of vectors, the matrix, and the cube above may be written as:
 
@@ -69,6 +65,20 @@ Or as:
        7 8]]
 ~~~
 
+For character vectors, quotes take the place of parentheses for grouping. A vector of character vectors is:
+
+~~~
+('Paul' 'Phil' 'Norbert')
+~~~
+
+Using line break notation, long vectors of char vectors may written with a minimum of fuss:
+
+~~~
+  ('Paul'
+  'Phil'
+  'Norbert')
+~~~
+
 Consider the following vector:
 
 ~~~
@@ -93,6 +103,34 @@ One item vectors may be defined as:
      (5 ⋄)
 
      ('Paul' ⋄ )
+
+     ([(1 2) (3 4)] ⋄ )
 ~~~
 
-This is basically forcing a ravel enclose.
+This is basically forcing a ravel enclose. 
+
+A one column numeric numeric matrix is:
+
+~~~
+[1 2 3]
+~~~
+
+A one row numeric matrix is:
+
+~~~
+[ 1 2 3 ⋄ ]
+~~~
+
+A 3 by 7 character matrix is:
+
+~~~
+['Paul' 'Phil' 'Norbert']
+~~~
+
+A one column matrix of character vectors is:
+
+~~~
+[('Paul' ⋄) ('Phil' ⋄) ('Norbert' ⋄)
+~~~
+
+
