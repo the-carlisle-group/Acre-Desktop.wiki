@@ -2,7 +2,8 @@ Parentheses and brackets are used to delimit arrays.
 
 Parentheses delimit arrays of rank 1 or less, brackets delimit arrays of rank 2 or more.
 
-An array is composed of its major cells. To define an array, we define its major cells, which are of course arrays themselves, and must be defined in turn. 
+An array is composed of its major cells. To define an array, we define its major cells, listing them out in order.
+The major cells are of course arrays themselves, and must be defined in turn, by listing out their major cells.  
 
 Consider a scalar, its rank is 0. Therefore it is delimited by parentheses:
 
