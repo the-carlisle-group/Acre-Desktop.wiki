@@ -1,4 +1,4 @@
-NB: _In the following discussion, assume that bracket indexing does not exist, or does not conflict. _
+_In the following discussion, assume that bracket indexing does not exist, or does not conflict. _
 _Line break notation for rank 2 and greater arrays might need to be forced to avoid conflict when paring APLAN_
 _inside APL code._
 
