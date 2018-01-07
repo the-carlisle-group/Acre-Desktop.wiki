@@ -322,13 +322,13 @@ again:
     [
      [
        [m1
-         ]
+         ]             
        [m2
          ]
        [m3
          ]
       ] 
-
+                      <--- this line break separates the major cells, the two cubes, of a.
       [
        [m4
          ]
