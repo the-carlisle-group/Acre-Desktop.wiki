@@ -146,3 +146,14 @@ converted to a vector of matrices:
 ([(1 2) (3 4)][(5 6) (7 8)])
 ~~~
 
+## Building an Array in APLAN, Step by Step
+
+1. Determine the rank of the array. If greater than or equal to 2, open a bracket. 
+If equal to 1, open a parenthesis. If 0, put down the value.
+
+
+If the last 
+
+2. Consider the first sub-array or major cell. Go back to step 1.
+
+
