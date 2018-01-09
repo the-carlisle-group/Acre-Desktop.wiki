@@ -60,21 +60,43 @@ A vector of character vectors is easy in APL:
 
 But if lengthy, may be more readable and maintainable in APLAN:
 
-(‘Paul’
- ‘Phil’
-‘Norbert’)
-A one item vector of character vectors is not easy in APL without a function, but in APLAN is:
-(‘Joe’
-)
+      ('Paul'
+       'Phil'
+       'Norbert')
+
+A one item vector of character vectors is not possible in APL without a function, but in APLAN is:
+~~~
+      ('Joe'
+      )
+~~~
+Deeply nested vectors may be done in APL:
+~~~
+      ('US' ('Norbert' 'Paul')) (('UK') ('Phil' 'Kai'))
+~~~
+or in APLAN:
+~~~
+   
+   (('US'
+    'Norbert' 'Paul')
+    ('UK'
+     'Phil' 'Kai'))
+
+~~~
 A matrix has no literal representation in APL, and must be done in APLAN: 
-[1 2 3
- 3 4 5
- 7 8 9]
-In this case the major cells are easily represented in APL. Same with:
-[‘Phil’ 1
-‘Paul’ 2
-‘Norbert’ 3] 
-Note that we can also represent each major cell in APLAN, adding verboseness, but in some cases possibly gaining readability:
+~~~
+      [1 2 3
+       3 4 5
+       7 8 9]
+
+~~~
+In this case the major cells (the rows) are easily represented in APL. The rows of common table structures are also best represented in APL:
+
+['Phil' 1
+'Paul' 2
+'Norbert' 3] 
+
+Note that we can also represent each major cell in APLAN, increasing verbosity, but in some cases possibly gaining readability:
+
 [(‘Phil’
     1)
   (‘Paul’
