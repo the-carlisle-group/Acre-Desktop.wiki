@@ -7,7 +7,7 @@ The design goal of APLAN is to make it possible to represent any arbitrary array
 
 APLAN extends standard APL notation by allowing matching parentheses and brackets to spread over multiple lines, imbuing this previously invalid syntax with meaning.
 
-Traditional APL literals are valid APLAN, but APLAN is not traditional APL.
+Traditional APL literals are valid APLAN, but APLAN is not traditional APL. APLAN is integrated with traditional APL in that any sub-array of an APLAN array may be traditional APL, and vice versa. In other words, APL array notation and APLAN notation can be mixed and matched.    
  
 APLAN can be summed up in 3 rules: line breaks delimit major cells, parentheses delimit vectors, and brackets delimit matrices.
  
