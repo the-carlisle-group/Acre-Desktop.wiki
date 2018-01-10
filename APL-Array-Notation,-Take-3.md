@@ -111,24 +111,17 @@ A cube is a matrix of matrices and thus:
 7 8]]
 ~~~
 
-
-
-A vector of matrices:
-([1 2
-   3 4]
-[5 6
-7 8])
-
 Strand notation applies to APLAN arrays, just as it does to traditional APL arrays. Consider the matrix:
 ~~~
       [1 2
        3 4]
 ~~~
 and the vector of character strings. 
+~~~
       ('Kai'
        'Phil'
        'Norbert')
-
+~~~
 We may place these side by side, using strand notation to create a two-item vector:
 ~~~
       [1 2
