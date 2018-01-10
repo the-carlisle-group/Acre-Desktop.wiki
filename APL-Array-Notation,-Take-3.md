@@ -56,7 +56,7 @@ But could, again to no advantage, be written in APLAN as:
 ~~~
 A vector of character vectors is easy in APL:
 ~~~
-'Paul' 'Phil' 'Norbert'
+      'Paul' 'Phil' 'Norbert'
 ~~~
 But if lengthy, may be more readable and maintainable in APLAN:
 ~~~
@@ -76,10 +76,10 @@ Deeply nested vectors may be done in APL:
 or in APLAN:
 ~~~
    
-   (('US'
-    'Norbert' 'Paul')
-    ('UK'
-     'Phil' 'Kai'))
+      (('US'
+        'Norbert' 'Paul')
+      ('UK'
+        'Phil' 'Kai'))
 
 ~~~
 A matrix has no literal representation in APL, and must be done in APLAN: 
@@ -90,28 +90,43 @@ A matrix has no literal representation in APL, and must be done in APLAN:
 ~~~
 In this case the major cells (the rows) are easily represented in APL. The rows of common table structures are also best represented in APL:
 ~~~
-['Phil' 1
-'Paul' 2
-'Norbert' 3] 
+      ['Phil' 1
+       'Paul' 2
+      'Norbert' 3] 
 ~~~
-Note that we can also represent each major cell in APLAN, increasing verbosity, but in some cases possibly gaining readability:
+Note that we can also represent each major cell (each row) in APLAN, increasing verbosity, but in some cases possibly gaining readability:
 ~~~
-[(‘Phil’
-    1)
-  (‘Paul’
-   2)
-  (‘Norbert’
-  3)]
+      [('Phil'
+         1)
+      ('Paul'
+        2)
+      ('Norbert'
+        3)]
 ~~~
 A cube is a matrix of matrices and thus:
 ~~~
-[[1 2
-   3 4
-[5 6
-7 8]]
+      [[1 2
+        3 4] 
+       [5 6
+        7 8]]
 ~~~
+That is, a rank 3 array is a matrix of rank 2 arrays, and thus starts and ends with 2 brackets. A rank 4 array is a matrix of cubes, and thus begins with 3 open brackets. A rank n array begins with n-1 open brackets.
 
-Strand notation applies to APLAN arrays, just as it does to traditional APL arrays. Consider the matrix:
+Any rank n array may be written as a vector of rank n-1 arrays by replacing the outer brackets with parentheses. Thus the above cube may be converted to a vector of matrices:
+
+~~~
+      ([1 2
+        3 4]  
+       [5 6
+        7 8])
+~~~
+In fact, the parentheses are redundant if we remove the line breaks between the major cells:  
+
+       [1 2
+        3 4][5 6
+             7 8]
+
+because strand notation applies to APLAN arrays, just as it does to traditional APL arrays. Consider the matrix:
 ~~~
       [1 2
        3 4]
@@ -147,6 +162,7 @@ Notice there is no line break between the closing bracket and the opening parent
 ~~~
       ([1 2⋄3 4] ⋄ ('Kai' 'Phil' 'Norbert'))
 ~~~
+
 
 
   
