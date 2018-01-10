@@ -55,15 +55,15 @@ But could, again to no advantage, be written in APLAN as:
        'e')
 ~~~
 A vector of character vectors is easy in APL:
-
+~~`
 'Paul' 'Phil' 'Norbert'
-
+~~~
 But if lengthy, may be more readable and maintainable in APLAN:
-
+~~~
       ('Paul'
        'Phil'
        'Norbert')
-
+~~~
 A one item vector of character vectors is not possible in APL without a function, but in APLAN is:
 ~~~
       ('Joe'
@@ -87,30 +87,73 @@ A matrix has no literal representation in APL, and must be done in APLAN:
       [1 2 3
        3 4 5
        7 8 9]
-
 ~~~
 In this case the major cells (the rows) are easily represented in APL. The rows of common table structures are also best represented in APL:
-
+~~~
 ['Phil' 1
 'Paul' 2
 'Norbert' 3] 
-
+~~~
 Note that we can also represent each major cell in APLAN, increasing verbosity, but in some cases possibly gaining readability:
-
+~~~
 [(‘Phil’
     1)
   (‘Paul’
    2)
   (‘Norbert’
   3)]
- A cube is a matrix of matrices (is that legit to say?) and thus:
+~~~
+A cube is a matrix of matrices and thus:
+~~~
 [[1 2
    3 4
 [5 6
 7 8]]
+~~~
+
+
+
 A vector of matrices:
 ([1 2
    3 4]
 [5 6
 7 8])
 
+Strand notation applies to APLAN arrays, just as it does to traditional APL arrays. Consider the matrix:
+~~~
+      [1 2
+       3 4]
+~~~
+and the vector of character strings. 
+      ('Kai'
+       'Phil'
+       'Norbert')
+
+We may place these side by side, using strand notation to create a two-item vector:
+~~~
+      [1 2
+       3 4]('Kai'
+       'Phil'
+       'Norbert')
+~~~
+
+or using diamonds:
+
+~~~
+      [1 2⋄3 4]('Kai'⋄'Phil'⋄'Norbert')
+~~~
+
+Of course once we put the vector of vectors on one physical line there is no reason to not make it a traditional APL array:
+
+~~~
+      [1 2⋄3 4]('Kai' 'Phil' 'Norbert')
+~~~
+
+Notice there is no line break between the closing bracket and the opening parenthesis. We could eliminate the strand notation and create a single APLAN array by enclosing the entire array in parenthesis and adding a line break between the two major cells: 
+
+~~~
+      ([1 2⋄3 4] ⋄ ('Kai' 'Phil' 'Norbert'))
+~~~
+
+
+  
