@@ -55,7 +55,7 @@ But could, again to no advantage, be written in APLAN as:
        'e')
 ~~~
 A vector of character vectors is easy in APL:
-~~`
+~~~
 'Paul' 'Phil' 'Norbert'
 ~~~
 But if lengthy, may be more readable and maintainable in APLAN:
