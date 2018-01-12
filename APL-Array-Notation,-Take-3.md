@@ -5,11 +5,9 @@ be embedded in code, that is it _is_ code, and thus could be built into a future
 
 The design goal of APLAN is to make it possible to represent any arbitrary array, but with a focus on  making it easy to specify the most common types of arrays, lists and matrices, with no special symbols, and a minimum of syntax. Executable APL code is strictly prohibited in APLAN.
 
-APLAN extends standard APL notation by allowing matching parentheses and brackets to spread over multiple lines, imbuing this previously invalid syntax with meaning.
- 
-APLAN can be summed up in 3 rules: line breaks delimit major cells, parentheses delimit vectors, and brackets delimit matrices.
+APLAN extends standard APL notation by allowing matching parentheses and brackets to spread over multiple lines, imbuing this previously invalid syntax with meaning. Within brackets, line breaks delimit major cells, and within parentheses line breaks delimit the disclose of major cells. Furthermore, simple scalars are implicitly raveled and treated as 1-item vectors. 
 
-APLAN only represents arrays of rank 2 or more, or rank 1 arrays that have depth greater than 2. This means that simple scalars and simple vectors are always represented in traditional APL.
+If follows that APLAN only represents arrays of rank 2 or more, or rank 1 arrays that have depth greater than 2. This means that simple scalars and simple vectors are always represented in traditional APL.
 
 An array is specified by listing out its major cells (sub-arrays) recursively. 
 
