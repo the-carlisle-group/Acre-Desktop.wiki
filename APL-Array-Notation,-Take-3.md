@@ -6,34 +6,17 @@ be embedded in code, that is it _is_ code, and thus could be built into a future
 The design goal of APLAN is to make it possible to represent any arbitrary array, but with a focus on  making it easy to specify the most common types of arrays, lists and matrices, with no special symbols, and a minimum of syntax. Executable APL code is strictly prohibited in APLAN.
 
 APLAN extends standard APL notation by allowing matching parentheses and brackets to spread over multiple lines, imbuing this previously invalid syntax with meaning.
-
-Traditional APL literals are valid APLAN, but APLAN is not traditional APL. APLAN is integrated with traditional APL in that any sub-array of an APLAN array may be traditional APL, and vice versa. In other words, APL array notation and APLAN notation can be mixed and matched.    
  
 APLAN can be summed up in 3 rules: line breaks delimit major cells, parentheses delimit vectors, and brackets delimit matrices.
- 
-An array is specified by listing out its major cells (sub-arrays) recursively.
+
+APLAN only represents arrays of rank 2 or more, or rank 1 arrays that have depth greater than 2. This means that simple scalars and simple vectors are always represented in traditional APL.
+
+An array is specified by listing out its major cells (sub-arrays) recursively. 
+
+Traditional APL literals are valid in an APLAN array, but APLAN is not traditional APL. APLAN is integrated with traditional APL in that any sub-array of an APLAN array may be traditional APL, and vice versa. In other words, APL array notation and APLAN notation can be mixed and matched.  
 
 If an array or sub array can be represented in traditional APL as a literal, it may and usually should be.  
 
-The scalar 5, easily represented in APL:
-~~~  
-      5
-~~~
-The one-item vector 5, not easily represented in APL (without a function) in APLAN is:
-~~~
-     (5
-      )
-~~~
-The a simple numeric vector is easy in APL:
-~~~
-     1 2 3
-~~~
-But could (not to great advantage) be written in APLAN as:
-~~~
-      (1
-       2
-       3)
-~~~
 A vector of numeric vectors is easy in APL:
 ~~~
 (1 2 3)  (4 5)  (6 7 8 9)
@@ -44,16 +27,8 @@ But if lengthy, may be more readable in APLAN:
        4 5
        6 7 8 9)
 ~~~
-A simple character vector is easy APL:
-~~~
-'Joe'
-~~~
-But could, again to no advantage, be written in APLAN as:
-~~~
-      ('J'
-       'o'
-       'e')
-~~~
+The line breaks separate the major cells of the 3-item vector. Note that there is an implicit enclose of each item.
+
 A vector of character vectors is easy in APL:
 ~~~
       'Paul' 'Phil' 'Norbert'
@@ -88,20 +63,11 @@ A matrix has no literal representation in APL, and must be done in APLAN:
        3 4 5
        7 8 9]
 ~~~
-In this case the major cells (the rows) are easily represented in APL. The rows of common table structures are also best represented in APL:
+The major cells (rows) may be any type of vector:
 ~~~
       ['Phil' 1
        'Paul' 2
-      'Norbert' 3] 
-~~~
-Note that we can also represent each major cell (each row) in APLAN, increasing verbosity, but in some cases possibly gaining readability:
-~~~
-      [('Phil'
-         1)
-      ('Paul'
-        2)
-      ('Norbert'
-        3)]
+       'Norbert' 3] 
 ~~~
 A cube is a matrix of matrices and thus:
 ~~~
