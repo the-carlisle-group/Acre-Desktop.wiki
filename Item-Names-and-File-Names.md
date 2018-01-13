@@ -37,8 +37,7 @@ The case code is computed by taking the base 16 representation of the base 2 num
             b←{(~∧\⍵=0)/⍵}⌽⍵≠819⌶⍵
             n←1⌈⌈(≢b)÷4
             r←(n,4)⍴(-n×4)↑b
-            l←⍉(4/2)⊤⍳16
-            '0123456789abcdef'[l⍳r]
+            '0123456789abcdef'[2⊥⍉r]
          }  
 
 
