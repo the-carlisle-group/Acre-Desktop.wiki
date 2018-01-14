@@ -1,10 +1,7 @@
-
 APL array notation (APLAN) provides a way to serialize APL arrays into text files. In addition, it is designed to 
 be embedded in code, that is it _is_ code, and thus could be built into a future version of the APL interpreter. 
 
-The design goal of APLAN is to make it possible to represent any arbitrary array, but with a focus on  making it easy to specify the most common types of arrays, lists and matrices, with no special symbols, and a minimum of syntax. Executable APL code is strictly prohibited in APLAN.
-
-APLAN extends standard APL notation by allowing matching parentheses and brackets to spread over multiple lines, imbuing this previously invalid syntax with meaning. Within brackets, line breaks delimit major cells, and within parentheses line breaks delimit the disclose of major cells. Furthermore, simple scalars are implicitly raveled and treated as 1-item vectors. 
+APLAN extends standard APL notation by allowing matching parentheses and brackets to spread over multiple lines, imbuing this previously invalid syntax with meaning. Brackets may delimit arrays or namespaces. Within brackets, line breaks delimit major cells of an array or the names of a namespace. Within parentheses line breaks delimit the items of a vector, or more formally, the disclose of major cells. Furthermore, simple scalars are implicitly raveled and treated as 1-item vectors. 
 
 If follows that APLAN only represents arrays of rank 2 or more, or rank 1 arrays that have depth greater than 2. This means that simple scalars and simple vectors are always represented in traditional APL.
 
@@ -73,7 +70,7 @@ A cube is a matrix of matrices and thus:
        [5 6
         7 8]]
 ~~~
-That is, a rank 3 array is a matrix of rank 2 arrays, and thus starts and ends with 2 brackets. A rank 4 array is a matrix of cubes, and thus begins with 3 open brackets. A rank n array begins with n-1 open brackets.
+That is, a rank 3 array is a matrix of rank 2 arrays, and thus starts and ends with 2 brackets. A rank 4 array is a matrix of cubes, and thus begins with 3 open brackets. A rank n array begins with n-1 open brackets, and closes with n-1 closing brackets.
 
 Any rank n array may be written as a vector of rank n-1 arrays by replacing the outer brackets with parentheses. Thus the above cube may be converted to a vector of matrices:
 
@@ -131,46 +128,6 @@ Notice there is no line break between the closing bracket and the opening parent
 
 
 
-In all of these cases we may formally say that line breaks separate the major cells of the array defined by the closest pair of enclosing parentheses or brackets.
-
-A rank n array starts with n-1 open brackets, and ends with n-1 closing brackets. Thus a rank 1 array starts 
-with zero brackets.
-
-Brackets indicate an increase in rank, parentheses generally an increase in depth. Brackets and parentheses can be combined
-to represent any array. Consider the following matrix:
-
-~~~
-      2 2 ⍴'Paul' (3 3⍴⍳9) 0 ('Phil' 'Kai') 
-┌→────────────────────────┐
-↓ ┌→───┐ ┌→────┐          │
-│ │Paul│ ↓0 1 2│          │
-│ └────┘ │3 4 5│          │
-│        │6 7 8│          │
-│        └~────┘          │
-│        ┌→─────────────┐ │
-│ 0      │ ┌→───┐ ┌→──┐ │ │
-│        │ │Phil│ │Kai│ │ │
-│        │ └────┘ └───┘ │ │
-│        └∊─────────────┘ │
-└∊────────────────────────┘
-~~~
-
-This may be written in APLAN as:
-
-~~~
-     [ 
-      ('Paul'
-        [0 1 2
-         3 4 5
-         6 7 8]
-      )
-        (0
-         ('Kai'
-          'Phil'
-         )
-      )
-     ]
-~~~ 
 
 Blank lines and white space before or after a parenthesis or bracket are ignored. Thus the following are all equivalent:
 
@@ -295,39 +252,3 @@ A namespace of namespaces:
           ]
 ]
 ~~~
-## More on Multidimensional Arrays
-A list of scalars makes a vector. The scalars are the **sub-arrays** from which the vector is built. We call these sub-arrays **cells** for short, though it might help to think of them as building blocks or components. Because scalars have zero rank, the scalars are called the rank-0 cells of the vector. Because the scalars are the largest component (and only component, in this case), we also call the scalars the **major** cells of the vector.
-
-A list of vectors makes a matrix, where each vector is a row. The vectors are the cells from which the matrix is built. Because vectors have a rank of 1, the vectors are called the rank-1 cells of the matrix. Because the vectors are the largest cells from which the matrix is built, we also call the vectors the major cells of the matrix.
-
-A list of matrices makes a cube, or a 3-d array, where each matrix is a slice. The matrices are the cells from which the cube is built. Because matrices have a rank of 2, the matrices are called the rank-2 cells of the cube. Because the matrices are the largest cells from which the cube is built, we also call the vectors the major cells of the matrix.
-
-Building a new array from arrays of rank n, produces an array of rank n+1.
-
-You can see the pattern, which continues on for rank 4 arrays and beyond. The major cells of an array are always 1 rank less than the array itself, and thus always the largest (in terms of rank) sub array. 
-
-Consider the 4 dimensional array:
-
-~~~
-      a←{⍵⍴⍳×/⍵}2 3 4 5
-       
-~~~
-
-The shape and rank of the array:
-      
-~~~
-      ⍴a
-2 3 4 5
-      ⍴⍴a
-4
-~~~
-
-It is useful to read the shape of an array by taking each dimension in turn, and applying it to the remaining dimnensions.
-Thus  array a is 2 , 3x4x5 cubes, or 6 4×5 matrices, or 24 vectors of length 5, or simply 120 scalars. 
-
-or, array is 2, 3×4×5 cubes, which in turn are 3 4×5 matrices, which in turn are 4 vectors of length 5, which in turn are 5 scalars.
-
-The major cells of a are two cubes, the major cells of which are 3 matrices, the major cells of which are 4 vectors, the major cells of which are 5 scalars. 
-
-We know that the major cells are cubes with shape 3 4 5. We can think of the whole array as a list of 2 of these cubes.
-Each cube may be though of as a list of 3 matrices, each with shape 4 5. We could carry this further for vectors and scalars, but the matrix is the sweet spot in terms of thinking of multidimensional arrays paper in APLAN.
