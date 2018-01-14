@@ -10,19 +10,14 @@ If every expression within a bracket pair results in an assignment then a space 
 Within an array definition any item may be a space or an array.
 Within a space definition each expression defines a member.
 Within a space definition any member may be an array or a space.
-
 Within an array definition APLAN does not permit assignments.
 Within a space definition APLAN does not permit unassigned expressions.
-
-
-
 
 An array is specified by listing out its major cells (sub-arrays) recursively. 
 
 Traditional APL literals are valid in an APLAN array, but APLAN is not traditional APL. APLAN is integrated with traditional APL in that any sub-array of an APLAN array may be traditional APL, and vice versa. In other words, APL array notation and APLAN notation can be mixed and matched.  
 
 If an array or sub array can be represented in traditional APL as a literal, it may and often should be.  
-
 
 ## Examples
 A vector of numeric vectors is easy in APL:
