@@ -1,9 +1,21 @@
 APL array notation (APLAN) provides a way to serialize APL arrays and namespaces into text files. In addition, it is designed to be embedded in code, that is it _is_ code, and thus could be built into a future version of the APL interpreter. 
 
 APLAN extends standard APL notation by allowing matching parentheses and brackets to spread over multiple lines, imbuing this previously invalid syntax with meaning. Brackets may delimit arrays or namespaces.
-Within brackets, line breaks delimit major cells of an array or the names of a namespace. Within parentheses, line breaks delimit implicitly enclosed major cells. Furthermore, simple scalars are implicitly raveled and treated as 1-item vectors. 
+Within brackets, line breaks delimit major cells of an array or the names and values of a namespace. Within parentheses, line breaks delimit implicitly enclosed major cells. Furthermore, within line breaks, simple scalars are implicitly raveled and treated as 1-item vectors. 
 
-It follows that brackets delimit arrays of rank 2 or more (or a namespace), and parentheses delimit vectors of depth 2 or more.
+It follows that with respect to arrays, brackets delimit arrays of rank 2 or more, and parentheses delimit arrays of rank 1 with depth 2 or more.
+
+If no expression within a bracket pair results in an assignment then an array is defined.
+If every expression within a bracket pair results in an assignment then a space is defined.
+Within an array definition any item may be a space or an array.
+Within a space definition each expression defines a member.
+Within a space definition any member may be an array or a space.
+
+Within an array definition APLAN does not permit assignments.
+Within a space definition APLAN does not permit unassigned expressions.
+
+
+
 
 An array is specified by listing out its major cells (sub-arrays) recursively. 
 
