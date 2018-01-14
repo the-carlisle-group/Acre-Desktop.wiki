@@ -125,33 +125,6 @@ Notice there is no line break between the closing bracket and the opening parent
       ([1 2⋄3 4] ⋄ ('Kai' 'Phil' 'Norbert'))
 ~~~
 
-
-
-## Common Structures
-The most common structures for arrays that tend to be permanent, saved as part of the source code, and possibly edited manually edited in text files, are lists and matrices.  Long lists can conveniently be spread over multiple lines for easy readability:
-
-~~~
-     ('California'
-      'New York'
-      'Pennsylvania'
-      'Florida')
-~~~
- 
-Tables that a not too wide may specified as one row per line: 
-
-~~~
-     [
-         100 'Continue'
-         101 'Switching Protocols'
-         200 'OK'
-         201 'Created'
-         202 'Accepted'
-         203 'Non-Authoritative Information'
-         204 'No Content'
-         205 'Reset Content'
-     ]
-~~~
-
 ## Tips and Tricks 
 A shape 1, depth 2, vector of character vectors is:
 
@@ -172,7 +145,6 @@ A matrix with one column containing character strings is thus:
         ) 
       ]
 ~~~
-
 
 ## Edge Conditions
 Empty arrays and gratuitously enclosed items require special care to specify. These cases are handled by the reshape and 
