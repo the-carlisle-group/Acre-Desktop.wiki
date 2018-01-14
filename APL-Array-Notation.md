@@ -13,7 +13,7 @@ If an array or sub array can be represented in traditional APL as a literal, it 
 
 A vector of numeric vectors is easy in APL:
 ~~~
-(1 2 3)  (4 5)  (6 7 8 9)
+      (1 2 3)  (4 5)  (6 7 8 9)
 ~~~
 But if lengthy, may be more readable in APLAN:
 ~~~
@@ -125,31 +125,8 @@ Notice there is no line break between the closing bracket and the opening parent
 
 
 
-
-
-
-
-Blank lines and white space before or after a parenthesis or bracket are ignored. Thus the following are all equivalent:
-
-~~~
-[1 2 3
- 2 3 3]
-
-[
- 1 2 3
- 4 5 6
-]
-
-[ 
-
-  1 2 3
-  3 4 6
-
-]
-~~~
-
 ## Common Structures
-The most common structures for arrays that tend to be permanent, saved as part of the source code, are lists and matrices.  Long lists can conveniently be spread over multiple lines for easy readability:
+The most common structures for arrays that tend to be permanent, saved as part of the source code, and possibly edited manually edited in text files, are lists and matrices.  Long lists can conveniently be spread over multiple lines for easy readability:
 
 ~~~
      ('California'
@@ -174,14 +151,7 @@ Tables that a not too wide may specified as one row per line:
 ~~~
 
 ## Tips and Tricks 
-A one-item vector is defined by breaking parentheses over two lines: 
-
-~~~
-      (5 
-      )
-~~~
-
-and a shape 1, depth 2, vector of characters is:
+A shape 1, depth 2, vector of character vectors is:
 
 ~~~
      ('Paul'
