@@ -1,54 +1,135 @@
-APL array notation (APLAN) provides a way to serialize APL arrays into text files.
 
-The design goal of APLAN is to make it possible to represent any arbitrary array, but to make it easy to specify the most common types of arrays, lists and matrices, with no special symbols, and a minimum of syntax. Executable APL code is strictly prohibited.
+APL array notation (APLAN) provides a way to serialize APL arrays into text files. In addition, it is designed to 
+be embedded in code, that is it _is_ code, and thus could be built into a future version of the APL interpreter. 
 
-APLAN extends standard APL notation by allowing matching parentheses and brackets to spread over multiple lines, imbuing this previously invalid syntax with meaning. 
+The design goal of APLAN is to make it possible to represent any arbitrary array, but with a focus on  making it easy to specify the most common types of arrays, lists and matrices, with no special symbols, and a minimum of syntax. Executable APL code is strictly prohibited in APLAN.
 
-Vectors, or arrays of rank 1, may be defined by juxtaposition as is normal in APL:
+APLAN extends standard APL notation by allowing matching parentheses and brackets to spread over multiple lines, imbuing this previously invalid syntax with meaning. Within brackets, line breaks delimit major cells, and within parentheses line breaks delimit the disclose of major cells. Furthermore, simple scalars are implicitly raveled and treated as 1-item vectors. 
+
+If follows that APLAN only represents arrays of rank 2 or more, or rank 1 arrays that have depth greater than 2. This means that simple scalars and simple vectors are always represented in traditional APL.
+
+An array is specified by listing out its major cells (sub-arrays) recursively. 
+
+Traditional APL literals are valid in an APLAN array, but APLAN is not traditional APL. APLAN is integrated with traditional APL in that any sub-array of an APLAN array may be traditional APL, and vice versa. In other words, APL array notation and APLAN notation can be mixed and matched.  
+
+If an array or sub array can be represented in traditional APL as a literal, it may and usually should be.  
+
+A vector of numeric vectors is easy in APL:
+~~~
+(1 2 3)  (4 5)  (6 7 8 9)
+~~~
+But if lengthy, may be more readable in APLAN:
+~~~
+      (1 2 3
+       4 5
+       6 7 8 9)
+~~~
+The line breaks separate the major cells of the 3-item vector. Note that there is an implicit enclose of each item.
+
+A vector of character vectors is easy in APL:
+~~~
+      'Paul' 'Phil' 'Norbert'
+~~~
+But if lengthy, may be more readable and maintainable in APLAN:
+~~~
+      ('Paul'
+       'Phil'
+       'Norbert')
+~~~
+A one item vector of character vectors is not possible in APL without a function, but in APLAN is:
+~~~
+      ('Joe'
+      )
+~~~
+Deeply nested vectors may be done in APL:
+~~~
+      ('US' ('Norbert' 'Paul')) (('UK') ('Phil' 'Kai'))
+~~~
+or in APLAN:
+~~~
+   
+      (('US'
+        'Norbert' 'Paul')
+      ('UK'
+        'Phil' 'Kai'))
 
 ~~~
-   'Phil' 'Paul' 'Bob'
+A matrix has no literal representation in APL, and must be done in APLAN: 
 ~~~
-
-or explicitly by matching parentheses broken over multiple lines:
-
+      [1 2 3
+       3 4 5
+       7 8 9]
 ~~~
- ('Paul'
-  'Bob'
-  'Phil')
+The major cells (rows) may be any type of vector:
 ~~~
-
-Each line break inside matching parenthesis separates the items of the array. This may be thought of as strand
-notation over multiple lines, where each line break is a pair of closing and opening parentheses. 
-
-Matrices, or arrays of rank 2, must be defined explicitly by matching brackets broken over two or more lines.
-A 2 by 3 numeric matrix is:
-
+      ['Phil' 1
+       'Paul' 2
+       'Norbert' 3] 
 ~~~
-[ 1 2 
-  3 4
-  5 6 ]  
+A cube is a matrix of matrices and thus:
 ~~~
+      [[1 2
+        3 4] 
+       [5 6
+        7 8]]
+~~~
+That is, a rank 3 array is a matrix of rank 2 arrays, and thus starts and ends with 2 brackets. A rank 4 array is a matrix of cubes, and thus begins with 3 open brackets. A rank n array begins with n-1 open brackets.
 
-And a 3 by 7 character matrix is:
+Any rank n array may be written as a vector of rank n-1 arrays by replacing the outer brackets with parentheses. Thus the above cube may be converted to a vector of matrices:
 
 ~~~
-[ 'Paul'
-  'Kai'
-  'Norbert'
-]
+      ([1 2
+        3 4]  
+       [5 6
+        7 8])
+~~~
+In fact, the parentheses are redundant if we remove the line breaks between the major cells:  
+
+       [1 2
+        3 4][5 6
+             7 8]
+
+because strand notation applies to APLAN arrays, just as it does to traditional APL arrays. Consider the matrix:
+~~~
+      [1 2
+       3 4]
+~~~
+and the vector of character strings. 
+~~~
+      ('Kai'
+       'Phil'
+       'Norbert')
+~~~
+We may place these side by side, using strand notation to create a two-item vector:
+~~~
+      [1 2
+       3 4]('Kai'
+       'Phil'
+       'Norbert')
 ~~~
 
-Each line break inside matching brackets separates the rows of the matrix. 
-
-Higher rank arrays are also explicitly defined, by extending the matrix notation. For example a 2 by 2 by 2 cube:
+or using diamonds:
 
 ~~~
-[[1 2   
-  3 4]
-  [5 6
-   7 8]]
+      [1 2⋄3 4]('Kai'⋄'Phil'⋄'Norbert')
 ~~~
+
+Of course once we put the vector of vectors on one physical line there is no reason to not make it a traditional APL array:
+
+~~~
+      [1 2⋄3 4]('Kai' 'Phil' 'Norbert')
+~~~
+
+Notice there is no line break between the closing bracket and the opening parenthesis. We could eliminate the strand notation and create a single APLAN array by enclosing the entire array in parenthesis and adding a line break between the two major cells: 
+
+~~~
+      ([1 2⋄3 4] ⋄ ('Kai' 'Phil' 'Norbert'))
+~~~
+
+
+
+
+
 
 In all of these cases we may formally say that line breaks separate the major cells of the array defined by the closest pair of enclosing parentheses or brackets.
 
