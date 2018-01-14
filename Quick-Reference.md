@@ -14,6 +14,8 @@
  Redo           Redo last change ]Undo(ne)         ]Redo item
  Erase          Erase items from a project         ]Erase (namespace|item[s])
  Restore        Bring back items ]Erase(d)         ]Restore item[s]
+ FromAPLAN      Evaluate an APLAN expression       ]FromAPLAN name|"expression"
+ ToAPLAN        Format a value as APLAN            ]ToAPLAN name|"expression"
 ~~~
 
 ## Configuration Parameters
