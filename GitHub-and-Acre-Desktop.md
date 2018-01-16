@@ -23,6 +23,7 @@ In GitHub Desktop, go to **File** menu and select **Add local repository...**. S
 
 Note that you can also use the **New Repository...** menu item. In this case, you need to take care to specify the local path as the parent folder of the existing project, and to enter the last node name of the project folder as the repository name. 
 
+Either way, the Acre Desktop Project is a now a Git repository and  the Git repository is an Acre Project.
 We may now call the project folder an **Acre repository** indicating that is is both an Acre project and a Git repository.
 
 
