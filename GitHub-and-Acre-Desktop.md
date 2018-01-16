@@ -8,7 +8,8 @@ GitHub provides an excellent means of sharing your APL project, managing bugs an
 You need a GitHub account - get this first. Then download and install GitHub Desktop. You will need your GitHub username and password to use GitHub Desktop.
 
 # Git Repositories and Acre Projects
-When you use Git and Acre together, a Git repository and an Acre project are one and the same thing. 
+When you use Git and Acre together, a Git repository and an Acre project are one and the same thing. However, 
+
 
 
 
@@ -22,7 +23,7 @@ In GitHub Desktop, go to **File** menu and select **Add local repository...**. S
 
 Note that you can also use the **New Repository...** menu item. In this case, you need to take care to specify the local path as the parent folder of the existing project, and to enter the last node name of the project folder as the repository name. 
 
-
+We may now call the project folder an **Acre repository** indicating that is is both an Acre project and a Git repository.
 
 
   
