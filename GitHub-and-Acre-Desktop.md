@@ -7,14 +7,9 @@ GitHub provides an excellent means of sharing your APL project, managing bugs an
 # Getting Started 
 You need a GitHub account - get this first. Then download and install GitHub Desktop. You will need your GitHub username and password to use GitHub Desktop.
 
-# Git Repositories and Acre Projects
-When you use Git and Acre together, a Git repository and an Acre project are one and the same thing. However, 
-
-
-
-
-
-# Starting with an Acre Desktop Project  
+# Acre Projects and Git Repositories
+When you use Git and Acre together, a Git repository and an Acre project are one and the same thing.
+However, initially, a project created with Acre Desktop does not know anything about Git. 
 An existing Acre Desktop project can be converted (not the right word, as it is still an Acre project!)
 to a Git repository as follows.  
 
