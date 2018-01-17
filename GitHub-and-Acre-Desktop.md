@@ -14,11 +14,11 @@ An existing Acre Desktop project can be converted (not the right word, as it is 
 to a Git repository as follows.  
 
 In GitHub Desktop, go to **File** menu and select **Add local repository...**. Specify the existing Acre Desktop project folder as the repository path.  GitHub Desktop recognizes that this folder is not (yet) a Git repository, and it asks
-**"Would you like to create a repository here instead?"**  Accept this option, fill in the description and other items, and click **Create Repository**. The Acre Desktop Project is a now a Git repository and  the Git repository is an Acre Project.
+**"Would you like to create a repository here instead?"**  Accept this option, fill in the description and other items, and click **Create Repository**. 
 
 Note that you can also use the **New Repository...** menu item. In this case, you need to take care to specify the local path as the parent folder of the existing project, and to enter the last node name of the project folder as the repository name. 
 
-Either way, the Acre Desktop Project is a now a Git repository and  the Git repository is an Acre Project.
+Either way, the Acre Desktop Project is a now a Git repository and the Git repository is an Acre Project.
 We may now call the project folder an **Acre repository** indicating that is is both an Acre project and a Git repository.
 
 
