@@ -1,5 +1,5 @@
 We are in the early stages of development, and the Wiki often states what should be, not what is.
-here we not features documented by not implemented.
+Here we note features documented by not yet implemented.
 
 1. **Open** parameter of acreconfig.txt. 
 1. **Load** parameter of acreconfig.txt.
