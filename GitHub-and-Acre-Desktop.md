@@ -21,5 +21,7 @@ Note that you can also use the **New Repository...** menu item. In this case, yo
 Either way, the Acre Desktop Project is a now a Git repository and the Git repository is an Acre Project.
 We may now call the project folder an **Acre repository** indicating that is is both an Acre project and a Git repository.
 
-
+# Critical issue with .gitignore
+It is critical that .gitignore file exists (and is set to ignore .acre) before the .acre folder appears in the repository. 
+It is too late to add it after the fact.
   
