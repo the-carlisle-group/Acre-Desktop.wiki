@@ -9,7 +9,9 @@ Once you start working with Acre Desktop, you will wonder how you lived without 
 
 Check out the few pages listed on the right.
 
-Contribute! Report bugs, give us feedback and ideas for enhancements. 
+Contribute! Report bugs, give us feedback and ideas for enhancements.
+
+Note that the wiki may outrun the implementation from time to time. 
 
 ## Credits
 Acre Desktop is an open source project funded by The Carlisle Group.
