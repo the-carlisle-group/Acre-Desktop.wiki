@@ -21,6 +21,10 @@ Note that you can also use the **New Repository...** menu item. In this case, yo
 Either way, the Acre Desktop Project is a now a Git repository and the Git repository is an Acre Project.
 We may now call the project folder an **Acre repository** indicating that is is both an Acre project and a Git repository.
 
+# A Brief Introduction to Git
+A good way to get an introduction to GitHub and Git is to take a familiar APL workspace, say DFNS, create an Acre test project, turn it into a repository as outlined above, and open it up simultaneously in Acre and in GitHub Desktop. Create some branches, make some changes in Acre. Switch branches. _**Always reload the Acre project when you switch branches**_
+
+
 # Critical issue with .gitignore
 It is critical that .gitignore file exists (and is set to ignore .acre) before the .acre folder appears in the repository. 
 It is too late to add it after the fact.
