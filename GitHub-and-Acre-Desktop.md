@@ -22,10 +22,11 @@ Either way, the Acre Desktop Project is a now a Git repository and the Git repos
 We may now call the project folder an **Acre repository** indicating that is is both an Acre project and a Git repository.
 
 # A Brief Introduction to Git
-A good way to get an introduction to GitHub and Git is to take a familiar APL workspace, say DFNS, create an Acre test project, turn it into a repository as outlined above, and open it up simultaneously in Acre and in GitHub Desktop. Create some branches, make some changes in Acre. Switch branches. _**Always reload the Acre project when you switch branches**_
+A good way to get an introduction to GitHub and Git is to take a familiar APL workspace, say DFNS, create an Acre test project, turn it into a repository as outlined above, and open it up simultaneously in Acre and in GitHub Desktop. Create some branches in GitHub Desktop, make some changes in the Acre project. Commit changes in GitHub Desktop. Switch branches. 
 
+_**Always reload the Acre project when you switch branches.**_ When you switch braches in Git, the contents of the APLSource folder (and everything else in the project folder except stuff explicitly ignored) is changed to reflect the currently selected branch. If your Acre project is open in the APL Session, it does not know that you have changed branches. Your current workspace will then be out of sync with what is one disk, and must be re-opened to get back in sync. A future version of Acre-Desktop may be "Git-Aware" and warn you about this, or even simply re-load your project automatically for you, or may give you the ability to switch branches directly from the APL Session.    
 
 # Critical issue with .gitignore
 It is critical that .gitignore file exists (and is set to ignore .acre) before the .acre folder appears in the repository. 
-It is too late to add it after the fact.
+It is too late to add it after the fact. Acre Desktop will do this for us, but this is not yet implemented. 
   
