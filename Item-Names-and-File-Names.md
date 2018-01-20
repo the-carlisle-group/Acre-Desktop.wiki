@@ -49,7 +49,7 @@ This technique has several useful properties. An all-lowercase name has a case c
 
 
 ## The CaseCode Configuration Parameter
-The use of case codes in file names is controlled by the CaseCode configuration parameter in the project's configuration file. If CaseCode is 1, the default, case codes are inserted and enforced in file names. If CaseCode is 0, case codes are not used. The CaseCode parameter may be explicitly set when creating a project by supplying a 3rd argument:
+The use of case codes in file names is controlled by the CaseCode configuration parameter in the project's configuration file (:construction: This feature not yet implemented). If CaseCode is 1, the default, case codes are inserted and enforced in file names. If CaseCode is 0, case codes are not used. The CaseCode parameter may be explicitly set when creating a project by supplying a 3rd argument:
 
 ~~~
       CreateProject ProjectFolder ProjectSpace [CaseCode]  
