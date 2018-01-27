@@ -35,4 +35,4 @@ will put the command's entire result and overwrite all subsequent results from a
 ```
         ]acre.cmd args[result←'' ⋄ ...
 ```
-will cease to affect the destination of the command's result.
+will cease to control the destination of the command's result.
