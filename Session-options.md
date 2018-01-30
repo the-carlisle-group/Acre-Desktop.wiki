@@ -7,18 +7,27 @@ Values subsist for the duration of the session or until set again.
 
 ## Messages
 By default acre writes messages - if any - to the session. This can be changed in different ways by setting the `messages` option.
-```
+
+* Discard all acre's messages:
+  ```
         ]acre.cmd args [messages←'off' ⋄ ...
-```
-will discard all acre's messages.
-```
+  ```
+
+* Collect messages on global variable `#.myMessage`:
+  ```
         ]acre.cmd args [messages←'#.myMessage' ⋄ ...
-```
-will append messages to `#.myMessage` unless `#.myMessage` is a function which will be called with the message as argument and will be expected to return a result which will be ignored.
-```
+  ```
+* Pass message to a function:
+  ```
+        ]acre.cmd args [messages←'#.myFunction' ⋄ ...
+  ```
+  The function will be called with the message as argument and will be expected to return a result which will be ignored.
+
+* Reset:
+  ```
         ]acre.cmd args [messages←'on' ⋄ ...
-```
-or anything else directs messages to the session.
+  ```
+  `on` or anything else will direct messages to the session.
 
 ## Rows and Result
 By default, acre commands return their results via `⎕SE.UCMD`. As with any other user command the result can be intercepted by assignment:
@@ -26,19 +35,26 @@ By default, acre commands return their results via `⎕SE.UCMD`. As with any oth
         ]a←command args
 ```
 Acre adds two options to control this more precisely - particularly useful for commands that return large amounts of data.
-```
+
+* Restrict number of rows returned
+   ```
         ]acre.cmd args [rows←30 ⋄ ...
-```
-will return only the first 30 rows (or any other number) of each result to `⎕SE.UCMD`'s result and thence to the session or an intercept.
-```
+   ```
+   will return only the first 30 rows (or any other number) of each result to `⎕SE.UCMD`'s result and thence to the session or an intercept.
+
+* Return entire result
+  ```
         ]acre.cmd args [rows←⍬ ⋄ ...
-```
-will return the entire result.
-```
+   ```
+
+* Assign result to a variable
+  ```
         ]acre.cmd args [result←'#.myResult' ⋄ ...
-```
-will put the command's entire result and overwrite all subsequent results from acre commands into `#.myResult` irrespective of the current setting of `rows`.`
-```
+  ```
+  This will overwrite all subsequent results from acre commands into `#.myResult` irrespective of the current setting of `rows`.`
+
+* Reset
+  ```
         ]acre.cmd args[result←'' ⋄ ...
-```
-will cease to control the destination of the command's result.
+   ```
+   This will cease to control the destination of the command's result.
