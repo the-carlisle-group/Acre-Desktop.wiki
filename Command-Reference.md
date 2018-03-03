@@ -1,6 +1,6 @@
 ## CreateProject
 
-`]Acre.CreateProject projectfolder projectspace [casecode]
+`]Acre.CreateProject projectfolder projectspace [casecode]`
 
 Creates a new project *projectfolder* with source code in *projectspace*.
 If the optional parameter casecode is 1 (the default value), item file names are written with case codes.
