@@ -52,3 +52,4 @@ See [Item Names and File Names](https://github.com/the-carlisle-group/Acre-Deskt
 
 **KeepHistory** is a boolean flag (values "On" or "Off") indicating whether or not Acre Desktop should store the history of workspace items.
 The default value is "On". When switched "off", the commands "Changes", "Restore", "Undo", "Redo" and "PurgeHistory" are disabled.
+See [Local Change History](https://github.com/the-carlisle-group/Acre-Desktop/wiki/Local-Change-History) for further details.
