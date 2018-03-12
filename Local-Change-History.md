@@ -6,4 +6,4 @@ Changes may occur to item files outside of the immediate purview of Acre Desktop
 
 At some point, simply for space, and possibly for performance, it is necessary to purge the local change history. You may decide to do this regularly, every time you do a commit in your SCM system, or from time to time if the history files grow large. The process can be automated in conjunction with your SCM system.
 
-History related methods and facilities can be switched of with the [KeepHistory](https://github.com/the-carlisle-group/Acre-Desktop/wiki/The-Project-Configuration-File) configuration parameter.
+History related methods and facilities can be switched of with the [KeepHistory](https://github.com/the-carlisle-group/Acre-Desktop/wiki/The-Project-Configuration-File#configuration-parameters) configuration parameter.
