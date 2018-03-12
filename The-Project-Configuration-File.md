@@ -15,6 +15,8 @@ The file format may either be a JSON object or a scripted APL namespace. For exa
       Open←'Rumba' 'Utilities'  
       Load←'c:/Projects/APLTeam/Help'
       StartUp←'Initialize'
+      KeepHistory←'On'
+      CaseCode←'On'
 :EndNamespace
 ~~~
 
@@ -22,11 +24,13 @@ is equivalent to this:
 
 ~~~
 {
-      "ProjectName": "Rumba"
+      "ProjectName": "FlipDB"
       "ProjectSpace": "#.CarlisleRumba"
       "Open": ["Rumba", "Utilities"] 
       "Load": "c:/Projects/APLTeam/Help"
       "StartUp": "Initialize"
+      "KeepHistory": "On"
+      "CaseCode": "On"
 }
 ~~~
 
@@ -42,6 +46,9 @@ and the target namespace. The project folder may be fully qualified or relative 
 
 **StartUp**  is an expression to be executed in the project namespace, after all included projects are opened or loaded. Called functions should be fully qualified or relative to the project space.
 
-**CaseCode** (:construction: Not yet implemented) is a boolean flag indicating whether or not Acre Desktop should use case-codes when creating file names.
-The default value is 1. 
+**CaseCode** (:construction: Not yet implemented) is a boolean flag (values "On" or "Off") indicating whether or not Acre Desktop should use case-codes when creating file names.
+The default value is "On". 
 See [Item Names and File Names](https://github.com/the-carlisle-group/Acre-Desktop/wiki/Item-Names-and-File-Names) for details.
+
+**KeepHistory** is a boolean flag (values "On" or "Off") indicating whether or not Acre Desktop should store the history of workspace items.
+The default value is "On". When switched "off", the commands "Changes", "Restore", "Undo", "Redo" and "PurgeHistory" are disabled.
