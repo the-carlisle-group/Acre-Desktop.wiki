@@ -21,14 +21,15 @@
 ## Configuration Parameters
 
 ~~~
-Parameter       Description
-=========       ==========================================
-ProjectSpace    The namespace for the project.
-Open            A list of additional projects to open.
-Load            A list of additional projects to load.
-Startup         An expression to execute on open or load.
-CaseCode        Use case codes (1) or not (0).
+Parameter       Description                                         Default
+=========       =================================================== =====
+CaseCode        Use case codes (1 or `'On'`) or not (0 or `'Off'`). `'On'`
+KeepHistory     Should acre keep a local history of all changes?    `'On'`
+Load            A list of additional projects to load.              n/a
+Open            A list of additional projects to open.              n/a
+ProjectSpace    The namespace for the project.                      Defined by `]CreateProject`
+Startup         An expression to execute on open or load.           None
 ~~~
 
 :construction: Parameter CaseCode under construction.
-  
+ 
