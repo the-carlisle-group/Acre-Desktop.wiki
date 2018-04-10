@@ -32,5 +32,5 @@ If your Acre project is open in the APL Session, it does not know that you have 
 
 ## Critical issue with .gitignore
 
-It is critical that .gitignore file exists (and is set to ignore .acre) before the .acre folder appears in the repository. 
+It is critical that the .gitignore file exists (and is set to ignore .acre) before the .acre folder appears in the repository. 
 It is too late to add it after the fact.
