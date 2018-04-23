@@ -1,1 +1,15 @@
-<<GlobalTOC("Table of Contents")>>
+* [Home](Home)
+* Basics
+  * [Working with Projects](Working-with-Projects)
+  * [APL Items in Text Files](APL-Items-in-Text-Files)
+  * [APL Array Notation](APL-Array-Notation)
+  * [Item Names and File Names](Item-Names-and-File-Names)
+  * [The Project Configuration File](The-Project-Configuration-File)
+  * [Local Change History](Local-Change-History)
+  * [Features Not Implemented](Features-Not-Implemented)
+  * [Quick Reference](Quick-Reference)
+  * [GitHub and Acre Desktop](GitHub-and-Acre-Desktop)
+* Misc
+  * [Advanced features](Advanced-features)
+  * [Session Options](Session-Options)
+* [Command Reference](Command-Reference)
