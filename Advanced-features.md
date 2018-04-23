@@ -5,9 +5,9 @@ Navigate this page:
 
 * [Overview](#overview])
 * [File Names](#file-names)
-  * [Source Files](#source-files)
-  * [Change Files](#change-files)
-  * [Delete Files](#delete-files)
+  * [Source Files](#source-filenames)
+  * [Change Files](#change-filenames)
+  * [Delete Files](#delete-filenames)
 * [Name Class](#name-class)
 * [Item Name](#item-name)
 * [Version Number](#version-number)
@@ -21,7 +21,7 @@ However, there are advanced features available you might well need every now and
 
 There are three methods available associated with filenames.
 
-## Change Filename
+## Change Filenames
 
 Change as well as delete files live in the folder `.acre/changes` which only exists in case the acre config file carries a statement `KeepHistory←'On'`. Note that if such a statement is missing it defaults to "On".
 
@@ -35,7 +35,7 @@ The right argument must be the fully qualified name of any object (function, ope
 
 The result is the fully qualified name of the change file.
 
-## Delete Filename
+## Delete Filenames
 
 Change as well as delete files live in the folder `.acre/changes` which only exists in case the acre config file carries a statement `KeepHistory←'On'`. Note that if such a statement is missing it defaults to "On".
 
@@ -49,7 +49,7 @@ The right argument must be the fully qualified name of any object (function, ope
 
 The result is the fully qualified name of the delete file.
 
-## Source Filename
+## Source Filenames
 
 Source files live in the folder `APLSource`.
 
