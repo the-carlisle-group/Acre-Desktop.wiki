@@ -1,24 +1,77 @@
+> **_Note: this is work in progress!_**
+
+Navigate this page:
+
+
+* [Overview](#Overview])
+* [File Names](#File-names)
+  * [Source Files](#Source-Files)
+  * [Change Files](#Change-Files)
+  * [Delete Files](#Delete-Files)
+* [Name Class](#Name-Class)
+* [Item Name](#Item-Name)
+* [Version Number](#Version-Number)
+
+## Overview
 Acre desktop is designed to offer as few commands as possible. Those commands should suffice for 90% of your work.
 
-However, sometimes you will have the need for additional features. Those are available via the `run` function which is available as `⎕se.acre.run` once any acre user command is executed, forcing acre to be loaded into `⎕SE`.
+However, there are advanced features available you might well need every now and then. All these features are available via the `⎕se.acre.run` function which becomes available once _any_ acre user command is executed, forcing acre to be loaded into `⎕SE`.
+
+## File names
+
+There are three methods available associated with filenames.
+
+## Change Filename
+
+Change as well as delete files live in the folder `.acre/changes` which only exists in case the acre config file carries a statement `KeepHistory←'On'`. Note that if such a statement is missing it defaults to "On".
+
+You can request the name of a change file by specifying an object in the workspace:
+
+```
+      'changefile'⎕SE.acre.run #.Foo.Whatever
+```
+
+The right argument must be the fully qualified name of any object (function, operator, variable, class, interface, scripted namespace) in the current namespace. 
+
+The result is the fully qualified name of the change file.
+
+## Delete Filename
+
+Change as well as delete files live in the folder `.acre/changes` which only exists in case the acre config file carries a statement `KeepHistory←'On'`. Note that if such a statement is missing it defaults to "On".
+
+You can request the name of a delete file by specifying an object in the workspace:
+
+```
+      'deletefile'⎕SE.acre.run #.Foo.Whatever
+```
+
+The right argument must be the fully qualified name of any object (function, operator, variable, class, interface, scripted namespace) that was once part of the project before it was deleted by executing the command `]acre.Erase`.
+
+The result is the fully qualified name of the delete file.
+
+## Source Filename
+
+Source files live in the folder `APLSource`.
+
+You can request the name of a source file by specifying an object in the workspace:
+
+```
+      'sourcefile'⎕SE.acre.run #.Foo.Whatever
+```
+
+The right argument must be the fully qualified name of any object (function, operator, variable, class, interface, scripted namespace) in the current namespace.
+
+The result is the fully qualified name of the source file.
+
+
+## Name Class
+...
 
 ## Version number
 
 To get acre's current version number:
 
 ```
-      'getversion'⎕SE.acre.run ''
+      'version'⎕SE.acre.run ''
  Acre  4.2.0  2018-04-04 
 ```
-
-## Name of a change file
-
-If you are in need for the name of a change file:
-
-```
-      'changefile'⎕SE.acre.run #.Foo.Whatever
-```
-
-The right argument must be the fully qualified name of any object (function, operator, variables, class, interface, scripted namespace) in the current namespace. 
-
-The result is the fully qualified name of the change file which lives inside the folder `.acre/changes` but only when the acre config file carries `KeepHistory←'On'`
