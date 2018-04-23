@@ -3,14 +3,14 @@
 Navigate this page:
 
 
-* [Overview](#Overview])
-* [File Names](#File-names)
-  * [Source Files](#Source-Files)
-  * [Change Files](#Change-Files)
-  * [Delete Files](#Delete-Files)
-* [Name Class](#Name-Class)
-* [Item Name](#Item-Name)
-* [Version Number](#Version-Number)
+* [Overview](#overview])
+* [File Names](#file-names)
+  * [Source Files](#source-files)
+  * [Change Files](#change-files)
+  * [Delete Files](#delete-files)
+* [Name Class](#name-class)
+* [Item Name](#item-name)
+* [Version Number](#version-number)
 
 ## Overview
 Acre desktop is designed to offer as few commands as possible. Those commands should suffice for 90% of your work.
