@@ -1,12 +1,12 @@
 Navigate this page:
 
-* [Overview](#Overview])
-  * [Shortcuts](#Shortcuts)
-  * [Asking for help](#Asking-for-help)
-* [Flags available](#Flags-available)
+* [Overview](#overview])
+  * [Shortcuts](#shortcuts)
+  * [Asking for help](#asking-for-help)
+* [Flags available](#flags-available)
   * [Messages](#Messages)
-  * [Tracking changes](#Tracking-changes)
-  * [Define dependencies](#Define-dependencies)
+  * [Tracking changes](#tracking-changes)
+  * [Define dependencies](#define-dependencies)
 
 ## Overview
 
