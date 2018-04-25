@@ -153,11 +153,15 @@ Examples:
  .function 
 2
       ⍝ Third example
+      ≡⎕←'nameclass'⎕SE.acre.run '#.DoesNotExist'
+ .*
+2
+      ⍝ Fourth example
       ⍴'nameclass'⎕SE.acre.run '#.vars' '#.dfns'
 2
 ```
 
-* In the second example the file extension is `.*` because the object does not exist in the workspace and therefore the [name class](#name class) cannot be determined.
+* In the third example the file extension is `.*` because the object does not exist in the workspace and therefore the [name class](#name class) cannot be determined.
 * The result is always nested. In case the right argument is simple the length of the nested result is 1. If the right argument is a vector of text vectors (as in the third example) then the length of the result matches the length of the argument.
 * `nameclass` always returns a non-empty result, no matter whether the object(s) specified live inside an opened acre project or not.
 
