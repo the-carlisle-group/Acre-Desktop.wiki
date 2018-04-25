@@ -38,7 +38,7 @@ The right argument must be the fully or relatively qualified name of a function,
 
 The result is the fully qualified name of the source file. There might or might not be a source file with that name.
 
-The extension of the file depends on the type of object. See [`nameclass`](#name-class) for details.
+The extension of the file depends on the type of object. See [`Name Class`](#name-class) for details.
 
 Examples with `CaseCode←'On'`:
 
@@ -63,7 +63,7 @@ Examples with `CaseCode←'On'`:
 
 Notes:
 
-* In the second example the file extension is `.*` because the object does not exist in the workspace and therefore the [name class](#name class) cannot be determined.
+* In the second example the file extension is `.*` because the object does not exist in the workspace and therefore the [name class](#name-class) cannot be determined.
 * The result is always nested. In case the right argument is simple the length of the nested result is 1. If the right argument is a vector of text vectors (as in the third example) then the length of the result matches the length of the argument.
 * If the object does not live inside an open acre project then the result is an empty vector, no matter whether the object actually exists or not.
 
