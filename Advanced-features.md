@@ -168,7 +168,7 @@ Examples:
 
 ## Item Name
 
-`itemname` requires a [`Source File`](#source-filenames) as input. It is useful in case `CaseCode←'On'`. It returns the original item name without the coding involved to get around Window's inability to distinguish between lowercase and uppercase in folder names and file names. For details on the subject see [Item Names and File Names](#item-names-and-file-names).
+`itemname` requires a [`Source File`](#source-filenames) as input. It is useful in case `CaseCode←'On'`. It returns the original item name without the coding involved to get around Window's inability to distinguish between lowercase and uppercase in folder names and file names. For details on the subject see [Item Names and File Names](item-names-and-file-names).
 
 Examples with `CaseCode←'On'`:
 
