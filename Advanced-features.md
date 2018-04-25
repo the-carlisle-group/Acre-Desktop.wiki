@@ -1,5 +1,3 @@
-> **_Note: this is work in progress!_**
-
 Navigate this page:
 
 
