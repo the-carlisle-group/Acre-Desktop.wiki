@@ -1,3 +1,16 @@
+Navigate this page:
+* [CreateProject](#createproject)
+* [OpenProject](#openproject)
+* [LoadProject](#loadproject)
+* [Projects](#projects)
+* [Stats](#stats)
+* [Changes](#changes)
+* [PurgeHistory](#purgehistory)
+* [Undo](#undo)
+* [Redo](#redo)
+* [Erase](#erase)
+* [Restore](#restore)
+
 ## CreateProject
 
 `]Acre.CreateProject projectfolder projectspace [casecode]`
@@ -85,4 +98,4 @@ Erase one or more items.
 
 `]Acre.Restore item`
 
-Restore deleted item subject to local change history.
+Restore deleted item subject from the local change history.
