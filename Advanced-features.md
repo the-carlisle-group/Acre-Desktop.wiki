@@ -1,12 +1,13 @@
 Navigate this page:
 
 
-* [Overview](#overview)
+* [Overview](#overview])
 * [File Names](#file-names)
   * [Source Files](#source-filenames)
   * [Change Files](#change-filenames)
   * [Delete Files](#delete-filenames)
 * [Name Class](#name-class)
+* [Item Name](#item-name)
 * [Version Number](#version-number)
 
 ## Overview
@@ -39,41 +40,66 @@ The result is the fully qualified name of the source file. There might or might 
 
 The extension of the file depends on the type of object. See [`nameclass`](#name-class) for details.
 
-Example with `CaseCode←'On'`:
+Examples with `CaseCode←'On'`:
 
 ```
       ⍝ #.myAcreProject is an open acre project
       #.myAcreProject.myDfns←{⍵}
-      'sourcefile'⎕se.acre.run'#.myAcreProject.myDfns'
-C:/.../myAcreProject/APLSource/myDfns-4.function 
-      'sourcefile'⎕se.acre.run'#._Fire.DoesNotExist'
-C:/.../myAcreProject/DoesNotExist-91.* 
+      ⍝ First example:
+      ≡⎕←'sourcefile'⎕se.acre.run '#.myAcreProject.myDfns'
+ C:/.../myAcreProject/APLSource/myDfns-4.function 
+2
+      ⍝ Second example:
+      ≡⎕←'sourcefile'⎕se.acre.run '#.myAcreProject.DoesNotExist'
+ C:/.../myAcreProject/DoesNotExist-91.* 
+2
+      ⍝ Third example:
+      ⍴'sourcefile'⎕se.acre.run 10⍴⊂'#.myAcreProject.myDfns'
+10
+      ⍝ Fourth example:
+      ⍴'sourcefile'⎕se.acre.run '#.DoesNotEixst'
+0
 ```
 
-In the second example the file extension is `.*` because the object does not exist in the workspace and therefore the [name class](#name class) cannot be determined.
+Notes:
+
+* In the second example the file extension is `.*` because the object does not exist in the workspace and therefore the [name class](#name class) cannot be determined.
+* The result is always nested. In case the right argument is simple the length of the nested result is 1. If the right argument is a vector of text vectors (as in the third example) then the length of the result matches the length of the argument.
+* If the object does not live inside an open acre project then the result is an empty vector, no matter whether the object actually exists or not.
 
 
 ### Change Filenames
 
 The right argument must be the fully or relatively qualified name of a function, operator, variable, class, interface or scripted namespace in a namespace that is part of an open acre project.
 
-
 The extension of the file is `.change`. Before that there is the [name class](#name-class), also separated by a dot from the rest of the filename. The name class depends on the type of the object.
 
 The result is the fully qualified name of the change file. There might or might not be a change file with that name.
 
-Example with `CaseCode←'On'`:
+Examples with `CaseCode←'On'`:
 
 ```
       ⍝ #.myAcreProject is an open acre project
       #.myAcreProject.myDfns←{⍵}
-      'changefile'⎕se.acre.run'#.myAcreProject.myDfns'
-C:/.../myAcreProject/APLSource/myDfns-4.function 
+      ⍝ First example:
+      ≡⎕←'changefile'⎕se.acre.run '#.myAcreProject.myDfns'
+ C:/.../myAcreProject/APLSource/myDfns-4.function 
+2
+      ⍝ Second example:
+      ≡⎕←'sourcefile'⎕se.acre.run '#.myAcreProject.DoesNotExist'
+ C:/.../myAcreProject/DoesNotExist-91.* 
+2
+      ⍝ Third example:
+      ⍴'changefile'⎕se.acre.run 10⍴⊂'#.myAcreProject.myDfns'
+10
+      ⍝ Fourth example:
+      ⍴'changefile'⎕se.acre.run '#.DoesNotEixst'
+0
 ```
 
-Note that in case the object does not exist the name class is `.*`.
-
-The result is the fully qualified name of the change file.
+* In the second example the file extension is `.*` because the object does not exist in the workspace and therefore the [name class](#name class) cannot be determined.
+* The result is always nested. In case the right argument is simple the length of the nested result is 1. If the right argument is a vector of text vectors (as in the third example) then the length of the result matches the length of the argument.
+* If the object does not live inside an open acre project then the result is an empty vector, no matter whether the object actually exists or not.
 
 ### Delete Filenames
 
@@ -83,43 +109,84 @@ The extension of the file is `.delete`. Before that there is the [name class](#n
 
 The result is the fully qualified name of the change file. There might or might not be a delete file with that name.
 
-Example with `CaseCode←'On'`:
+Examples with `CaseCode←'On'`:
 
 ```
       ⍝ #.myAcreProject is an open acre project
       #.myAcreProject.myDfns←{⍵}
-      'deletefile'⎕se.acre.run'#.myAcreProject.myDfns'
-C:/.../myAcreProject/.acre/changes/myDfns-4.*.delete 
+      ⍝ First example:
+      ≡⎕←'deletefile'⎕se.acre.run '#.myAcreProject.myDfns'
+ C:/.../myAcreProject/.acre/changes/myDfns-4.*.delete 
+2
+      ⍝ Second example:
+      ≡⎕←'deletefile'⎕se.acre.run '#.myAcreProject.DoesNotExist'
+ C:/.../myAcreProject/.acre/changes/DoesNotExist-91.*.delete 
+2
+      ⍝ Third example:
+      ⍴'deletefile'⎕se.acre.run 10⍴⊂'#.myAcreProject.myDfns'
+10
+      ⍝ Fourth example:
+      ⍴'deletefile'⎕se.acre.run '#.DoesNotEixst'
+0
 ```
 
-Note that in case the object does not exist in the workspace the name class is `.*`.
+* In the second example the file extension is `.*` because the object does not exist in the workspace and therefore the [name class](#name class) cannot be determined.
+* The result is always nested. In case the right argument is simple the length of the nested result is 1. If the right argument is a vector of text vectors (as in the third example) then the length of the result matches the length of the argument.
+* If the object does not live inside an open acre project then the result is an empty vector, no matter whether the object actually exists or not.
 
-The result is the fully qualified name of the change file. There might or might not be a delete file with that name.
 
-
-### Name class
+## Name class
 
 The name class is added by acre to any change and/or delete files; it indicates the type of object. 
 
 Examples:
 
 ```
+      ⍝ First example
       #.vars←1 2 3
-      'nameclass'⎕SE.acre.run'#.vars'
-.array 
+      ≡⎕←'nameclass'⎕SE.acre.run '#.vars'
+ .array
+2
+      ⍝ Second example 
       #.dfns←{⍵}
-      'nameclass'⎕SE.acre.run'#.dfns'
+      ≡⎕←'nameclass'⎕SE.acre.run '#.dfns'
  .function 
+2
+      ⍝ Third example
+      ⍴'nameclass'⎕SE.acre.run '#.vars' '#.dfns'
+2
 ```
 
-In case the object does not exist in the current workspace the name class cannot be determined. In this case `.*` is returned:
+* In the second example the file extension is `.*` because the object does not exist in the workspace and therefore the [name class](#name class) cannot be determined.
+* The result is always nested. In case the right argument is simple the length of the nested result is 1. If the right argument is a vector of text vectors (as in the third example) then the length of the result matches the length of the argument.
+* `nameclass` always returns a non-empty result, no matter whether the object(s) specified live inside an opened acre project or not.
+
+
+## Item Name
+
+`itemname` requires a [`Source File`](#source-filenames) as input. It is useful in case `CaseCode←'On'`. It returns the original item name without the coding involved to get around Window's inability to distinguish between lowercase and uppercase in folder names and file names. For details on the subject see [Item Names and File Names](#item-names-and-file-names).
+
+Examples with `CaseCode←'On'`:
 
 ```
-      'nameclass'⎕SE.acre.run'#.DoesNotExist'
-.* 
+      ⍝ #.myAcreProject is an open acre project
+      #.myAcreProject.myDfns←{⍵}
+      ⍝ First example:
+      sf←'sourcefile'⎕se.acre.run '#.myAcreProject.myDfns'
+      ≡⎕←'itemname'⎕se.acre.run sf
+ '#.myAcreProject.myDfns'
+2
+      ⍝ Second example:
+      ≡⎕←'itemname'⎕SE.acre.run 'sourcefile'⎕SE.acre.run'#.myAcreProject.DoesNotExist'
+ #.myAcreProject.DoesNotExist 
+2
+      ⍝ Third example:
+      ⍴'sourcefile'⎕se.acre.run 10⍴⊂'#.myAcreProject.myDfns'
+10
+      ⍝ Fourth example:
+      ⍬≡⍴'itemname'⎕SE.acre.run 'sourcefile'⎕SE.acre.run'#.DoesNotExist'
+1
 ```
-
-The object specified does not have to live in a namespace that is part of an open acre project.
 
 
 ## Version number
