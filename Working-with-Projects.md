@@ -1,3 +1,14 @@
+Navigate this page:
+
+* [Creating a Project](#creating-a-project)
+* [Deleting a Project](#deleting-a-project)
+* [Moving a Project](#moving-a-project)
+* [Copying a project](#copying-a-project)
+* [Combining Projects](#combining-projects)
+* [Moving or Copying Items](#moving-or-copying-items)
+* [Organizing Projects](#organizing-projects)
+* [Cross Project Calls](#cross-project-calls)
+
 ## Creating a Project
 Use the `]acre.CreateProject` command to create a new project.
 
@@ -11,7 +22,7 @@ To delete a project, delete the project folder in the operating system.
 To move the location of a project in the workspace, edit the acreconfig.txt and change the ProjectSpace parameter.
 To move a project on the disk, move the folder.
 
-## Copying a project
+## Copying a Project
 To copy a project, load it and create a new project:
 ~~~
 ]LoadProject c:/MyProject #.CopyOfMyProject
