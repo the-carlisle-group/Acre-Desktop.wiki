@@ -1,3 +1,10 @@
+Navigate this page:
+* [Overview](#overview)
+* [Examples](#examples)
+* [Tips and Tricks](#tips-and-tricks)
+* [Edge Conditions](#edge-conditions)
+
+## Overview
 APL array notation (APLAN) provides a way to serialize APL arrays and namespaces into text files. In addition, it is designed to be embedded in code, that is it _is_ code, and thus could be built into a future version of the APL interpreter. 
 
 APLAN extends standard APL notation by allowing matching parentheses and brackets to spread over multiple lines, imbuing this previously invalid syntax with meaning. Brackets may delimit arrays or namespaces.
