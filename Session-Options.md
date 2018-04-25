@@ -1,6 +1,6 @@
 Navigate this page:
 
-* [Overview](#overview])
+* [Overview](#overview)
   * [Shortcuts](#shortcuts)
   * [Asking for help](#asking-for-help)
 * [Flags available](#flags-available)
