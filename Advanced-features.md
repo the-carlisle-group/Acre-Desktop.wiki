@@ -19,11 +19,13 @@ However, there are advanced features available you might well need every now and
 
 ## File names
 
-There are three methods available associated with filenames.
+There are three methods available associated with filenames. All return a fully qualified filename.
 
 ## Change Filenames
 
-Change as well as delete files live in the folder `.acre/changes` which only exists in case the acre config file carries a statement `KeepHistory←'On'`. Note that if such a statement is missing it defaults to "On".
+Change as well as delete files live in the folder `.acre/changes` which only exists in case either the acre config file carries a statement `KeepHistory←'On'` or such a statement is missing because the default is "On".
+
+The extension of the file depends on the type of object. See [`nameclass`](#name-class) for details.
 
 You can request the name of a change file by specifying an object in the workspace:
 
@@ -31,13 +33,15 @@ You can request the name of a change file by specifying an object in the workspa
       'changefile'⎕SE.acre.run #.Foo.Whatever
 ```
 
-The right argument must be the fully qualified name of any object (function, operator, variable, class, interface, scripted namespace) in the current namespace. 
+The right argument must be the fully qualified name of any object (function, operator, variable, class, interface, scripted namespace) in the current workspace. 
 
 The result is the fully qualified name of the change file.
 
 ## Delete Filenames
 
-Change as well as delete files live in the folder `.acre/changes` which only exists in case the acre config file carries a statement `KeepHistory←'On'`. Note that if such a statement is missing it defaults to "On".
+Change as well as delete files live in the folder `.acre/changes` which only exists in case either the acre config file carries a statement `KeepHistory←'On'` or such a statement is missing because the default is "On".
+
+The extension of the file depends on the type of object. See [`nameclass`](#name-class) for details.
 
 You can request the name of a delete file by specifying an object in the workspace:
 
@@ -64,8 +68,27 @@ The right argument must be the fully qualified name of any object (function, ope
 The result is the fully qualified name of the source file.
 
 
-## Name Class
-...
+## Name class
+
+This is the file extension used by acre in order to signal the type of object.
+
+Examples:
+
+```
+      #.vars←1 2 3
+      'nameclass'⎕SE.acre.run'#.vars'
+.array 
+      #.dfns←{⍵}
+      'nameclass'⎕SE.acre.run'#.dfns'
+ .function 
+```
+
+In case the object does not exist in the current workspace the name class cannot be determined. In this case `.*` is returned:
+
+```
+      'nameclass'⎕SE.acre.run'#.DoesNotExist'
+.* 
+```
 
 ## Version number
 
