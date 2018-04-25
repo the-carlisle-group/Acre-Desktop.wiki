@@ -13,64 +13,96 @@ Navigate this page:
 * [Version Number](#version-number)
 
 ## Overview
-Acre desktop is designed to offer as few commands as possible. Those commands should suffice for 90% of your work.
+Acre desktop is designed to offer as few commands as possible. Those commands should suffice for the vast majority of your work.
 
 However, there are advanced features available you might well need every now and then. All these features are available via the `⎕se.acre.run` function which becomes available once _any_ acre user command is executed, forcing acre to be loaded into `⎕SE`.
 
+BTW, the easiest way to achive that is to ask acre for a list of open projects with
+
+```
+      ]acre.Projects
+```
+
 ## File names
 
-There are three methods available associated with filenames. All return a fully qualified filename.
+There are three methods available associated with filenames: `sourcefile`, `changefile` and `deletefile`. All return a fully qualified filename.
 
-## Change Filenames
+`sourcefile` refers to files in the folder `APLSource/`, which keeps all APL files, hence the name.
 
-Change as well as delete files live in the folder `.acre/changes` which only exists in case either the acre config file carries a statement `KeepHistory←'On'` or such a statement is missing because the default is "On".
+`changefile` and `deletefile` refer to the folder `.acre/changes` which only exists in case either the acre config file carries a statement `KeepHistory←'On'` or such a statement is missing because the default is "On". See [Local Change History](#local-change-history) for details.
 
-The extension of the file depends on the type of object. See [`nameclass`](#name-class) for details.
 
-You can request the name of a change file by specifying an object in the workspace:
-
-```
-      'changefile'⎕SE.acre.run #.Foo.Whatever
-```
-
-The right argument must be the fully qualified name of any object (function, operator, variable, class, interface, scripted namespace) in the current workspace. 
-
-The result is the fully qualified name of the change file.
-
-## Delete Filenames
-
-Change as well as delete files live in the folder `.acre/changes` which only exists in case either the acre config file carries a statement `KeepHistory←'On'` or such a statement is missing because the default is "On".
-
-The extension of the file depends on the type of object. See [`nameclass`](#name-class) for details.
-
-You can request the name of a delete file by specifying an object in the workspace:
-
-```
-      'deletefile'⎕SE.acre.run #.Foo.Whatever
-```
-
-The right argument must be the fully qualified name of any object (function, operator, variable, class, interface, scripted namespace) that was once part of the project before it was deleted by executing the command `]acre.Erase`.
-
-The result is the fully qualified name of the delete file.
-
-## Source Filenames
+### Source Filenames
 
 Source files live in the folder `APLSource`.
 
-You can request the name of a source file by specifying an object in the workspace:
+The right argument must be the fully or relatively qualified name of a function, operator, variable, class, interface or scripted namespace in a namespace that is part of an open acre project.
+
+The result is the fully qualified name of the source file. There might or might not be a source file with that name.
+
+The extension of the file depends on the type of object. See [`nameclass`](#name-class) for details.
+
+Example with `CaseCode←'On'`:
 
 ```
-      'sourcefile'⎕SE.acre.run #.Foo.Whatever
+      ⍝ #.myAcreProject is an open acre project
+      #.myAcreProject.myDfns←{⍵}
+      'sourcefile'⎕se.acre.run'#.myAcreProject.myDfns'
+C:/.../myAcreProject/APLSource/myDfns-4.function 
+      'sourcefile'⎕se.acre.run'#._Fire.DoesNotExist'
+C:/.../myAcreProject/DoesNotExist-91.* 
 ```
 
-The right argument must be the fully qualified name of any object (function, operator, variable, class, interface, scripted namespace) in the current namespace.
-
-The result is the fully qualified name of the source file.
+In the second example the file extension is `.*` because the object does not exist in the workspace and therefore the [name class](#name class) cannot be determined.
 
 
-## Name class
+### Change Filenames
 
-This is the file extension used by acre in order to signal the type of object.
+The right argument must be the fully or relatively qualified name of a function, operator, variable, class, interface or scripted namespace in a namespace that is part of an open acre project.
+
+
+The extension of the file is `.change`. Before that there is the [name class](#name-class), also separated by a dot from the rest of the filename. The name class depends on the type of the object.
+
+The result is the fully qualified name of the change file. There might or might not be a change file with that name.
+
+Example with `CaseCode←'On'`:
+
+```
+      ⍝ #.myAcreProject is an open acre project
+      #.myAcreProject.myDfns←{⍵}
+      'changefile'⎕se.acre.run'#.myAcreProject.myDfns'
+C:/.../myAcreProject/APLSource/myDfns-4.function 
+```
+
+Note that in case the object does not exist the name class is `.*`.
+
+The result is the fully qualified name of the change file.
+
+### Delete Filenames
+
+The right argument must be the fully or relatively qualified name of a function, operator, variable, class, interface or scripted namespace in a namespace that is part of an open acre project.
+
+The extension of the file is `.delete`. Before that there is the [name class](#name-class), also separated by a dot from the rest of the filename. The name class depends on the type of the object.
+
+The result is the fully qualified name of the change file. There might or might not be a delete file with that name.
+
+Example with `CaseCode←'On'`:
+
+```
+      ⍝ #.myAcreProject is an open acre project
+      #.myAcreProject.myDfns←{⍵}
+      'deletefile'⎕se.acre.run'#.myAcreProject.myDfns'
+C:/.../myAcreProject/.acre/changes/myDfns-4.*.delete 
+```
+
+Note that in case the object does not exist in the workspace the name class is `.*`.
+
+The result is the fully qualified name of the change file. There might or might not be a delete file with that name.
+
+
+### Name class
+
+The name class is added by acre to any change and/or delete files; it indicates the type of object. 
 
 Examples:
 
@@ -89,6 +121,9 @@ In case the object does not exist in the current workspace the name class cannot
       'nameclass'⎕SE.acre.run'#.DoesNotExist'
 .* 
 ```
+
+The object specified does not have to live in a namespace that is part of an open acre project.
+
 
 ## Version number
 
