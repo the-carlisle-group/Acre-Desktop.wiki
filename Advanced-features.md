@@ -191,7 +191,7 @@ Examples with `CaseCode←'On'`:
       ⍬≡⍴'itemname'⎕SE.acre.run 'sourcefile'⎕SE.acre.run'#.DoesNotExist'
 1
 ```
-
+Note that this does not work on either a change file or a delete file.
 
 ## Version number
 
