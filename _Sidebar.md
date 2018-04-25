@@ -1,4 +1,5 @@
 * [Home](Home)
+* [Features Not Implemented](Features-Not-Implemented)
 * Basics
   * [Working with Projects](Working-with-Projects)
   * [APL Items in Text Files](APL-Items-in-Text-Files)
@@ -6,7 +7,6 @@
   * [Item Names and File Names](Item-Names-and-File-Names)
   * [The Project Configuration File](The-Project-Configuration-File)
   * [Local Change History](Local-Change-History)
-  * [Features Not Implemented](Features-Not-Implemented)
   * [Quick Reference](Quick-Reference)
   * [GitHub and Acre Desktop](GitHub-and-Acre-Desktop)
 * Misc
