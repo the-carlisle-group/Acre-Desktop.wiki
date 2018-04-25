@@ -4,7 +4,7 @@ Navigate this page:
   * [Shortcuts](#shortcuts)
   * [Asking for help](#asking-for-help)
 * [Flags available](#flags-available)
-  * [Messages](#Messages)
+  * [Messages](#messages)
   * [Tracking changes](#tracking-changes)
   * [Define dependencies](#define-dependencies)
 
