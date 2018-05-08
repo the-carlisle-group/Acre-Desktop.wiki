@@ -72,7 +72,7 @@ Notes:
 
 The right argument must be the fully or relatively qualified name of a function, operator, variable, class, interface or scripted namespace in a namespace that is part of an open acre project.
 
-The extension of the file is `.change`. Before that there is the [name class](#name-class), also separated by a dot from the rest of the filename. The name class depends on the type of the object.
+The extension of the file is `.change`. Before that there is the [name Class](#name-class), also separated by a dot from the rest of the filename. The name class depends on the type of the object.
 
 The result is the fully qualified name of the change file. There might or might not be a change file with that name.
 
