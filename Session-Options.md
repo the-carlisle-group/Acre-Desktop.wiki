@@ -6,7 +6,7 @@ Navigate this page:
 * [Flags available](#flags-available)
   * [Messages](#messages)
   * [Tracking changes](#tracking-changes)
-  * [Define dependencies](#define-dependencies)
+  * [Controlling dependencies](#controlling-dependencies)
 
 ## Overview
 
@@ -48,8 +48,27 @@ By default acre writes messages - if any - to the session. This can be changed i
 
 ### Tracking changes
 
-:construction: The flag `-track` is not yet implemented.
+The `OpenProject` command accepts the `-track` modifier which is `on` by default. The only relevance in using this is to set it `off` as
+```
+      ]OpenProject path/ [#.target] -track=off
+```
+The code will be loaded as usual but changes to it via the editor will not be saved to the project and acre commands will not recognise the ProjectSpace as containing an open project. 
 
-### Define dependencies
+The `-track` modifier may also be specified in the entries of the `Open←` configuration parameter 
+```
+   Open←'ProjectA' 'ProjectB/ -track=off'
+```
+The dependencies of a project that is not tracked will _not_ be tracked however specified.
 
-:construction: The flag `-dependencies` is not yet implemented.
+### Controlling dependencies
+
+The `OpenProject` command accepts the `-dependencies` modifier which is `on` by default. The only relevance in using this is to set it `off` as
+```
+      ]OpenProject path/ [#.target] -dependencies=off
+```
+The code will be loaded as usual but the `Open←` configuration parameter will be ignored. The `-dependencies` modifier has no effect on the `-track` modifier.
+
+The `-dependencies` modifier may also be specified in the entries of the `Open←` configuration parameter 
+```
+   Open←'ProjectA' 'ProjectB/ -dependencies=off'
+```
