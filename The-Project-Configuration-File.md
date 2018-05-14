@@ -6,14 +6,13 @@ Acre creates this file for you when you use the CreateProject command.
 If you are creating a project from scratch in the operating system,
 you may create it yourself. 
 
-The file format may either be a JSON object or a scripted APL namespace. For example this:
+The file format may be a JSON object or a scripted APL namespace. For example this:
 
 ~~~
 :Namespace
       ProjectName←'FlipDB'
       ProjectSpace←'#.CarlisleRumba'
       Open←'Rumba' 'Utilities'  
-      Load←'c:/Projects/APLTeam/Help'
       StartUp←'Initialize'
       KeepHistory←'On'
       CaseCode←'On'
@@ -24,12 +23,11 @@ is equivalent to this:
 
 ~~~
 {
-      "ProjectName": "FlipDB"
-      "ProjectSpace": "#.CarlisleRumba"
-      "Open": ["Rumba", "Utilities"] 
-      "Load": "c:/Projects/APLTeam/Help"
-      "StartUp": "Initialize"
-      "KeepHistory": "On"
+      "ProjectName": "FlipDB",
+      "ProjectSpace": "#.CarlisleRumba",
+      "Open": ["Rumba", "Utilities"],
+      "StartUp": "Initialize",
+      "KeepHistory": "On",
       "CaseCode": "On"
 }
 ~~~
@@ -38,11 +36,7 @@ is equivalent to this:
 
 **ProjectSpace** is the fully qualified path of the namespace for the project. This defaults to a root level namespace named after the last node name of the project folder. This parameter is overridden if a second argument is supplied by the OpenProject or LoadProject command.
  
-**Open**   is a list of zero or more additional projects to open. Each item of the list may be a simple
-string containing the project folder, or a list itself of two strings, being the project folder
-and the target namespace. The project folder may be fully qualified or relative to the main project folder.   
-
-**Load** is a list of zero or more additional projects to load. The format is the same as for the Open parameter. 
+**Open**   is a list of zero or more additional projects to open. Each item of the list is a simple string equivalent to the command string that would follow a `]OpenProject ...` command. It will contain the project folder and optionally the target namespace and the `-track` and `-dependencies` modifiers. The project folder may be fully qualified or relative to the main project folder. If the project folder contains blanks it must be quoted.
 
 **StartUp**  is an expression to be executed in the project namespace, after all included projects are opened or loaded. Called functions should be fully qualified or relative to the project space.
 
