@@ -30,7 +30,7 @@ If the project space does not contain an item called `quadVars` a scripted names
 
 Opens *projectfolder* into the *projectspace*, if provided, else into the projectspace specified in acreconfig.txt file, if provided, else into a root level namespace named after last node name of the project folder.
 
-*OpenProject* recognises the `-track` modifier. Opening a project instantiates the code in the workspace for development. Acre Desktop monitors all changes made in the APL session to the code in the project. Loading a project instantiates the code in the workspace, but Acre does not monitor it.
+*OpenProject* recognises the [-track](https://github.com/the-carlisle-group/Acre-Desktop/wiki/Session-Options#tracking-changes) and [-dependencies](https://github.com/the-carlisle-group/Acre-Desktop/wiki/Session-Options#controlling-dependencies) modifiers.
 
 If the target projectspace already exists, it is completely overwritten. 
 If the target projectspace is the root, #, the workspace is effectively cleared before instantiating the project code.
