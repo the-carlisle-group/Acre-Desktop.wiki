@@ -48,7 +48,7 @@ By default acre writes messages - if any - to the session. This can be changed i
 
 ### Tracking changes
 
-The `OpenProject` command accepts the `-track` modifier which is `on` by default. The only relevance in using this is to set it `off` as
+The [OpenProject](https://github.com/the-carlisle-group/Acre-Desktop/wiki/Command-Reference#openproject) command accepts the `-track` modifier which is `on` by default. The only relevance in using this is to set it `off` as
 ```
       ]OpenProject path/ [#.target] -track=off
 ```
@@ -62,7 +62,7 @@ The dependencies of a project that is not tracked will _not_ be tracked however 
 
 ### Controlling dependencies
 
-The `OpenProject` command accepts the `-dependencies` modifier which is `on` by default. The only relevance in using this is to set it `off` as
+The [OpenProject](https://github.com/the-carlisle-group/Acre-Desktop/wiki/Command-Reference#openproject) command accepts the `-dependencies` modifier which is `on` by default. The only relevance in using this is to set it `off` as
 ```
       ]OpenProject path/ [#.target] -dependencies=off
 ```
