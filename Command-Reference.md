@@ -10,6 +10,7 @@ Navigate this page:
 * [Redo](#redo)
 * [Erase](#erase)
 * [Restore](#restore)
+* [Refresh](#refresh)
 
 ## CreateProject
 
@@ -78,17 +79,23 @@ Display recent changes to project or to specific item. If a project space is pro
 
 Purge change history for a project.
 
+`]acre.PurgeHistory ` has no affect with `KeepHistory←'Off'`
+
 ## Undo
 
 `]Acre.Undo item`
 
 Undo most recent change to an item. Subject to local change history.
 
+Note that `]acre.Undo` is only available with `KeepHistory←'On'`
+
 ## Redo
 
 `]Acre.Redo item`
 
-Redo the most recent undo. 
+Redo the most recent undo.
+
+Note that `]acre.Redo` is only available with `KeepHistory←'On'`
 
 ## Erase
 
@@ -96,8 +103,16 @@ Redo the most recent undo.
 
 Erase one or more items.  
 
+Item can be a function, an operator or a variable.
+
 ## Restore
 
 `]Acre.Restore item`
 
 Restore deleted item subject from the local change history.
+
+## Refresh
+
+`]Acre.Refresh projectspace` 
+
+Bring in any changes made to the projectspace. Changes are identified by investigating the APLSource\ folder.
