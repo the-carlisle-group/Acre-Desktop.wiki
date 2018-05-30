@@ -27,7 +27,7 @@ There are three methods available associated with filenames: `sourcefile`, `chan
 
 `sourcefile` refers to files in the folder `APLSource/`, which keeps all APL source code files, hence the name.
 
-`changefile` and `deletefile` refer to the folder `.acre/changes` which only exists in case either the acre config file carries a statement `KeepHistory←'On'` or such a statement is missing because the default is "On". See [Local Change History](local-change-history) for details.
+`changefile` and `deletefile` refer to the folder `.acre/changes` which only exists in case either the acre config file carries a statement `KeepHistory←'On'` or such a statement is missing (because the default is "On"). See [Local Change History](local-change-history) for details.
 
 
 ### Source Filenames
