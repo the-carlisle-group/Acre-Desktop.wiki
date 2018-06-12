@@ -1,7 +1,6 @@
 Navigate this page:
 * [CreateProject](#createproject)
 * [OpenProject](#openproject)
-* [LoadProject](#loadproject)
 * [Projects](#projects)
 * [Stats](#stats)
 * [Changes](#changes)
@@ -40,21 +39,6 @@ Each path segment of the projectspace will be created if necessary.
 A project may not be tracked underneath another tracked project. 
 
 A tracked project is closed by expunging its projectspace, or by opening another project into the same target space.
-
-## LoadProject
-
-`]Acre.LoadProject projectfolder [projectspace]`
-
-Loads *projectfolder* into the *projectspace*, if provided, else into the projectspace specified in acreconfig.txt file, if provided, else into a root level namespace named after last node name of the project folder.
-
-*Opening* a project is distinguished from *loading* a project. Opening a project instantiates the code in the workspace for development. Acre Desktop monitors all changes made in the APL session to the code in the project. Loading a project instantiates the code in the workspace, but Acre does not monitor it.
-
-If the target projectspace already exists, it is completely overwritten. 
-If the target projectspace is the root, #, the workspace is effectively cleared before instantiating the project code.
-Each path segment of the projectspace will be created if necessary.
-
-LoadProject is identical to OpenProject, with the exception that a project may be loaded anywhere, and is NOT subject to the restriction that it may not be opened underneath another project. In addition, a loaded project is not monitored by
-Acre Desktop. 
 
 ## Projects
 
