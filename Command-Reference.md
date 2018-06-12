@@ -29,16 +29,17 @@ If the project space does not contain an item called `quadVars` a scripted names
  
 `]Acre.OpenProject projectfolder [projectspace] `
 
-Opens *projectfolder* into the *projectspace*, if provided, else into the projectspace specified in acreconfig.txt file, if provided, else into a root level namespace named after last node name of the project folder.
+Opens *projectfolder* into the *projectspace*, if provided, else into the projectspace specified in acreconfig.txt file, if provided, else into a root level namespace named after the last node name of the project folder.
 
 *OpenProject* recognises the [-track](https://github.com/the-carlisle-group/Acre-Desktop/wiki/Session-Options#tracking-changes) and [-dependencies](https://github.com/the-carlisle-group/Acre-Desktop/wiki/Session-Options#controlling-dependencies) modifiers.
 
 If the target projectspace already exists, it is completely overwritten. 
 If the target projectspace is the root, #, the workspace is effectively cleared before instantiating the project code.
 Each path segment of the projectspace will be created if necessary.
-A project may not be opened underneath another project. 
 
-A project is closed by expunging its projectspace, or by opening another project into the same target space.
+A project may not be tracked underneath another tracked project. 
+
+A tracked project is closed by expunging its projectspace, or by opening another project into the same target space.
 
 ## LoadProject
 
