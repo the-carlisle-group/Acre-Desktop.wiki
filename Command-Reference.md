@@ -101,9 +101,20 @@ Note that `]acre.Redo` is only available with `KeepHistory←'On'`
 
 `]Acre.Erase (namespace|item[s])`
 
-Erase one or more items.  
+Erase one or more items named explicitly or as members of a namespace and its sub-tree.  
 
-Item can be a function, an operator or a variable.
+If the argument resolves to more than 50 items confirmation is sought as:
+```
+      ]acre.erase project.space
+This will erase 243 items
+please restart within 1 minute with code: -confirm="code"
+```
+where "code" is a case-agnostic alphanumeric string.
+Repeat the command as:
+```
+      ]acre.erase project.space -c="code"
+```
+The need for confirmation can be precluded by supplying the code `-c="off"` when first issuing the command however many items there are.
 
 ## Restore
 
