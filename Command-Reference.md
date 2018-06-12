@@ -38,13 +38,15 @@ Each path segment of the projectspace will be created if necessary.
 
 A project may not be tracked underneath another tracked project. 
 
-A tracked project is closed by expunging its projectspace, or by opening another project into the same target space.
+The `Startup` configuration parameter of the project being opened *but not those of its dependencies* is executed in the project space.
+
+A tracked project is closed by expunging its projectspace or by opening another project into the same target space.
 
 ## Projects
 
 `]Acre.Projects`
 
-List tracked projects. Acre displays the project folder, the project namespace, and possibly other useful information for each project.
+List tracked projects. Acre displays the project namespace, the project folder, and possibly other useful information for each project.
 
 ## Stats
 
@@ -60,9 +62,9 @@ Display recent changes to project or to specific item. If a project space is pro
 
 ## PurgeHistory
 
-`]PurgeHistory (projectfolder|projectspace)`
+`]PurgeHistory (projectspace|item)`
 
-Purge change history for a project.
+Purge change history for a project or an item.
 
 `]acre.PurgeHistory ` has no affect with `KeepHistory←'Off'`
 
@@ -105,7 +107,7 @@ The need for confirmation can be precluded by supplying the code `-c="off"` when
 
 `]Acre.Restore item`
 
-Restore deleted item from the local change history unless configuration parameter `KeepHistory←'off'`.
+Restore a deleted item from the local change history unless configuration parameter `KeepHistory←'off'`.
 
 ## Refresh
 
