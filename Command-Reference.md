@@ -44,7 +44,7 @@ A tracked project is closed by expunging its projectspace, or by opening another
 
 `]Acre.Projects`
 
-List open projects. Acre displays the project folder, the project namespace, and possibly other useful information for each project.
+List tracked projects. Acre displays the project folder, the project namespace, and possibly other useful information for each project.
 
 ## Stats
 
@@ -105,7 +105,7 @@ The need for confirmation can be precluded by supplying the code `-c="off"` when
 
 `]Acre.Restore item`
 
-Restore deleted item subject from the local change history.
+Restore deleted item from the local change history unless configuration parameter `KeepHistory←'off'`.
 
 ## Refresh
 
