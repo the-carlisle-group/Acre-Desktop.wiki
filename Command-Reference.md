@@ -107,10 +107,10 @@ The need for confirmation can be precluded by supplying the code `-c="off"` when
 
 `]Acre.Restore item`
 
-Restore a deleted item from the local change history unless configuration parameter `KeepHistory←'off'`.
+Restore a deleted item from the local change history of a tracked project unless configuration parameter `KeepHistory←'off'`.
 
 ## Refresh
 
 `]Acre.Refresh projectspace` 
 
-Bring in any changes made to the projectspace. Changes are identified by investigating the APLSource\ folder.
+Bring into the project space of a tracked project any changes made to its APLSource/ folder since the previous `]OpenProject` or `]Refresh`. If `KeepHistory` is `on` then add or append to change files
