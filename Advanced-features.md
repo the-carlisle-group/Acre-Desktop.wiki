@@ -156,4 +156,13 @@ If the name contains even a single hyphen each dot separated node is processed t
 
 If no hyphen is present anywhere in the name each dot separated node has a case code added to represent the present casing of that node.
 
+Examples:
+```
+      ⍝ lowercase with case codes → capitalised accordingly
+      'casecode' ⎕se.acre.run 'zero-0.one-1.two-2.three-3.four-4.five-5.ninetynine-99'
+'zero.One.tWo.THree.foUr.FiVe.NinETynIne'
+      ⍝ mixed case without case codes → adds corresponding case codes
+      'casecode' ⎕se.acre.run 'zero.One.tWo.THree.foUr.FiVe.NinETynIne'
+'zero-0.One-1.tWo-2.THree-3.foUr-4.FiVe-5.NinETynIne-99'
+```
 For further details on case codes see [Item Names and File Names](item-names-and-file-names).
