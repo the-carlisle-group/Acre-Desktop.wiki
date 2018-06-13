@@ -9,177 +9,123 @@ Navigate this page:
 * [Name Class](#name-class)
 * [Item Name](#item-name)
 * [Version Number](#version-number)
+* [Case Code](#case-code)
 
 ## Overview
 Acre desktop is designed to offer as few commands as possible. Those commands should suffice for the vast majority of your work.
 
 However, there are advanced features available you might well need every now and then. All these features are available via the `⎕se.acre.run` function which becomes available once _any_ acre user command is executed, forcing acre to be loaded into `⎕SE`.
 
-BTW, the easiest way to achive that is to ask acre for a list of open projects with
-
+BTW, the easiest way to achive that is to ask acre for a list of tracked projects with
 ```
       ]acre.Projects
 ```
+although most of the facilities offered require the prior opening of at least one project which will ensure acre is already present.
 
 ## File names
 
-There are three methods available associated with filenames: `sourcefile`, `changefile` and `deletefile`. All return a fully qualified filename.
+There are three methods available associated with filenames: `sourcefile`, `changefile` and `deletefile`. All return a text string containing a fully qualified filename which file might or might not exist.
 
 `sourcefile` refers to files in the folder `APLSource/`, which keeps all APL source code files, hence the name.
 
-`changefile` and `deletefile` refer to the folder `.acre/changes` which only exists in case either the acre config file carries a statement `KeepHistory←'On'` or such a statement is missing (because the default is "On"). See [Local Change History](local-change-history) for details.
+`changefile` and `deletefile` refer to the folder `.acre/changes` which only exists if the acre config file does *not* contain a statement `KeepHistory←'Off'` (because the default is "On"). See [Local Change History](local-change-history) for details.
 
+For all three the right argument should be a simple string containing the fully or relatively qualified name of an item - existing or not - in a namespace that is part of a tracked acre project.
+
+If the argument is enclosed or nested only the first name is processed.
 
 ### Source Filenames
 
-Source files live in the folder `APLSource`.
-
-The right argument must be the fully or relatively qualified name of a function, operator, variable, class, interface or scripted namespace in a namespace that is part of an open acre project.
-
-The result is the fully qualified name of the source file. There might or might not be a source file with that name.
-
 The extension of the file depends on the type of object. See [`Name Class`](#name-class) for details.
 
-Examples with `CaseCode←'On'`:
-
+Examples:
 ```
-      ⍝ #.myAcreProject is an open acre project
-      #.myAcreProject.myDfns←{⍵}
-      ⍝ First example:
-      ≡⎕←'sourcefile'⎕se.acre.run '#.myAcreProject.myDfns'
- C:/.../myAcreProject/APLSource/myDfns-4.function 
-2
-      ⍝ Second example:
-      ≡⎕←'sourcefile'⎕se.acre.run '#.myAcreProject.DoesNotExist'
- C:/.../myAcreProject/DoesNotExist-91.* 
-2
-      ⍝ Third example:
-      ⍴'sourcefile'⎕se.acre.run 10⍴⊂'#.myAcreProject.myDfns'
-10
-      ⍝ Fourth example:
+      ⍝ existing function:
+      'sourcefile'⎕se.acre.run '#.myAcreProject.myDfns'
+C:/.../myAcreProject/APLSource/myDfns-4.function
+      ⍝ missing item:
+      'sourcefile'⎕se.acre.run '#.myAcreProject.DoesNotExist'
+C:/.../myAcreProject/DoesNotExist-91.*
+      ⍝ not a tracked project:
       ⍴'sourcefile'⎕se.acre.run '#.DoesNotEixst'
 0
 ```
-
-Notes:
-
-* In the second example the file extension is `.*` because the object does not exist in the workspace and therefore the [name class](#name-class) cannot be determined.
-* The result is always nested. In case the right argument is simple the length of the nested result is 1. If the right argument is a vector of text vectors (as in the third example) then the length of the result matches the length of the argument.
-* If the object does not live inside an open acre project then the result is an empty vector, no matter whether the object actually exists or not.
-
-
 ### Change Filenames
 
-The right argument must be the fully or relatively qualified name of a function, operator, variable, class, interface or scripted namespace in a namespace that is part of an open acre project.
+The extension of the file is `.change`. Before that is the [name class](#name-class) of the item separated by a dot from the rest of the filename. The name class depends on the type of the object.
 
-The extension of the file is `.change`. Before that there is the [name Class](#name-class), also separated by a dot from the rest of the filename. The name class depends on the type of the object.
-
-The result is the fully qualified name of the change file. There might or might not be a change file with that name.
-
-Examples with `CaseCode←'On'`:
-
+Examples:
 ```
-      ⍝ #.myAcreProject is an open acre project
-      #.myAcreProject.myDfns←{⍵}
-      ⍝ First example:
-      ≡⎕←'changefile'⎕se.acre.run '#.myAcreProject.myDfns'
- C:/.../myAcreProject/APLSource/myDfns-4.function 
-2
-      ⍝ Second example:
-      ≡⎕←'sourcefile'⎕se.acre.run '#.myAcreProject.DoesNotExist'
- C:/.../myAcreProject/DoesNotExist-91.* 
-2
-      ⍝ Third example:
-      ⍴'changefile'⎕se.acre.run 10⍴⊂'#.myAcreProject.myDfns'
-10
-      ⍝ Fourth example:
+      ⍝ existing function:
+      'changefile'⎕se.acre.run '#.myAcreProject.myDfns'
+C:/.../myAcreProject/APLSource/myDfns-4.function.change
+      ⍝ missing item:
+      'sourcefile'⎕se.acre.run '#.myAcreProject.DoesNotExist'
+C:/.../myAcreProject/DoesNotExist-91.*.change
+      ⍝ not a tracked project:
       ⍴'changefile'⎕se.acre.run '#.DoesNotEixst'
 0
 ```
 
-* In the second example the file extension is `.*` because the object does not exist in the workspace and therefore the [name class](#name class) cannot be determined.
-* The result is always nested. In case the right argument is simple the length of the nested result is 1. If the right argument is a vector of text vectors (as in the third example) then the length of the result matches the length of the argument.
-* If the object does not live inside an open acre project then the result is an empty vector, no matter whether the object actually exists or not.
-
 ### Delete Filenames
 
-The right argument must be the fully or relatively qualified name of a function, operator, variable, class, interface or scripted namespace in a namespace that is part of an open acre project.
+The extension of the file is `.delete`. Before that is the [name class](#name-class) of the item prior to its deletion separated by a dot from the rest of the filename.
 
-The extension of the file is `.delete`. Before that there is the [name class](#name-class), also separated by a dot from the rest of the filename. The name class depends on the type of the object.
-
-The result is the fully qualified name of the change file. There might or might not be a delete file with that name.
-
-Examples with `CaseCode←'On'`:
-
+Examples:
 ```
-      ⍝ #.myAcreProject is an open acre project
-      #.myAcreProject.myDfns←{⍵}
-      ⍝ First example:
-      ≡⎕←'deletefile'⎕se.acre.run '#.myAcreProject.myDfns'
- C:/.../myAcreProject/.acre/changes/myDfns-4.*.delete 
-2
-      ⍝ Second example:
-      ≡⎕←'deletefile'⎕se.acre.run '#.myAcreProject.DoesNotExist'
- C:/.../myAcreProject/.acre/changes/DoesNotExist-91.*.delete 
-2
-      ⍝ Third example:
-      ⍴'deletefile'⎕se.acre.run 10⍴⊂'#.myAcreProject.myDfns'
-10
-      ⍝ Fourth example:
+      ⍝ existing function:
+      'deletefile'⎕se.acre.run '#.myAcreProject.myDfns'
+C:/.../myAcreProject/.acre/changes/myDfns-4.function.delete
+      ⍝ missing item:
+      'deletefile'⎕se.acre.run '#.myAcreProject.DoesNotExist'
+C:/.../myAcreProject/.acre/changes/DoesNotExist-91.*.delete
+      ⍝ not a tracked project:
       ⍴'deletefile'⎕se.acre.run '#.DoesNotEixst'
 0
 ```
-
-* In the second example the file extension is `.*` because the object does not exist in the workspace and therefore the [name class](#name class) cannot be determined.
-* The result is always nested. In case the right argument is simple the length of the nested result is 1. If the right argument is a vector of text vectors (as in the third example) then the length of the result matches the length of the argument.
-* If the object does not live inside an open acre project then the result is an empty vector, no matter whether the object actually exists or not.
-
+The above examples do not reflect actual delete file names insofar as the existence of a delete file implies the item's non-existence in the workspace. `run` will then produce a file name with an asterisk `*` in place of the previous name class as that is now unknown. Contrariwise `run`'s producing a file name with a proper name class indicates that the item is not in fact deleted.
 
 ## Name class
 
-The name class is added by acre to any change and/or delete files; it indicates the type of object. 
+The argument is a simple string or nested list of item names irrespective of their existence or whether they are in a tracked project. A simple string is treated as a one item list.
 
-Examples:
+The result is a conforming nested list of the file-extensions that would be added to source, change or delete files representing the name class of the names in the argument. 
 
+A comprehensive list of item types, file extensions and corresponding numeric name classes is available by:
 ```
-      ⍝ First example
-      #.vars←1 2 3
-      ≡⎕←'nameclass'⎕SE.acre.run '#.vars'
- .array
-2
-      ⍝ Second example 
-      #.dfns←{⍵}
-      ≡⎕←'nameclass'⎕SE.acre.run '#.dfns'
- .function 
-2
-      ⍝ Third example
-      ≡⎕←'nameclass'⎕SE.acre.run '#.DoesNotExist'
- .*
-2
-      ⍝ Fourth example
-      ⍴'nameclass'⎕SE.acre.run '#.vars' '#.dfns'
-2
+      'nameclass'⎕se.acre.run'?'
+ Character Matrix      .charmat     2.1
+ Character String      .charstring  2.1
+ Class                 .class       9.4
+ Class Instance        .*           9.2
+ Container Namespace                9.1
+ Derived Function      .*           3.3
+ Direct Function       .function    3.2
+ Direct Operator       .operator    4.2
+ General Array         .array       2.1
+ Gui Object            .*           9.2
+ Interface             .interface   9.5
+ List Of Strings       .charlist    2.1
+ Missing Item          .*           0  
+ Mixed Array           .array       2.1
+ Numeric Array         .array       2.1
+ Scripted Namespace    .script      9.1
+ Traditional Function  .function    3.1
+ Traditional Operator  .operator    4.1
 ```
-
-* In the third example the file extension is `.*` because the object does not exist in the workspace and therefore the [name class](#name class) cannot be determined.
-* The result is always nested. In case the right argument is simple the length of the nested result is 1. If the right argument is a vector of text vectors (as in the third example) then the length of the result matches the length of the argument.
-* `nameclass` always returns a non-empty result, no matter whether the object(s) specified live inside an opened acre project or not.
-
 
 ## Item Name
 
-`itemname` requires a [`Source File`](#source-filenames) as input. It is useful in case `CaseCode←'On'`. It returns the original item name without the coding involved to get around Window's inability to distinguish between lowercase and uppercase in folder names and file names. For details on the subject see [Item Names and File Names](item-names-and-file-names).
+The argument is a simple string or a list of [`source file names`](#source-filenames) of files which might or might not exist in or below the `APLSource` folder of a tracked project. A simple string is treated as a one item list.
 
-Examples with `CaseCode←'On'`:
+The result is a conforming list of fully qualified item names as they exist or would exist in the project space having resolved any [`case codes`](#case-code).
 
+Examples:
 ```
-      ⍝ #.myAcreProject is an open acre project
-      #.myAcreProject.myDfns←{⍵}
       ⍝ First example:
       sf←'sourcefile'⎕se.acre.run '#.myAcreProject.myDfns'
-      ≡⎕←'itemname'⎕se.acre.run sf
+      'itemname'⎕se.acre.run sf
  '#.myAcreProject.myDfns'
-2
       ⍝ Second example:
       ≡⎕←'itemname'⎕SE.acre.run 'sourcefile'⎕SE.acre.run'#.myAcreProject.DoesNotExist'
  #.myAcreProject.DoesNotExist 
@@ -201,3 +147,13 @@ To get acre's current version number:
       'version'⎕SE.acre.run ''
  Acre  4.2.0  2018-04-04 
 ```
+
+## Case Code
+
+The argument is a qualified or unqualified name representing an item which might or might not exist whether in a tracked project or not. Only the first name in an enclosed or nested argument is processed.
+
+If the name contains even a single hyphen each dot separated node is processed to restore its casing according to the case code which is itself removed. Nodes containing no hyphen are preserved intact.
+
+If no hyphen is present anywhere in the name each dot separated node has a case code added to represent the present casing of that node.
+
+For further details on case codes see [Item Names and File Names](item-names-and-file-names).
