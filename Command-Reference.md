@@ -58,7 +58,11 @@ Display detailed project statistics, including number of functions, variables, e
 
 `]Changes (projectspace|item)`
 
-Display recent changes to project or to specific item. If a project space is provided, a list of recent changed items names is displayed. If a specific item is provided, a list of the recent source code is displayed.
+Display recent changes to a project or to a specific item. If a project space is provided, a list of names of recently changed items is displayed. If a specific item is provided, a list of the changed source code is displayed.
+
+In the former case the use of the `-when` modifier will add the modified date to each item name. If the modifier is given a date-time value then only those items changed since that date will appear. If the date-time is prefixed with a `<` character then only those changed before that date.
+
+`]acre.Changes` depends on having `KeepHistory←'On'`
 
 ## PurgeHistory
 
