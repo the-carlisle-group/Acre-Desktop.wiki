@@ -16,7 +16,7 @@ Navigate this page:
 `]Acre.CreateProject projectfolder projectspace [casecode]`
 
 Creates a new project *projectfolder* with source code in *projectspace*.
-If the optional parameter casecode is 1 (the default value), item file names are written with case codes.
+If the modifier `-casecode` is 'on' (the default value) or not 'off', item file names are written with case codes.
  
 The project folder must not exist. If you want to override an existing project folder, you must first delete it in the operating system. 
 
@@ -60,7 +60,9 @@ Display detailed project statistics, including number of functions, variables, e
 
 Display recent changes to a project or to a specific item. If a project space is provided, a list of names of recently changed items is displayed. If a specific item is provided, a list of the changed source code is displayed.
 
-In the former case the use of the `-when` modifier will add the modified date to each item name. If the modifier is given a date-time value then only those items changed since that date will appear. If the date-time is prefixed with a `<` character then only those changed before that date.
+In the former case the use of the `-when` modifier will add the modified date to each item name. If the modifier is given a date-time value then only those items changed since that date will appear. 
+
+In the latter case if the `-when` modifier is given a date-time then only source code changed since will appear. The naked switch causes version numbers and dates only to be returned.
 
 `]acre.Changes` depends on having `KeepHistory←'On'`
 
