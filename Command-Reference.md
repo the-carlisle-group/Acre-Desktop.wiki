@@ -11,8 +11,8 @@ Navigate this page:
 * [Restore](#restore)
 * [Refresh](#refresh)
 * [SetChanged](#setchanged)
-* [FromAPLAN] (#fromaplan)
-* [ToAPLAN] (#toaplan)
+* [FromAPLAN](#fromaplan)
+* [ToAPLAN](#toaplan)
 * [EditArray](#editarray)
 
 ## CreateProject
