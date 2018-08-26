@@ -40,7 +40,7 @@ is equivalent to this:
 
 **StartUp**  is an expression to be executed in the project namespace, after all included projects are opened or loaded. Called functions should be fully qualified or relative to the project space.
 
-**CaseCode** (:construction: Not yet implemented) is a boolean flag (values "On" or "Off") indicating whether or not Acre Desktop should use case-codes when creating file names.
+**CaseCode** is a boolean flag (values "On" or "Off") indicating whether or not Acre Desktop should use case-codes when creating file names.
 The default value is "On". 
 See [Item Names and File Names](https://github.com/the-carlisle-group/Acre-Desktop/wiki/Item-Names-and-File-Names) for details.
 
