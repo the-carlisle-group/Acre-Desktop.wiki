@@ -23,7 +23,7 @@
 ~~~
 Parameter       Description                                         Default
 =========       =================================================== =====
-CaseCode        Use case codes (1 or `'On'`) or not (0 or `'Off'`). `'On'`
+CaseCode        Use case codes `'On'` or `'Off'`.                   `'On'`
 KeepHistory     Should acre keep a local history of all changes?    `'On'`
 Load            A list of additional projects to load.              n/a
 Open            A list of additional projects to open.              n/a
@@ -31,5 +31,4 @@ ProjectSpace    The namespace for the project.                      Defined by `
 Startup         An expression to execute on open or load.           None
 ~~~
 
-:construction: Parameter CaseCode under construction.
  
