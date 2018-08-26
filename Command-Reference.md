@@ -77,7 +77,7 @@ In the latter case if the `-when` modifier is given a date-time then only source
 
 Purge change history for a project or an item.
 
-`]acre.PurgeHistory ` has no affect with `KeepHistory←'Off'`
+`]acre.PurgeHistory ` has no effect with `KeepHistory←'Off'`
 
 ## Undo
 
