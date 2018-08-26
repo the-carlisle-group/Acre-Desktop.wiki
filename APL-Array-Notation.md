@@ -8,7 +8,10 @@ Navigate this page:
 APL array notation (APLAN) provides a way to serialize APL arrays and namespaces into text files. In addition, it is designed to be embedded in code, that is it _is_ code, and thus could be built into a future version of the APL interpreter. 
 
 APLAN extends standard APL notation by allowing matching parentheses and brackets to spread over multiple lines, imbuing this previously invalid syntax with meaning. Brackets may delimit arrays or namespaces.
-Within brackets, line breaks delimit major cells of an array or the names and values of a namespace. Within parentheses, line breaks delimit implicitly enclosed major cells. Furthermore, within line breaks, simple scalars are implicitly raveled and treated as 1-item vectors. 
+
+Within brackets, line breaks delimit major cells of an array or the names and values of a namespace. 
+
+Within parentheses, line breaks delimit implicitly enclosed major cells. Furthermore, within line breaks, simple scalars are implicitly raveled and treated as 1-item vectors. 
 
 It follows that with respect to arrays, brackets delimit arrays of rank 2 or more, and parentheses delimit arrays of rank 1 with depth 2 or more.
 

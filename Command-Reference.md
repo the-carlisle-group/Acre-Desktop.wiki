@@ -10,12 +10,16 @@ Navigate this page:
 * [Erase](#erase)
 * [Restore](#restore)
 * [Refresh](#refresh)
+* [SetChanged](#setchanged)
+* [FromAPLAN] #fromaplan
+* [ToAPLAN] #toaplan
+* [EditArray](#editarray)
 
 ## CreateProject
 
-`]Acre.CreateProject projectfolder projectspace [casecode]`
+`]Acre.CreateProject projectfolder projectspace [-casecode]`
 
-Creates a new project *projectfolder* with source code in *projectspace*.
+Create a new project *projectfolder* with source code in *projectspace*.
 If the modifier `-casecode` is 'on' (the default value) or not 'off', item file names are written with case codes.
  
 The project folder must not exist. If you want to override an existing project folder, you must first delete it in the operating system. 
@@ -26,14 +30,15 @@ If the project space does not contain an item called `quadVars` a scripted names
 
 ## OpenProject
  
-`]Acre.OpenProject projectfolder [projectspace] `
+`]Acre.OpenProject projectfolder [projectspace] [-track] [-dependencies]`
 
-Opens *projectfolder* into the *projectspace*, if provided, else into the projectspace specified in acreconfig.txt file, if provided, else into a root level namespace named after the last node name of the project folder.
+Open *projectfolder* into the *projectspace*, if provided, else into the projectspace specified in acreconfig.txt file, if provided, else into a root level namespace named after the last node name of the project folder.
 
 *OpenProject* recognises the [-track](https://github.com/the-carlisle-group/Acre-Desktop/wiki/Session-Options#tracking-changes) and [-dependencies](https://github.com/the-carlisle-group/Acre-Desktop/wiki/Session-Options#controlling-dependencies) modifiers.
 
-If the target projectspace already exists, it is completely overwritten. 
-If the target projectspace is the root, #, the workspace is effectively cleared before instantiating the project code.
+If the target projectspace already exists, it is completely overwritten (replaced).
+
+If the target projectspace is the root (`#`), the workspace is effectively cleared before instantiating the project code.
 Each path segment of the projectspace will be created if necessary.
 
 A project may not be tracked underneath another tracked project. 
@@ -56,7 +61,7 @@ Display detailed project statistics, including number of functions, variables, e
 
 ## Changes
 
-`]Changes (projectspace|item)`
+`]Changes (projectspace|item) [-when]`
 
 Display recent changes to a project or to a specific item. If a project space is provided, a list of names of recently changed items is displayed. If a specific item is provided, a list of the changed source code is displayed.
 
@@ -105,9 +110,9 @@ please restart within 1 minute with code: -confirm="code"
 where "code" is a case-agnostic alphanumeric string.
 Repeat the command as:
 ```
-      ]acre.erase project.space -c="code"
+      ]acre.erase project.space -confirm="code"
 ```
-The need for confirmation can be precluded by supplying the code `-c="off"` when first issuing the command however many items there are.
+The need for confirmation can be precluded by supplying the code `-confirm="off"` when first issuing the command however many items there are.
 
 ## Restore
 
@@ -120,3 +125,29 @@ Restore a deleted item from the local change history of a tracked project unless
 `]Acre.Refresh projectspace` 
 
 Bring into the project space of a tracked project any changes made to its APLSource/ folder since the previous `]OpenProject` or `]Refresh`. If `KeepHistory` is `on` then add or append to change files
+
+
+## SetChanged
+
+`]acre.SetChanged aplname1 [aplname2,....] `
+
+
+## FromAPLAN
+
+`]acre.FromAPLAN`
+
+...
+
+
+## ToAPLAN
+
+`]acre.ToAPLAN`
+
+...
+
+
+## EditArray
+
+`]acre.EditArray variablename
+
+...

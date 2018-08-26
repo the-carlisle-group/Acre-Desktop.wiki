@@ -6,9 +6,9 @@ GitHub provides an excellent means of sharing your APL project, managing bugs an
 
 You need a GitHub account - get this first. Then download and install GitHub Desktop. You will need your GitHub username and password to use GitHub Desktop.
 
-## Acre Projects and Git Repositories
+## Acre Desktop Projects and Git Repositories
 
-When you use Git and Acre together, a Git repository and an Acre project are one and the same thing.
+When you use Git and Acre Desktop together, a Git repository and an Acre Desktop project are one and the same thing.
 However, a project created with Acre Desktop does not know anything about Git. 
 
 An existing Acre Desktop project can be converted (not the right word, as it is still an Acre project!)
@@ -26,7 +26,7 @@ We may now call the project folder an **Acre repository** indicating that is is 
 
 A good way to get an introduction to GitHub and Git is to take a familiar APL workspace, say `DFNS`, create an Acre test project, turn it into a repository as outlined above, and open it up simultaneously in Acre and in GitHub Desktop. Create some branches in GitHub Desktop, make some changes in the Acre project. Commit changes in GitHub Desktop. Switch branches. Explore GitHub Desktop. 
 
-_**Always reload the Acre project when you switch branches.**_ When you switch branches in Git, the contents of the acre project folder (the working directory in Git jargon) is **replaced** with the exception of files that have been changes but not staged yet.
+_**Always reload the Acre project when you switch branches.**_ When you switch branches in Git, the contents of the acre project folder (the working directory in Git jargon) is **replaced** with the exception of files that have been changed but not staged yet.
 
 If your Acre project is open in the APL Session, it does not know that you have changed branches. Your current workspace will then be out of sync with what is on disk, and must be re-opened to get back in sync. 
 

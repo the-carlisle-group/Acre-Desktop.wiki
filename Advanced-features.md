@@ -16,7 +16,7 @@ Acre desktop is designed to offer as few commands as possible. Those commands sh
 
 However, there are advanced features available you might well need every now and then. All these features are available via the `⎕se.acre.run` function which becomes available once _any_ acre user command is executed, forcing acre to be loaded into `⎕SE`.
 
-BTW, the easiest way to achive that is to ask acre for a list of tracked projects with
+BTW, the easiest way to achieve that is to ask acre for a list of tracked projects with
 ```
       ]acre.Projects
 ```
@@ -150,7 +150,7 @@ To get acre's current version number:
 
 ## Case Code
 
-The argument is a qualified or unqualified name representing an item which might or might not exist whether in a tracked project or not. Only the first name in an enclosed or nested argument is processed.
+The argument is a qualified or unqualified name representing an item which might or might not exist whether in a tracked project or not. In case the argument is either enclosed or nested only the first name is processed.
 
 If the name contains even a single hyphen each dot separated node is processed to restore its casing according to the case code which is itself removed. Nodes containing no hyphen are preserved intact.
 

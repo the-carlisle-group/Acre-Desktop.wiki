@@ -10,7 +10,7 @@ Acre Desktop classifies items as:
 
 and uses these as file name extensions for identification. Thus the type of an item is known from simply examining the file name extension. 
 
-Each one of these item types, with the exception of array, is stored in a text file exactly as one would type it into the APL session editor, and is thus fixed in the workspace with ⎕FX or ⎕FIX. There is no metadata stored in the text file. It is easy to create new items in your project in the operating system by just creating a text file and typing in a function definition.
+Each one of these item types, with the exception of array, is stored in a text file exactly as one would type it into the APL session editor, and is thus fixed in the workspace with `⎕FX` or `⎕FIX`. There is no metadata stored in the text file. It is easy to create new items in your project in the operating system by just creating a text file and typing in a function definition.
 
 Arrays are a special case. Acre Desktop introduces 
 APLAN ([APL Array Notation](https://github.com/the-carlisle-group/Acre-Desktop/wiki/APL-Array-Notation)) to define arrays in code, similar to JSON. The APL programmer is free to remain blissfully unaware of APLAN, and let ACRE Desktop read and write arrays.
@@ -26,6 +26,7 @@ is either an item in a vector, or a row in a matrix.
 ## Resolving Inconsistent Extension and Content
 Acre Desktop will attempt to fix the item in the file according to the extension. 
 If Acre Desktop cannot fix the item, a warning is printed in the session.
+
 However, it is possible that the item can be fixed even if the extension does not correspond to the content.
 This is true for operators masquerading as functions (and vice versa), and classes masquerading as interfaces (and vice versa). In these cases, the item is fixed anyway, but Acre Desktop prints a warning in the session, encouraging the programmer to rename the file.
 
