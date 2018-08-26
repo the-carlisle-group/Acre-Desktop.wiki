@@ -4,8 +4,7 @@
  Command        Description                        Syntax
  =======        =============================      ==============================================
  CreateProject  Create a new project               ]CreateProject folder space [casecode]
- OpenProject    Open project for development       ]OpenProject folder [space]
- LoadProject    Load project for use               ]LoadProject folder [space]
+ OpenProject    Open project into a namespace      ]OpenProject folder [space]
  Projects       List projects                      ]Projects
  Stats          Display project statistics         ]Stats space
  Changes        List recent changes                ]Changes (space|Item)
@@ -25,10 +24,7 @@ Parameter       Description                                         Default
 =========       =================================================== =====
 CaseCode        Use case codes `'On'` or `'Off'`.                   `'On'`
 KeepHistory     Should acre keep a local history of all changes?    `'On'`
-Load            A list of additional projects to load.              n/a
 Open            A list of additional projects to open.              n/a
 ProjectSpace    The namespace for the project.                      Defined by `]CreateProject`
 Startup         An expression to execute on open or load.           None
 ~~~
-
- 
