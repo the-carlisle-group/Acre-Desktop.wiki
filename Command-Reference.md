@@ -148,6 +148,6 @@ Bring into the project space of a tracked project any changes made to its APLSou
 
 ## EditArray
 
-`]acre.EditArray variablename
+`]acre.EditArray variablename`
 
 ...
