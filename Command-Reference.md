@@ -134,20 +134,29 @@ Bring into the project space of a tracked project any changes made to its APLSou
 
 ## FromAPLAN
 
-`]acre.FromAPLAN`
+`]acre.FromAPLAN name|"expression"`
 
-...
+`name` or `expression` should evaluate to a character string, matrix or list of strings in _APL Array Notation_. The result is the _APL array_ encoded by the source.
 
+> If `expression` contains blanks, quotes (`''`), brackets (`[]`), diamonds (`⋄`) or hyphens (`-`) it should be further quoted.
 
 ## ToAPLAN
+,
+`]acre.ToAPLAN name|"expression"`
 
-`]acre.ToAPLAN`
+`name` or `expression` should evaluate to an _APL array_. The result is a **CR** separated character string in _APL Array Notation_ that encodes that _APL array_.
 
-...
-
+> If `expression` contains blanks, quotes (`''`), brackets (`[]`), diamonds (`⋄`) or hyphens (`-`) it should be further quoted.
 
 ## EditArray
 
-`]acre.EditArray variablename`
+`]acre.EditArray name`
 
-...
+`name` should be the (qualified) name of an array in a tracked project. The value of the array is presented in a modal instance of the Dyalog Editor. If the array is a character string, matrix or list of strings it is presented _as-is_. Otherwise it is encoded in _APL Array Notation_ and presented as a list of strings.
+
+The user may edit the value.
+
+On exit, if changed, a regular character array is saved and its fully qualified name returned. If changed, an APLAN encoded array is evaluated and if different from the original, the array is saved and its fully qualified name is returned.
+> If invalid APLAN is entered a DOMAIN, SYNTAX or VALUE ERROR may be generated.
+
+If no change is made or the edit session is aborted an empty string is returned.
