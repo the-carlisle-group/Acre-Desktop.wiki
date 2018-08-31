@@ -75,7 +75,7 @@ In the latter case if the `-when` modifier is given a date-time then only source
 
 `]PurgeHistory (projectspace|item)`
 
-Purge change history for a project or an item.
+Purge change history for a project or an item. Only existing _change_ or _delete_ files are removed - for the entire project or the named item. Change files will continue to be created or incremented. To stop the creation of history set the configuration parameter: `Keephistory←On`
 
 `]acre.PurgeHistory ` has no effect with `KeepHistory←'Off'`
 
