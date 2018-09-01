@@ -49,9 +49,9 @@ A tracked project is closed by expunging its projectspace or by opening another 
 
 ## Projects
 
-`]Acre.Projects`
+`]Acre.Projects [-when]`
 
-List tracked projects. Acre displays the project namespace, the project folder, and possibly other useful information for each project.
+List tracked projects. Acre displays the project namespace, the project folder, and possibly other useful information for each project. The `-when` flag adds the most recent `OpenProject` or `Refresh` date.time for each project.
 
 ## Stats
 
