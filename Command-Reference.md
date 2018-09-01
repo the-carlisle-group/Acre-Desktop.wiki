@@ -154,11 +154,12 @@ Acre automatically saves members of tracked projects when they are changed in th
 
 `]acre.EditArray name`
 
-`name` should be the (qualified) name of an array in a tracked project. The value of the array is presented in a modal instance of the Dyalog Editor. If the array is a character string, matrix or list of strings it is presented _as-is_. Otherwise it is encoded in _APL Array Notation_ and presented as a list of strings.
+`name` should be the (qualified) name of an array in a tracked project. The value of the array is presented in a modal instance of the Dyalog Editor identically to the way it wold be stored in its source file. A character string, matrix or list of strings it is presented _as-is_. Any other array is encoded in _APL Array Notation_ and presented as a list of strings.
 
 The user may edit the value.
 
-On exit, if changed, a regular character array is saved and its fully qualified name returned. If changed, an APLAN encoded array is evaluated and if different from the original, the array is saved and its fully qualified name is returned.
+If no change is made or the edit session is aborted an empty string is returned.
+
+If changed, a regular character array is saved and its fully qualified name returned. If changed, an APLAN encoded array is evaluated and if different from the original, the array is saved and its fully qualified name is returned.
 > If invalid APLAN is entered a DOMAIN, SYNTAX or VALUE ERROR may be generated.
 
-If no change is made or the edit session is aborted an empty string is returned.
