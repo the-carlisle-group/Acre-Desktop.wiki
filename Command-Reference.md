@@ -11,8 +11,8 @@ Navigate this page:
 * [Restore](#restore)
 * [Refresh](#refresh)
 * [SetChanged](#setchanged)
-* [FromAPLAN](#fromaplan)
 * [ToAPLAN](#toaplan)
+* [FromAPLAN](#fromaplan)
 * [EditArray](#editarray)
 
 ## CreateProject
@@ -75,9 +75,9 @@ In the latter case if the `-when` modifier is given a date-time then only source
 
 `]PurgeHistory (projectspace|item)`
 
-Purge change history for a project or an item. Only existing _change_ or _delete_ files are removed - for the entire project or the named item. Change files will continue to be created or incremented. To stop the creation of history set the configuration parameter: `Keephistory←On`
+Purge change history for a project or an item. Only existing _change_ or _delete_ files are removed - for the entire project or the named item. Change files will continue to be created or incremented. To stop the creation of history set the configuration parameter: `Keephistory←Off`
 
-`]acre.PurgeHistory ` has no effect with `KeepHistory←'Off'`
+`]acre.PurgeHistory ` depends on having `KeepHistory←'On'`
 
 ## Undo
 
@@ -131,20 +131,22 @@ Bring into the project space of a tracked project any changes made to its APLSou
 
 `]acre.SetChanged aplname1 [aplname2,....] `
 
+Acre automatically saves members of tracked projects when they are changed in the editor. But items changed in any other way or copied into the project from elsewhere are unknown to acre. Members of tracked projects named in the argument of `SetChanged` are treated similarly being saved to the source folder and if `KeepHistory` is `On` is also added to change files.
 
-## FromAPLAN
-
-`]acre.FromAPLAN name|"expression"`
-
-`name` or `expression` should evaluate to a character string, matrix or list of strings in _APL Array Notation_. The result is the _APL array_ encoded by the source.
-
-> If `expression` contains blanks, quotes (`''`), brackets (`[]`), diamonds (`⋄`) or hyphens (`-`) it should be further quoted.
 
 ## ToAPLAN
 ,
 `]acre.ToAPLAN name|"expression"`
 
 `name` or `expression` should evaluate to an _APL array_. The result is a **CR** separated character string in _APL Array Notation_ that encodes that _APL array_.
+
+> If `expression` contains blanks, quotes (`''`), brackets (`[]`), diamonds (`⋄`) or hyphens (`-`) it should be further quoted.
+
+## FromAPLAN
+
+`]acre.FromAPLAN name|"expression"`
+
+`name` or `expression` should evaluate to a character string, matrix or list of strings in _APL Array Notation_. The result is the _APL array_ encoded by the source.
 
 > If `expression` contains blanks, quotes (`''`), brackets (`[]`), diamonds (`⋄`) or hyphens (`-`) it should be further quoted.
 
