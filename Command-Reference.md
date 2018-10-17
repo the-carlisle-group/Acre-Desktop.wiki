@@ -160,7 +160,20 @@ The user may edit the value.
 
 If no change is made or the edit session is aborted an empty string is returned.
 
-If changed, a regular character array is saved and its fully qualified name returned. If changed, an APLAN encoded array is evaluated and if different from the original, the array is saved and its fully qualified name is returned.
+If changed; a regular character array is saved and its fully qualified name returned; an APLAN encoded array is evaluated and if different from the original, the array is saved and its fully qualified name returned.
 
+In all cases escape sequences may be present in or added to the source file or edit array that represent control characters in the evaluated array as follows:
+```
+┌────────┬────────────────┐
+│ escape │ control        │
+├────────┼────────────────┤
+│   \\   │ backslash      │
+│   \0   │ nul            │
+│   \b   │ backspace      │
+│   \t   │ horizontal tab │
+│   \n   │ linefeed       │
+│   \f   │ formfeed       │
+│   \r   │ return         │
+└────────┴────────────────┘
+```
 > If invalid APLAN is entered a DOMAIN, SYNTAX or VALUE ERROR may be generated.
-
