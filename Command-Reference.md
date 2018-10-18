@@ -99,9 +99,9 @@ Note that `]acre.Redo` is only available with `KeepHistory←'On'`
 
 `]Acre.Erase (namespace|item[s])`
 
-Erase one or more items named explicitly or as members of a namespace and its sub-tree.  
+Erase one or more items named explicitly or all members of a namespace and its sub-tree.  
 
-If the argument resolves to more than 50 items confirmation is sought as:
+In case of possible typing errors if the argument resolves to more than 50 items confirmation is sought as:
 ```
       ]acre.erase project.space
 This will erase 243 items
@@ -131,11 +131,11 @@ Bring into the project space of a tracked project any changes made to its APLSou
 
 `]acre.SetChanged aplname1 [aplname2,....] `
 
-Acre automatically saves members of tracked projects when they are changed in the editor. But items changed in any other way or copied into the project from elsewhere are unknown to acre. Members of tracked projects named in the argument of `SetChanged` are treated similarly being saved to the source folder and if `KeepHistory` is `On` is also added to change files.
+Acre automatically saves members of tracked projects when they are changed in the editor. But items changed in any other way or copied into the project from elsewhere are unknown to acre. Members of tracked projects named in the argument of `SetChanged` are treated similarly being saved to the source folder and if `KeepHistory` is `On` added also to change files.
 
 
 ## ToAPLAN
-,
+
 `]acre.ToAPLAN name|"expression"`
 
 `name` or `expression` should evaluate to an _APL array_. The result is a **CR** separated character string in _APL Array Notation_ that encodes that _APL array_.
