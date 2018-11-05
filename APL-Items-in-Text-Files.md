@@ -8,20 +8,29 @@ Acre Desktop classifies items as:
 * interface
 * script
 
-and uses these as file name extensions for identification. Thus the type of an item is known from simply examining the file name extension. 
+and originally used these as file name extensions for identification. Thus the type of an item was known from simply examining the file name extension. Although these are still valid for naming files on creation Acre Desktop will now rename some of them to the default filetypes recommended by Dyalog:
 
-Each one of these item types, with the exception of array, is stored in a text file exactly as one would type it into the APL session editor, and is thus fixed in the workspace with `⎕FX` or `⎕FIX`. There is no metadata stored in the text file. It is easy to create new items in your project in the operating system by just creating a text file and typing in a function definition.
+original | filetype
+-------- | --------
+.function | .aplf
+.operator | .aplo
+.script | .apln
+.class | .aplc
+.interface | .apli
+
+Each one of these item types, with the exception of array, is stored in a text file exactly as one would type it into the APL session editor, and is thus fixed in the workspace with `⎕FX` or `⎕FIX`. There is no metadata stored in the text file. It is easy to create new items in your project in the operating system by just creating a text file and typing in its definition.
 
 Arrays are a special case. Acre Desktop introduces 
 APLAN ([APL Array Notation](https://github.com/the-carlisle-group/Acre-Desktop/wiki/APL-Array-Notation)) to define arrays in code, similar to JSON. The APL programmer is free to remain blissfully unaware of APLAN, and let ACRE Desktop read and write arrays.
 
-In addition, Acre Desktop defines two additional extensions for commonly occurring array types:
+In addition, Acre Desktop defines three additional extensions for commonly occurring array types:
 
 * charlist - for a vector of simple character vectors
 * charmat - for a simple character matrix
+* charstring - for a simple character string
 
 No notation or special syntax is used for these. These are just text files where where each line
-is either an item in a vector, or a row in a matrix.
+represents either an item in a vector, a row in a matrix or a substring separated by lineends (U+000D).
 
 ## Resolving Inconsistent Extension and Content
 Acre Desktop will attempt to fix the item in the file according to the extension. 
