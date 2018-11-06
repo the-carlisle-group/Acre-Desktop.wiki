@@ -5,12 +5,12 @@ Acre Desktop solves this by inserting a **case code** between the file name and 
 Consider the six functions `getdata`, `GetData`, `getData`, `GetData`, `GetDATA`, and `GETDATA`. The correspondings files are named as: 
 
 ~~~
-getdata-0.function
-Getdata-1.function
-getData-8.function
-GetData-9.function
-GetDATA-79.function
-GETDATA-7f.function
+getdata-0.aplf
+Getdata-1.aplf
+getData-8.aplf
+GetData-9.aplf
+GetDATA-79.aplf
+GETDATA-7f.aplf
 ~~~
 
 The case code serves two separate but related purposes; it guarantees a unique file name, and it encodes the casing of the item name.  If the file casing should ever be lost due to the operating system or some ill-behaved third party software, Acre Desktop will know about it and can restore the casing.
