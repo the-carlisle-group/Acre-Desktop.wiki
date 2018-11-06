@@ -28,7 +28,7 @@ There are three methods available associated with filenames: `sourcefile`, `chan
 
 `sourcefile` refers to files in the folder `APLSource/`, which keeps all APL source code files, hence the name.
 
-`changefile` and `deletefile` refer to the folder `.acre/changes` which only exists if the acre config file does *not* contain a statement `KeepHistory←'Off'` (because the default is "On"). See [Local Change History](local-change-history) for details.
+`changefile` and `deletefile` refer to the folder `.acre/changes` which only exists if the acre config file contains a statement `KeepHistory←'On'` (because the default is "Off"). See [Local Change History](local-change-history) for details.
 
 For all three the right argument should be a simple string containing the fully or relatively qualified name of an item - existing or not - in a namespace that is part of a tracked acre project.
 
@@ -58,7 +58,7 @@ Examples:
 ```
       ⍝ existing function:
       'changefile'⎕se.acre.run '#.myAcreProject.myDfns'
-C:/.../myAcreProject/APLSource/myDfns-4.function.change
+C:/.../myAcreProject/APLSource/myDfns-4.aplf.change
       ⍝ missing item:
       'sourcefile'⎕se.acre.run '#.myAcreProject.DoesNotExist'
 C:/.../myAcreProject/DoesNotExist-91.*.change
@@ -75,7 +75,7 @@ Examples:
 ```
       ⍝ existing function:
       'deletefile'⎕se.acre.run '#.myAcreProject.myDfns'
-C:/.../myAcreProject/.acre/changes/myDfns-4.function.delete
+C:/.../myAcreProject/.acre/changes/myDfns-4.aplf.delete
       ⍝ missing item:
       'deletefile'⎕se.acre.run '#.myAcreProject.DoesNotExist'
 C:/.../myAcreProject/.acre/changes/DoesNotExist-91.*.delete
@@ -96,22 +96,22 @@ A comprehensive list of item types, file extensions and corresponding numeric na
       'nameclass'⎕se.acre.run'?'
  Character Matrix      .charmat     2.1
  Character String      .charstring  2.1
- Class                 .class       9.4
+ Class                 .aplc        9.4
  Class Instance        .*           9.2
  Container Namespace                9.1
  Derived Function      .*           3.3
- Direct Function       .function    3.2
- Direct Operator       .operator    4.2
+ Direct Function       .aplf        3.2
+ Direct Operator       .aplo        4.2
  General Array         .array       2.1
  Gui Object            .*           9.2
- Interface             .interface   9.5
+ Interface             .apli        9.5
  List Of Strings       .charlist    2.1
  Missing Item          .*           0  
  Mixed Array           .array       2.1
  Numeric Array         .array       2.1
- Scripted Namespace    .script      9.1
- Traditional Function  .function    3.1
- Traditional Operator  .operator    4.1
+ Scripted Namespace    .apln        9.1
+ Traditional Function  .aplf        3.1
+ Traditional Operator  .aplo        4.1
 ```
 
 ## Item Name
