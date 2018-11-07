@@ -138,7 +138,7 @@ Acre automatically saves members of tracked projects when they are changed in th
 
 `]acre.ToAPLAN name|"expression"`
 
-`name` or `expression` should evaluate to an _APL array_. The result is a **CR** separated character string in _APL Array Notation_ that encodes that _APL array_.
+`name` or `expression` should evaluate to an _APL array_. The result is a **CR** separated character string in _APL Array Notation_ "_APLAN_" that encodes that _APL array_.
 
 > If `expression` contains blanks, quotes (`''`), brackets (`[]`), diamonds (`⋄`) or hyphens (`-`) it should be further quoted.
 
@@ -154,15 +154,15 @@ Acre automatically saves members of tracked projects when they are changed in th
 
 `]acre.EditArray name`
 
-`name` should be the (qualified) name of an array. The value of the array is presented in a modal instance of the Dyalog Editor identically to the way it would be stored in its source file. A character string, matrix or list of strings is presented _as-is_. Any other array is encoded in _APL Array Notation_ and presented as a list of strings.
+`name` should be the (qualified) name of any array. The value of the array is presented in a modal instance of the Dyalog Editor identically to the way it would be stored in a source file. A character string, matrix or list of strings is presented _as-is_. Any other array is encoded in _APL Array Notation_ and presented as a list of strings.
 
 The user may edit the value.
 
 If no change is made or the edit session is aborted an empty string is returned.
 
-If changed; a regular character array is saved and its fully qualified name returned; an APLAN encoded array is evaluated and if different from the original, the array is saved and its fully qualified name returned.
+If changed; a regular character array is saved and its fully qualified name returned; an _APLAN_ encoded array is evaluated and if different from the original, the array is saved and its fully qualified name returned.
 
-In all cases escape sequences may be present in or added to the source file or edit array that represent control characters in the evaluated array as follows:
+Escape sequences may be present in or added to the source file or edit array that represent control characters in the evaluated array as follows:
 ```
 ┌────────┬────────────────┐
 │ escape │ control        │
@@ -176,6 +176,6 @@ In all cases escape sequences may be present in or added to the source file or e
 │   \r   │ return         │
 └────────┴────────────────┘
 ```
-> If a changed array is a member of a tracked project it will be saved to the project.
+> If a changed array is in a tracked project it will be saved to the project. An _APLAN_ encoded array may be changed in such a way that it qualifies subsequently as a character string, matrix or list. In this case it will be saved as that different type in the project. The next time the project is opened a "multiple files" message is likely to ensue.
 
-> If invalid APLAN is entered a DOMAIN, SYNTAX or VALUE ERROR may be generated.
+> If invalid _APLAN_ is entered a DOMAIN, SYNTAX or VALUE ERROR may be generated.
