@@ -154,7 +154,7 @@ Acre automatically saves members of tracked projects when they are changed in th
 
 `]acre.EditArray name`
 
-`name` should be the (qualified) name of an array in a tracked project. The value of the array is presented in a modal instance of the Dyalog Editor identically to the way it would be stored in its source file. A character string, matrix or list of strings is presented _as-is_. Any other array is encoded in _APL Array Notation_ and presented as a list of strings.
+`name` should be the (qualified) name of an array. The value of the array is presented in a modal instance of the Dyalog Editor identically to the way it would be stored in its source file. A character string, matrix or list of strings is presented _as-is_. Any other array is encoded in _APL Array Notation_ and presented as a list of strings.
 
 The user may edit the value.
 
@@ -176,4 +176,6 @@ In all cases escape sequences may be present in or added to the source file or e
 │   \r   │ return         │
 └────────┴────────────────┘
 ```
+> If a changed array is a member of a tracked project it will be saved to the project.
+
 > If invalid APLAN is entered a DOMAIN, SYNTAX or VALUE ERROR may be generated.
