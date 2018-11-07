@@ -43,11 +43,11 @@ The project folder may be fully qualified or relative to the main project folder
 **StartUp**  is an expression to be executed in the project namespace, after all included projects are opened or loaded. Function calls should be fully qualified or relative to the project space.
 
 **CaseCode** is a boolean flag (values "On" or "Off") indicating whether or not Acre Desktop should use case-codes when creating file names.
-The default value is "Off". 
+The default value is "Off" since version 4.9; before that the default was "on". 
 
 See [Item Names and File Names](https://github.com/the-carlisle-group/Acre-Desktop/wiki/Item-Names-and-File-Names) for details.
 
 **KeepHistory** is a boolean flag (values "On" or "Off") indicating whether or not Acre Desktop should store the history of workspace items.
-The default value is "Off". When switched "off", the commands `]Changes`, `]Restore`, `]Undo`, `]Redo` and `]PurgeHistory` are disabled.
+The default value is "Off" since version 4.9; before that the default was "on". When switched "off", the commands `]Changes`, `]Restore`, `]Undo`, `]Redo` and `]PurgeHistory` are disabled.
 
 See [Local Change History](https://github.com/the-carlisle-group/Acre-Desktop/wiki/Local-Change-History) for further details.
