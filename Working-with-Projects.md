@@ -23,9 +23,9 @@ To move the location of a project in the workspace, edit the acreconfig.txt and 
 To move a project on the disk, move the folder.
 
 ## Copying a Project
-To copy a project, load it and create a new project:
+To copy a project, open it with tracking turned off and create a new project:
 ~~~
-]LoadProject c:/MyProject #.CopyOfMyProject
+]OpenProject c:/MyProject #.CopyOfMyProject -track=off
 ]CreateProject c:/CopyOfMyProject #.CopyOfMyProject  
 ~~~
 
@@ -33,12 +33,12 @@ Alternatively, you can copy the project folder in the operating system. In this 
 to edit the acreconfig.txt if you want to change the change the project space.
 
 ## Combining Projects
-To combine two or more projects, load all of the desired projects under a single namespace, and then 
+To combine two or more projects, open all of the desired projects under a single namespace, and then 
 create a new project from this namespace:
 ~~~
-]LoadProject c:/project1 #.Combined.Project1
-]LoadProject c:/project2 #.Combined.Project2
-]LoadProject c:/project3 #.Combined.Project3
+]OpenProject c:/project1 #.Combined.Project1 -track=off
+]OpenProject c:/project2 #.Combined.Project2 -track=off
+]OpenProject c:/project3 #.Combined.Project3 -track-off
 ]CreateProject c:/combined #.Combined  
 ~~~
 
@@ -50,8 +50,9 @@ want to rename the files or folders.
 ## Organizing Projects
 A project may be opened or loaded into any namespace, at any depth, including the root namespace, #.
 However, no project may be opened under another project. This means that in practice,
-one should avoid root projects, as a root project precludes opening
-any additional project. This restriction applies only to OpenProject, and not to LoadProject.
+one should avoid root projects, as a root project precludes opening any additional project. This 
+restriction applies only to opening a tracked project, which is the default. No restriction applies 
+if the `-track=off` option is used.
 
 There is not much reason to instantiate projects very deeply in a namespace hierarchy either.
 
