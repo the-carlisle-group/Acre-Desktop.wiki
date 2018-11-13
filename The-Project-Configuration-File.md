@@ -6,17 +6,17 @@ Acre creates this file for you when you use the `]CreateProject` command.
 If you are creating a project from scratch in the operating system,
 you may create it yourself. 
 
-The file format may be a JSON object or a scripted APL namespace. For example this:
+The file format may be a JSON object or an APLAN namespace. For example this:
 
 ~~~
-:Namespace
+[
       ProjectName←'FlipDB'
       ProjectSpace←'#.CarlisleRumba'
       Open←'Rumba' 'Utilities'  
       StartUp←'Initialize'
       KeepHistory←'On'
       CaseCode←'On'
-:EndNamespace
+]
 ~~~
 
 is equivalent to this:
