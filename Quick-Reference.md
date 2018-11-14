@@ -7,6 +7,7 @@
 |EditArray      |Edit any array               |`]EditArray` variableName
 |Erase          |Erase items from a project   |`]Erase` (namespace\|item[s])
 |FromAPLAN      |Evaluate APLAN expression    |`]FromAPLAN` name\|"expression"
+|Log            |Control log display          |`]Log hide`\|`show`\|`clear`\|no. rows to get
 |OpenProject    |Open project                 |`]OpenProject` folder [space] [-t] [-d]
 |Projects       |List projects                |`]Projects`
 |PurgeHistory   |Purge change history         |`]PurgeHistory` (folder\|space)
