@@ -192,4 +192,5 @@ All acre messages and blocks of messages are now added to the beginning of a log
 * no. of rows to get - returns that number of messages from the start of the log.
 
 > The `)CLEAR` system command currently removes the window but without destroying the log. exactly as the `]Log hide` command.
+
 > The log keeps only the most recent 1000 rows when new rows are added.
