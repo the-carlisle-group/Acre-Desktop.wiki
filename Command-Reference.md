@@ -14,6 +14,7 @@ Navigate this page:
 * [ToAPLAN](#toaplan)
 * [FromAPLAN](#fromaplan)
 * [EditArray](#editarray)
+* [Log](#log)
 
 ## CreateProject
 
@@ -179,3 +180,16 @@ Escape sequences may be present in or added to the source file or edit array tha
 > If a changed array is in a tracked project it will be saved to the project. An _APLAN_ encoded array may be changed in such a way that it qualifies subsequently as a character string, matrix or list. In this case it will be saved as that different type in the project. The next time the project is opened a "multiple files" message is likely to ensue.
 
 > If invalid _APLAN_ is entered a DOMAIN, SYNTAX or VALUE ERROR may be generated.
+
+## Log
+
+`]acre.Log hide`\|`show`\|`clear`\| no. of rows to get
+
+All acre messages and blocks of messages are now added to the beginning of a log displayed in a separate window that appears during the first command of a session.
+* `hide` - removes the window 'though messages continue to be added to the log.
+* `show` - reinstates the window with the entire log in place.
+* `clear` - removes all messages from the log whether currently showing or not.
+* no. of rows to get - returns that number of messages from the start of the log.
+
+> The `)CLEAR` system command currently removes the window but without destroying the log. exactly as the `]Log hide` command.
+> The log keeps only the most recent 1000 rows when new rows are added.
