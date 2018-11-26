@@ -7,16 +7,17 @@ Navigate this page:
   * [Messages](#messages)
   * [Tracking changes](#tracking-changes)
   * [Controlling dependencies](#controlling-dependencies)
-
+  * [Case-coding file and folder names](#case-coding-file-and-folder-names)
+  * [Keeping local history](#keeping-local-history)
 ## Overview
 
-All acre commands return a result, and some - when appropriate - print messages to the session. Acre allows you to control this by setting certain flags.
+All acre commands return a result, and some - when appropriate - issue messages. Acre allows you to control this by setting certain flags.
 
 Flags revert to their default before each command so have to be set simultaneously with each command they are intended to affect.
 
 ### Shortcuts
 
-Dyalog user commands allow to specify as few characters as needed to distinguish it from any other user commands. The same holds true for options and flags. Since all acre flags start with a different letter you may actually use a single letter. For example, rather than specifying `-help` just `-h` would do as well.
+Dyalog user commands allow to specify as few characters as needed to distinguish it from any other user commands. The same holds true for options and flags. Since all acre flags implemented for a particular command start with a different letter you may actually use a single letter. For example, rather than specifying `-help` just `-h` would do as well.
 
 ### Asking for help
 
@@ -77,3 +78,19 @@ The `-dependencies` modifier may also be specified in the entries of the `Open‚Ü
 ```
    Open‚Üê'ProjectA' 'ProjectB/ -dependencies=off'
 ```
+### Case-coding file and folder names
+
+The [CreateProject](https://github.com/the-carlisle-group/Acre-Desktop/wiki/Command-Reference#createproject) command accepts the `-casecode` flag which is `Off` by default. The `Casecode=On/Off` configuration parameter will be set in the configuration file correspondingly and can be changed subsequently. The only reason to include it is to set it `On`.
+```
+      ]CreateProject path/ #[.target] -casecode=On
+```
+The project will be created with all source file and folder names suffixed with a casecode.
+
+### Keeping local history
+
+The [CreateProject](https://github.com/the-carlisle-group/Acre-Desktop/wiki/Command-Reference#createproject) command accepts the `-keephistory` flag which is `Off` by default. The `KeepHistory=On/Off` configuration parameter will be set in the configuration file correspondingly and can be changed subsequently. The only reason to include it is to set it `On`.
+```
+      ]CreateProject path/ #[.target] -keephistory=On
+```
+Changes to items in the editor will be saved to a local history folder in addition to the source files. The `Changes`, `]Restore`, `]Undo`, `]Redo` and `]PurgeHistory` commands will be enabled.
+
