@@ -36,9 +36,9 @@ is equivalent to this:
 
 **ProjectSpace** is the fully qualified path of the namespace for the project. This defaults to a root level namespace named after the last node name of the project folder. This parameter is overridden if a second argument is supplied by the `]OpenProject` command.
  
-**Open**   is a list of zero or more additional projects to open. Each item of the list is a simple string equivalent to the command string that would follow a `]OpenProject ...` command. It will contain the project folder and optionally the target namespace and the `-track` and `-dependencies` modifiers. 
+**Open**   is a list of zero or more additional projects to open. Each item of the list is a simple string equivalent to the command string that would follow a `]OpenProject ...` command. It will contain the project folder and optionally the target namespace and the `-track` and `-dependencies` modifiers.
 
-The project folder may be fully qualified or relative to the main project folder. If the name of the project folder contains blanks it must be quoted.
+The project folder may be fully qualified or relative to the main project folder. If the path of the project folder contains blanks it must be double-quoted within the enclosing quotes.
 
 **StartUp**  is an expression to be executed in the project namespace of a tracked project, after all included projects are opened. Function calls should be fully qualified or relative to the project space.
 
