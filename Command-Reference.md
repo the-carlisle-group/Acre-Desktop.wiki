@@ -183,13 +183,14 @@ Escape sequences may be present in or added to the source file or edit array tha
 
 ## Log
 
-`]acre.Log hide`\|`show`\|`clear`\| no. of rows to get
+`]acre.Log hide`\|`show`\|`clear`\|`all`\| no. of rows to get
 
 All acre messages and blocks of messages are now added to the beginning of a log displayed in a separate window that appears during the first command of a session.
 * `hide` - removes the window 'though messages continue to be added to the log.
 * `show` - reinstates the window with the entire log in place.
 * `clear` - removes all messages from the log whether currently showing or not.
-* no. of rows to get - returns that number of messages from the start of the log.
+* `all` - returns the entire contents of the log.
+* no. of rows to get - returns that number of messages from the beginning (top) of the log.
 
 > The `)CLEAR` system command currently removes the window but without destroying the log. exactly as the `]Log hide` command.
 
