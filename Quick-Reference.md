@@ -2,14 +2,14 @@
 
 |Command        |Description                  |Syntax                                
 |---------------|-----------------------------|--------------------------------------
-|Changes        |List recent changes          |`]Changes` (space\|Item)
-|CreateProject  |Create a new project         |`]CreateProject` folder space [-c]
+|Changes        |List recent changes          |`]Changes` (space\|Item) [-w]
+|CreateProject  |Create a new project         |`]CreateProject` folder space [-c] [-k]
 |EditArray      |Edit any array               |`]EditArray` variableName
 |Erase          |Erase items from a project   |`]Erase` (namespace\|item[s])
 |FromAPLAN      |Evaluate APLAN expression    |`]FromAPLAN` name\|"expression"
 |Log            |Control log display          |`]Log hide`\|`show`\|`clear`\|no. rows to get
 |OpenProject    |Open project                 |`]OpenProject` folder [space] [-t] [-d]
-|Projects       |List projects                |`]Projects`
+|Projects       |List projects                |`]Projects` [-w]
 |PurgeHistory   |Purge change history         |`]PurgeHistory` (folder\|space)
 |Redo           |Redo last change `]Undo`(ne) |`]Redo` item
 |Refresh        |Updates the WS from files    |`]Refresh` namespace
@@ -19,13 +19,15 @@
 |ToAPLAN        |Format a value as APLAN      |`]ToAPLAN` name\|"expression"
 |Undo           |Undo last saved change       |`]Undo` item
 
-**Legend**
+**Legend** - see [Session Options](https://github.com/the-carlisle-group/Acre-Desktop/wiki/Session-Options)
 
 |Letter|Full
 |-|-
 |c|casecode
 |t|track
 |d|dependencies
+|k|keephistory
+|w|when
 
 ## Configuration Parameters
 
