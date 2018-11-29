@@ -8,6 +8,7 @@ Navigate this page:
   * [Controlling dependencies](#controlling-dependencies)
   * [Case-coding file and folder names](#case-coding-file-and-folder-names)
   * [Keeping local history](#keeping-local-history)
+  * [Reporting and restricting date-times](#reporting-and-restricting-date-times)
 ## Overview
 
 All acre commands return a result, and some - when appropriate - issue messages. Acre allows you to control certain other behaviour by setting modifiers and flags.
@@ -67,3 +68,39 @@ The [CreateProject](https://github.com/the-carlisle-group/Acre-Desktop/wiki/Comm
 ```
 Changes to items in the editor will be saved to a local history folder in addition to the source folder. The `Changes`, `]Restore`, `]Undo`, `]Redo` and `]PurgeHistory` commands will be enabled.
 
+### Reporting and restricting date-times
+
+The [Changes](https://github.com/the-carlisle-group/Acre-Desktop/wiki/Command-Reference#changes) and [Projects](https://github.com/the-carlisle-group/Acre-Desktop/wiki/Command-Reference#projects) commands accept the `-when` flag or modifier. 
+
+When `Changes` is applied to an entire project the `-when` flag adds the date-time of the last change to each item.
+```
+      ]changes #.project -when
+#.project.itemA 2018-11-29 13:58:08
+#.project.itemB 2018-11-18 09:47:23
+```
+The `-when=datetime` modifier restricts the output to only those changed since that time.
+```
+      ]changes #.project -when=20181120
+#.project.itemA 2018-11-29 13:58:08
+```
+Applied to a single item the `-when` flag causes only the version and date-times to be shown.
+```
+      ]changes #.project.itemA -w
+  >>>  Version   2  Saved: 2018-11-29 13:58:08
+       Version   1  Saved: 2018-11-28 16:12:55
+```
+The `-when=datetime` modifier restricts the output to the version, date-time and value of each change to that item since that time.
+```
+      ]changes #.project.itemA -w=20181129
+  >>>  Version   2  Saved: 2018-11-29 13:58:08
+   itemA←{⍺←⊢
+       ⍺ ⍺⍺⊢⍵
+  ⍝ comment some more
+   }
+```
+The `-when` flag applied to the `Projects` command adds the date-time of the most recent opening or refreshing to each project-space and project-folder displayed.
+```
+      ]projects -when
+ #.test     C:/Users/user/projects/test/     2018-11-29 14:12:10
+ #.project  C:/Users/user/projects/project/  2018-11-29 14:15:51
+```
