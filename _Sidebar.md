@@ -13,3 +13,4 @@
   * [Advanced features](Advanced-features)
   * [Session Options](Session-Options)
 * [Command Reference](Command-Reference)
+* [Test cases](Test cases)
