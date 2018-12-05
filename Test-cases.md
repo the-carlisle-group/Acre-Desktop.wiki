@@ -1,1 +1,84 @@
-If you want to run the test cases...
+Running the test cases is of course not something ordinary users do, but there might be scenarios when you want to run them anyway, so here we go.
+
+To execute the test cases to intimate knowledge of the test framework is required. However, if you wish one of the more sophisticated features of the test framework then you are advised to look at <https://github.com/aplteam/Tester/>
+
+## Preconditions
+
+Of course you have to fork the acre project from GitHub and open it by itself before you can run the test cases.
+
+In a second step you must call:
+
+```
+#.acre.AcreDesktop_Testcases.Tests.Prepare
+```
+
+This function establishes some helpers and references in the `#.acre.AcreDesktop_Testcases.Tests` namespace you will need.
+
+## Running the test cases
+
+**_Note: in order to keep the statements simple we assume that you have executed this:_**
+
+```
+)cs #.acre.AcreDesktop_Testcases.Tests
+```
+
+If you want to run the test cases then you have several choices:
+
+### Run all test cases and get either a 1 (success) or a 0 (failure) as result.
+
+The syntax is simple:
+
+```
+(successFlag report)←Run
+```
+
+Note that this is **not** for integrating the tests into an automated build process; see `RunBatchTests` for this.
+
+`Run` might or might not interact with the user, depending on the test cases to be executed.
+
+### Run all test cases with the `debug` flag set.
+
+This makes any test cases crash the moment it hits an unexpected result. This is the function to call if you want to investigate something going wrong.
+
+```
+report←#.acre.AcreDesktop_Testcases.Tests.RunDebug 0
+```
+
+It takes a boolean as right argument which decides whether the test framework should stop just before any test case is executed (1) or not (0). That allows you to easily trace through test cases if you wish so.
+
+`RunDebug` prints the report properly formatted to the session but returns it also as a (shy) explicit result (vector of vectors).
+
+### Run all test cases and get either a 1 (success) or a 0 (failure) as result but without user interaction
+
+The syntax is the same as with the `Run` function:
+
+```
+(successFlag report)←RunBatchTests
+```
+
+Note that this is **is** for integrating the tests into an automated build process: `RunBatchTests` will not execute any test cases that require a user to interact with them.
+
+### Execute just one (or some) particular test cases
+
+Note that `RunBatchTests` behaves similar to `RunDebug`: in case it hits an unexpected result it crashes. That allows you to investigate on the spot.
+
+If you are working on a particular test case  or on a specific part of your application that is tested by one (or a few) test cases then you might want to execute just those rather than the full test suite. 
+
+This can be achieved by calling `RunThese` which accepts different arguments.
+
+The acre test cases are split into different groups, and numbered within a group.
+If you want to, say, execute all test cases that belong to the "Erase" group:
+
+```
+#.acre.AcreDesktop_Testcases.Tests.RunThese 'Erase'
+```
+
+This executes at the time writing the test funtions `Test_Erase_001`, `Test_Erase_002` and `Test_Erase_003`.
+
+If you want to execute just the test cases 4 and 5 of the "CreateProject" group:
+
+```
+#.acre.AcreDesktop_Testcases.Tests.RunThese 'CreateProject' (4 5)
+```
+
+Finally you can specify negative numbers: that will let `RunThese` stop just before that test case is executed, so that you can trace through the test case.
