@@ -15,6 +15,7 @@ Navigate this page:
 * [FromAPLAN](#fromaplan)
 * [EditArray](#editarray)
 * [Log](#log)
+* [Close](#close)
 
 ## CreateProject
 
@@ -198,3 +199,10 @@ Once created the log-file continues to grow. Acre's only interaction is to appen
 The `)CLEAR` system command currently removes the window but without destroying the log. exactly as the `]Log hide` command.
 
 The log keeps only the most recent 1000 rows when new rows are added.
+
+## Close
+
+`]acre.Close projectspace`
+
+The project in `projectspace` is closed in the sense that acre stops tracking it. The project space is untouched and all of the code remains in place.
+> note: although they _may_ be the same the argument to `Close` is the project space path while that of `OpenProject` is the project folder path. 
