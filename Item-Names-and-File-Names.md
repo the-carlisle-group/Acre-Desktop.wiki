@@ -30,7 +30,7 @@ The external file name, the case code, and the internal item name and type are n
 
 * The actual name and type fixed is then used to generate a _correct_ name for the complete file path including case codes for each node if `CaseCode` is 'On' and not otherwise. Any discrepancy will then cause a message to be displayed informing the user that "_target-type target-name_ **fixed as** _actual-type actual-name_" and an attempt will be made to rename the file and possibly containing folders to reflect the reality.
 
-* If the file cannot be renamed a message is displayed to that effect. This might be because the `CaseCode` parameter is 'Off' and two items have been fixed with the same type and names that differ only in their case.
+* If the file cannot be renamed a message is displayed to that effect. This might be because the `CaseCode` parameter is 'Off', the OS is case agnostic and two items have been fixed with the same type and names that differ only in their case.
 
 ## Computing the Case Code
 The case code is computed by taking the base 16 representation of the base 2 number indicated by flagging uppercase letters in reverse order:
@@ -51,7 +51,7 @@ This technique has several useful properties. An all-lowercase name has a case c
 ## The CaseCode Configuration Parameter
 The use of case codes in file names is controlled by the `CaseCode` configuration parameter in the project's configuration file. 
 
-If `CaseCode` is 'On' (the default) case codes are inserted and enforced in file names. If `CaseCode` is 'Off', case codes are not added and are removed if present. The `CaseCode` parameter may be explicitly set when creating a project by use of the `-casecode=` modifier:
+If `CaseCode` is 'On' case codes are inserted and enforced in file names. If `CaseCode` is 'Off' (the default), case codes are not added and are removed if present. The `CaseCode` parameter may be explicitly set when creating a project by use of the `-casecode=` modifier:
 ~~~
       ]CreateProject ProjectFolder ProjectSpace -CaseCode=on|off
 ~~~
