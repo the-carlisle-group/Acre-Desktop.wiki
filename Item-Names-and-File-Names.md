@@ -15,7 +15,7 @@ GETDATA-7f.aplf
 
 The case code serves two separate but related purposes; it guarantees a unique file name, and it encodes the casing of the item name.  If the file casing should ever be lost due to the operating system or some ill-behaved third party software, Acre Desktop will know about it and can restore the casing.
 
-There is no need for the programmer to ever compute a case code. When creating a file manually in the operating system, the case code may simply be omitted if there is no file name conflict. Acre will add the appropriate case code when it opens the project.  If there is a conflict, any random case code or any set of alpha-numeric characters may be used. Acre will rewrite the correct case code when it opens the project.
+There is no need for the programmer to ever compute a case code. When creating a file manually in the operating system, the case code may simply be omitted if there is no file name conflict. Acre will add the appropriate case code when it opens the project.
 
 ## Resolving Inconsistent Names, Case Codes and Types.
 The external file name, the case code, and the internal item name and type are normally consistent. But because files may be directly edited or created in the operating system, and because third party software may not respect case preservation, it is possible that conflicts may arise.  Acre Desktop handles these as follows:
