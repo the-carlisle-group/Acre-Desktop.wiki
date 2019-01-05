@@ -37,6 +37,4 @@ Acre Desktop will attempt to fix the item in the file according to the extension
 If Acre Desktop cannot fix the item, a warning is printed in the session.
 
 However, it is possible that the item can be fixed even if the extension does not correspond to the content.
-This is true for operators masquerading as functions (and vice versa), and classes masquerading as interfaces (and vice versa). In these cases, the item is fixed anyway, but Acre Desktop prints a warning in the session, encouraging the programmer to rename the file.
-
-    
+This is true for operators masquerading as functions (and vice versa), and classes masquerading as interfaces (and vice versa). In these cases the item is fixed anyway but Acre Desktop issues a message and attempts to rename the file accordingly.
