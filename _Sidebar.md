@@ -2,7 +2,7 @@
 * [Features Not Implemented](Features-Not-Implemented)
 * Basics
   * [Working with Projects](Working-with-Projects)
-  * [Item types File types](Item-types-and-File-types)
+  * [Item types and File types](Item-types-and-File-types)
   * [APL Array Notation](APL-Array-Notation)
   * [Item Names and File Names](Item-Names-and-File-Names)
   * [The Project Configuration File](The-Project-Configuration-File)
