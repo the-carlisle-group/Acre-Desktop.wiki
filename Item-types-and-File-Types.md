@@ -43,7 +43,7 @@ This is true for operators masquerading as functions (and vice versa), and class
 
 File extension | ⎕NC | APL type 
 -------------- | --- | --------
-.array | 2.1 | numeric, mixed and nested arrays
+.array | 2.1 | numeric, mixed and nested arrays, scalars and character arrays of more than 2 dimensions.
 .charstring | 2.1 | simple character string optionally with CR (U+000D) separators
 .charmat | 2.1 | simple 2-D character matrix
 .charlist | 2.1 | depth-2 list of character strings
