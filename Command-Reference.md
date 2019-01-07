@@ -26,7 +26,7 @@ If the modifier `-casecode` is 'on' (the default value) or not 'off', item file 
  
 The project folder must not exist. If you want to override an existing project folder, you must first delete it in the operating system. 
 
-The minimum requirement for a folder to be considered a project folder is the existence of a sub folder named *APLSource* or a text file named acreconfig.txt. It is thus very easy to create a project by hand in the operating system.
+The minimum requirement for a folder to be considered a project folder is the existence of a sub folder named *APLSource* or a text file named acre.config. It is thus very easy to create a project by hand in the operating system.
 
 If the project space does not contain an item called `quadVars` a scripted namespace will be created with that name that will reset the system variables `⎕IO` `⎕ML` and `⎕WX` in the project space to their current values when the project is next opened. It may be amended, cloned or deleted. Cloning it into sub-spaces will easily allow the controlling of the environment further down the space-tree.
 
@@ -34,7 +34,7 @@ If the project space does not contain an item called `quadVars` a scripted names
  
 `]Acre.OpenProject projectfolder [projectspace] [-track] [-dependencies]`
 
-Open *projectfolder* into the *projectspace*, if provided, else into the projectspace specified in acreconfig.txt file, if provided, else into a root level namespace named after the last node name of the project folder.
+Open *projectfolder* into the *projectspace*, if provided, else into the projectspace specified in acre.config file, if provided, else into a root level namespace named after the last node name of the project folder.
 
 *OpenProject* recognises the [-track](https://github.com/the-carlisle-group/Acre-Desktop/wiki/Session-Options#tracking-changes) and [-dependencies](https://github.com/the-carlisle-group/Acre-Desktop/wiki/Session-Options#controlling-dependencies) modifiers.
 
