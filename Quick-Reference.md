@@ -3,6 +3,7 @@
 |Command        |Description                  |Syntax                                
 |---------------|-----------------------------|--------------------------------------
 |Changes        |List recent changes          |`]Changes` (space\|Item) [-w]
+|Close          |stop tracking a project       |`]Close` space
 |CreateProject  |Create a new project         |`]CreateProject` folder space [-c] [-k]
 |EditArray      |Edit any array               |`]EditArray` variableName
 |Erase          |Erase items from a project   |`]Erase` (namespace\|item[s])
