@@ -1,12 +1,12 @@
 A project has a configuration file in it's root folder.
-The file is named **acreconfig.txt**, and it is a simple text file. 
+The file is named **acre.config** (though the old, now deprecated name **acreconfig.txt** is still supported for the time being), and it is a simple text file. 
 It is part of the project and should be stored in any source code management system.
 The file is optional, as is every parameter in it.
 Acre creates this file for you when you use the `]CreateProject` command.
 If you are creating a project from scratch in the operating system,
 you may create it yourself. 
 
-The file format may be a JSON object or an APLAN namespace. For example this:
+The file format may be an APLAN object or a JSON namespace. For example this:
 
 ~~~
 [
@@ -31,6 +31,12 @@ is equivalent to this:
       "CaseCode": "On"
 }
 ~~~
+
+Notes:
+
+* The default is the APLAN format.
+* The JSON format is deprecated and will be removed in a future release.
+* JSON was introduced only in 15.0, so if you need to use acre with older versions than 15.0 then you must avoid JSON anyway.
 
 ## Configuration Parameters
 
