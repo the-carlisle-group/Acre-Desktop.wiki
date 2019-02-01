@@ -204,5 +204,5 @@ The log keeps only the most recent 1000 rows when new rows are added.
 
 `]acre.Close projectspace`
 
-The project in `projectspace` is closed in the sense that acre stops tracking it. The project space is untouched and all of the code remains in place.
+The project in `projectspace` is closed in the sense that acre stops tracking it. The project space is untouched and all of the code remains in place. The result is the number of projects still open (tracked).
 > note: although they _may_ be the same the argument to `Close` is the project space path while that of `OpenProject` is the project folder path. 
