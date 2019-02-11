@@ -58,8 +58,9 @@ The above list deliberately excludes certain item types that acre does not store
 * External variables and functions - exposed by `⎕MAP`, `⎕XT`, `⎕NA`, `⎕USING` &c.
 * Derived functions, operators and trains - `sum←+⌿`, `twice←⍣2`, `ave←+⌿÷≢`
 * References to namespaces and functions - `UT←##.Utilities`, `fd←UT.FormatDate`
-* Instances of classes and GUI items
+* Namespaces being assigned results of monadic `⎕NS`
+* Instances of classes and GUI items created by `⎕NEW` or `⎕WC`
 
 Two other, permanently resident types are not stored _individually_ by acre:
-* Container- or non-scripted spaces - results of dyadic ⎕NS; their members are stored individually and they leave no footprint if empty.
+* Container- or non-scripted spaces - results of dyadic `⎕NS`; stored vicariously by their members' being stored individually; they leave no footprint if empty.
 * Members of scripted spaces & classes are stored within the script and require no further attention by acre.
