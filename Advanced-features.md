@@ -87,7 +87,7 @@ The above examples do not reflect actual delete file names insofar as the existe
 
 ## Name class
 
-The argument is a simple string or nested list of item names irrespective of their existence or whether they are in a tracked project. A simple string is treated as a one item list.
+The argument is a simple string or nested list of item names irrespective of whether they are in a tracked project. A simple string is treated as a one item list.
 
 The result is a conforming nested list of the file-extensions that would be added to source, change or delete files representing the name class of the names in the argument. 
 
