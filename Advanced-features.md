@@ -34,7 +34,7 @@ For all three the right argument should be a simple string containing the fully 
 
 If the argument is enclosed or nested only the first name is processed.
 
-### Source Filenames
+### "Source" Filenames
 
 The extension of the file depends on the type of object. See [`Name Class`](#name-class) for details.
 
@@ -50,7 +50,7 @@ C:/.../myAcreProject/DoesNotExist-91.*
       ⍴'sourcefile'⎕se.acre.run '#.DoesNotEixst'
 0
 ```
-### Change Filenames
+### "Change" Filenames
 
 The extension of the file is `.change`. Before that is the [name class](#name-class) of the item separated by a dot from the rest of the filename. The name class depends on the type of the object.
 
@@ -67,7 +67,7 @@ C:/.../myAcreProject/DoesNotExist-91.*.change
 0
 ```
 
-### Delete Filenames
+### "Delete" Filenames
 
 The extension of the file is `.delete`. Before that is the [name class](#name-class) of the item prior to its deletion separated by a dot from the rest of the filename.
 
