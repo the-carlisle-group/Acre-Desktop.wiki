@@ -3,9 +3,9 @@ Navigate this page:
 
 * [Overview](#overview)
 * [File Names](#file-names)
-  * [Source Files](#source-filenames)
-  * [Change Files](#change-filenames)
-  * [Delete Files](#delete-filenames)
+  * ["Source" Files](#source-filenames)
+  * ["Change" Files](#change-filenames)
+  * ["Delete" Files](#delete-filenames)
 * [Name Class](#name-class)
 * [Item Name](#item-name)
 * [Version Number](#version-number)
