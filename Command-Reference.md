@@ -19,10 +19,14 @@ Navigate this page:
 
 ## CreateProject
 
-`]Acre.CreateProject projectfolder projectspace [-casecode]`
+`]Acre.CreateProject projectfolder projectspace [-casecode] [-keephistory]`
 
 Create a new project *projectfolder* with source code in *projectspace*.
-If the modifier `-casecode` is 'on' (the default value) or not 'off', item file names are written with case codes.
+
+The two modifiers `-casecode` and `-keephistory` both default to 'Off'.
+
+* If `-casecode` is 'On', item file names will be written with `case codes.`
+* If `-keephistory` is 'On', changes to items will be written additionally to _changefiles_ which are then subject to additionally activated commands `]Changes`, `]PurgeHistory`, `]Redo`, `]Restore` and `]Undo.`
  
 The project folder must not exist. If you want to override an existing project folder, you must first delete it in the operating system. 
 
