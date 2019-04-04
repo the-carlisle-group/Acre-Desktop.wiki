@@ -22,15 +22,15 @@ The external file name, the case code, and the internal item name and type are n
 
 * Acre Desktop first resolves the external name by applying the case codes to the respective folder and file names irrespective of the setting of the `CaseCode` parameter (see below). Where there is no case code the casing of the filename is assumed to be correct.
 
-* The name thus formed is the target name for the item represented in the file. If multiple files exist whose names resolve to the same target such as can happen if one has a case code and another doesn't or they have identical names but different types a warning message is displayed.
+* The name thus formed is the target name for the item represented in the file. If multiple files exist whose names resolve to the same target such as can happen if one has a case code and another doesn't or they have identical names but different types a warning message is issued.
 
 * Regardless of any inconsistency, the content of each file undergoes an attempt to fix the item in the workspace according to the internal name if possible and the target name for arrays which have no internal name. The process used in the attempt depends on the stated type: `⎕FX` for functions and operators; `⎕FIX` for scripts: namespaces, classes and interfaces; direct assignment for text arrays: strings, lists and matrices; and decoding followed by direct assignment for general arrays.
 
-* If the item will not fix a message is displayed to that effect. This might be because the definition is invalid; the external type is inconsistent with the content; or multiple files exist for the same item. In the latter case one only of the items if any will exist in the opened project. It will be the user's responsibility to resolve the issue. 
+* If the item will not fix a message is issued to that effect. This might be because the definition is invalid; the external type is inconsistent with the content; or multiple files exist for the same item. In the latter case one only of the items if any will exist in the opened project. It will be the user's responsibility to resolve the issue. 
 
-* The actual name and type fixed is then used to generate a _correct_ name for the complete file path including case codes for each node if `CaseCode` is 'On' and not otherwise. Any discrepancy will then cause a message to be displayed informing the user that "_target-type target-name_ **fixed as** _actual-type actual-name_" and an attempt will be made to rename the file and possibly containing folders to reflect the reality.
+* The actual name and type fixed is then used to generate a _correct_ name for the complete file path including case codes for each node if `CaseCode` is 'On' and not otherwise. Any discrepancy will then cause a message to be issued informing the user that "_target-type target-name_ **fixed as** _actual-type actual-name_" and an attempt will be made to rename the file and possibly containing folders to reflect the reality.
 
-* If the file cannot be renamed a message is displayed to that effect. This might be because the `CaseCode` parameter is 'Off', the OS is case agnostic and two items have been fixed with the same type and names that differ only in their case.
+* If the file cannot be renamed a message is issued to that effect. This might be because the `CaseCode` parameter is 'Off', the OS is case agnostic and two items have been fixed with the same type and names that differ only in their case. Or files exist with different types but containing definitions whose internal name is the same.
 
 ## Computing the Case Code
 The case code is computed by taking the base 16 representation of the base 2 number indicated by flagging uppercase letters in reverse order:
