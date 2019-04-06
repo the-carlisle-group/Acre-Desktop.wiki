@@ -130,9 +130,13 @@ Restore a deleted item from the local change history of a tracked project unless
 
 `]Acre.Refresh projectspace` 
 
-Bring into the project space of a tracked project any changes made to its _APLSource/_ folder since the previous `]OpenProject` or `]Refresh`. If `KeepHistory` is `on` then add or append to change files
+Bring into the project space of a tracked project any changes made to its _APLSource/_ folder since the previous `]OpenProject` or `]Refresh`. If `KeepHistory` is `On` then add or append to change files.
 
-**NB** Acre does _not_ currently erase items that have been removed from _APLSource_, whether by user intervention in the OS or an external _source-code management system_, since the project was opened or refreshed.
+As most projects are probably well within the limits of a machine's cache, re-opening a project and thus bringing in changes and losing deletions is usually very quick.
+
+The reason `Refresh` exists is to maintain the integrity of the session, including the __SI__ stack and any temporary items not intended to be stored, while bringing in essential external changes. To reopen the project would either destroy or severely disrupt such a session.
+
+**NB** Because acre has no way to distinguish between items erased from source externally during the session and items created temporarily within the session `Refresh` does _not_ attempt to erase. To attempt to do so would militate against the reason for the command's existence.
 
 ## SetChanged
 
