@@ -75,7 +75,7 @@ In the former case the use of the `-when` modifier will add the modified date to
 
 In the latter case if the `-when` modifier is given a date-time then only source code changed since will appear. The naked switch causes version numbers and dates only to be returned.
 
-`]acre.Changes` depends on having `KeepHistory←'On'`
+Note that `]acre.Changes` is disabled if `KeepHistory←'Off'`
 
 ## PurgeHistory
 
@@ -83,7 +83,7 @@ In the latter case if the `-when` modifier is given a date-time then only source
 
 Purge change history for a project or an item. Only existing _change_ or _delete_ files are removed - for the entire project or the named item. Change files will continue to be created or incremented. To stop the creation of history set the configuration parameter: `Keephistory←Off`
 
-`]acre.PurgeHistory ` depends on having `KeepHistory←'On'`
+Note that `]acre.PurgeHistory` is disabled if `KeepHistory←'Off'`
 
 ## Undo
 
@@ -91,7 +91,7 @@ Purge change history for a project or an item. Only existing _change_ or _delete
 
 Undo most recent change to an item. Subject to local change history.
 
-Note that `]acre.Undo` is only available with `KeepHistory←'On'`
+Note that `]acre.Undo` is disabled if `KeepHistory←'Off'`
 
 ## Redo
 
@@ -99,7 +99,7 @@ Note that `]acre.Undo` is only available with `KeepHistory←'On'`
 
 Redo the most recent undo.
 
-Note that `]acre.Redo` is only available with `KeepHistory←'On'`
+Note that `]acre.Redo` is disabled if `KeepHistory←'Off'`
 
 ## Erase
 
@@ -124,7 +124,9 @@ The need for confirmation can be precluded by supplying the code `-confirm="off"
 
 `]Acre.Restore item`
 
-Restore a deleted item from the local change history of a tracked project unless configuration parameter `KeepHistory←'off'`.
+Restore a deleted item from the local change history of a tracked project.
+
+Note that `]acre.Restore` is disabled if `KeepHistory←'Off'`
 
 ## Refresh
 
