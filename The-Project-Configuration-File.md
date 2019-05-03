@@ -18,6 +18,7 @@ The file format may be an APLAN object or a JSON namespace. For example this:
       CaseCode←'On'
       SCMexit←''
       Variables←'Off'
+      MyCustomField←'possibly required by ancillary software'
 ]
 ~~~
 
@@ -32,17 +33,18 @@ is equivalent to this:
       "KeepHistory": "On",
       "CaseCode": "On"
       "SCMexit": "",
-      "Variables": "Off"
+      "Variables": "Off",
+      "MyCustomField": "possibly required by ancillary software"
 }
 ~~~
 
 Notes:
 
+* Any validly named values can be added to the file but a limited few are expected and reserved by acre.
 * The default is the APLAN format.
 * The JSON format is deprecated and will be removed in a future release.
-* JSON was introduced only in 15.0, so if you need to use acre with older versions than 15.0 then you must avoid JSON anyway.
-
-Any validly named values can be added to the file but a limited few are expected and reserved by acre.
+* JSON was introduced only in Dyalog 15.0, so if you need to use acre with older versions than 15.0 then you must avoid JSON anyway.
+* The same is true for versions 17.0 or later where the JSON related _I-beams_ have been replaced with system function `⎕JSON` that is not expected to be implemented in acre.
 
 ## Reserved Configuration Parameters
 * [ProjectSpace](#ProjectSpace)
