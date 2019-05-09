@@ -1,4 +1,4 @@
-Navigate this page:
+
 * [CreateProject](#createproject)
 * [OpenProject](#openproject)
 * [Projects](#projects)
