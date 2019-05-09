@@ -1,5 +1,3 @@
-Navigate this page:
-
 * [Creating a Project](#creating-a-project)
 * [Deleting a Project](#deleting-a-project)
 * [Moving a Project](#moving-a-project)
