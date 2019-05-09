@@ -1,5 +1,4 @@
 * [Home](Home)
-* [Features Not Implemented](Features-Not-Implemented)
 * Basics
   * [Working with Projects](Working-with-Projects)
   * [Item types and File types](Item-types-and-File-types)
