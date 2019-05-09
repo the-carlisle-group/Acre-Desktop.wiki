@@ -11,10 +11,6 @@ Check out the few pages listed on the right.
 
 Contribute! Report bugs, give us feedback and ideas for enhancements.
 
-Note that the wiki may
-[outrun the implementation](https://github.com/the-carlisle-group/Acre-Desktop/wiki/Features-Not-Implemented)
-from time to time. 
-
 ## Credits
 Acre Desktop is an open source project funded by The Carlisle Group.
 
