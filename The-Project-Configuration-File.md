@@ -52,8 +52,8 @@ Notes:
 * [StartUp](#StartUp)
 * [CaseCode](#CaseCode)
 * [KeepHistory](#KeepHistory)
-* [SCMexit](#SCMexit)
 * [Variables](#Variables)
+* [SCMexit](#SCMexit)
 ### ProjectSpace
 **ProjectSpace** is the fully qualified path of the namespace for the project. This defaults to a root level namespace named after the last node name of the project folder. This parameter is overridden if a second argument is supplied by the `]OpenProject` command.
 ### Open
@@ -63,15 +63,24 @@ The project folder may be fully qualified or relative to the main project folder
 ### Startup
 **StartUp**  is an expression to be executed in the project namespace of a tracked project, after all included projects are opened. Function calls should be fully qualified or relative to the project space.
 ### CaseCode
-**CaseCode** is a boolean flag (values "On" or "Off") indicating whether or not Acre Desktop should use case-codes when creating file names.
+**CaseCode** is a boolean flag (values "On" or "Off") indicating whether or not Acre Desktop should use case-codes when creating file names. 
 The default value is "Off" since version 4.9; before that the default was "on".
+If the `-casecode` modifier is specified in `]CreateProject` then its value is preserved as the value of this parameter.
 
 See [Item Names and File Names](https://github.com/the-carlisle-group/Acre-Desktop/wiki/Item-Names-and-File-Names) for details.
 ### KeepHistory
 **KeepHistory** is a boolean flag (values "On" or "Off") indicating whether or not Acre Desktop should store the history of workspace items.
 The default value is "Off" since version 4.9; before that the default was "on". When switched "off", the commands `]Changes`, `]Restore`, `]Undo`, `]Redo` and `]PurgeHistory` are disabled.
+If the `-keephistory` modifier is specified in `]CreateProject` then its value is preserved as the value of this parameter.
 
 See [Local Change History](https://github.com/the-carlisle-group/Acre-Desktop/wiki/Local-Change-History) for further details.
+
+### Variables
+**Variables** is a boolean flag (values "On" or "Off") indicating whether or not Acre Desktop should store variables newly created in the editor by default. The default value is "Off".
+If the `-variables` modifier is specified in `]CreateProject` then its value is preserved as the value of this parameter.
+
+In either case the `]SetChanged` command will be honoured as will changes to a variable already having an associated source file.
+
 ### SCMexit
 **SCMexit** is a string that is either empty or contains the fully qualified name (_FQN_) of a defined function.
 If the function exists it will be called dyadically and will be expected to return a result. 
@@ -81,9 +90,3 @@ If the function exists it will be called dyadically and will be expected to retu
 * Boolean Scalar or 1-vec **1** tells acre not to continue, assuming that the exit function has performed the necessary processing, but to exit leaving the editor.
 * Boolean Scalar or 1-vec **0** tells acre not to continue, assuming that the exit function has performed the necessary processing, but to remain in the editor.
 * Any other result leaves acre to carry out its normal processing saving the item to its sourcefile and to a changefile if [keephistory](#KeepHistory) is "On".
-### Variables
-**Variables** is a boolean flag (values "On" or "Off") indicating whether or not Acre Desktop should store variables by default.
-* if "On" then any variable within the space-tree of the project that is created or changed in the editor will be stored in a source file.
-* if "Off" then newly created variables will not be so stored.
-
-In either case the `]SetChanged` command will be honoured as will changes to a variable already having an associated source file.
