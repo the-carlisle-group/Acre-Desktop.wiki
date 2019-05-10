@@ -19,14 +19,16 @@
 
 ## CreateProject
 
-`]Acre.CreateProject projectfolder projectspace [-casecode] [-keephistory]`
+`]Acre.CreateProject projectfolder projectspace [-casecode] [-keephistory] [-variables]`
 
 Create a new project *projectfolder* with source code in *projectspace*.
 
-The two modifiers `-casecode` and `-keephistory` both default to 'Off'.
+The three modifiers `-casecode`, `-keephistory` and `-variables` all default to 'Off'.
 
 * If `-casecode` is 'On', item file names will be written with `case codes.`
 * If `-keephistory` is 'On', changes to items will be written additionally to _changefiles_ which are then subject to additionally activated commands `]Changes`, `]PurgeHistory`, `]Redo`, `]Restore` and `]Undo.`
+* If `-variables` is 'On', any variables existing in the project-space will be included in the source.
+* The three modifiers and their values will be preserved as the homogenous configuration parameters `CaseCode`, `KeepHistory` and `Variables`.
  
 The project folder must not exist. If you want to override an existing project folder, you must first delete it in the operating system. 
 
@@ -40,7 +42,10 @@ If the project space does not contain an item called `quadVars` a scripted names
 
 Open *projectfolder* into the *projectspace*, if provided, else into the projectspace specified in acre.config file, if provided, else into a root level namespace named after the last node name of the project folder.
 
-*OpenProject* recognises the [-track](https://github.com/the-carlisle-group/Acre-Desktop/wiki/Session-Options#tracking-changes) and [-dependencies](https://github.com/the-carlisle-group/Acre-Desktop/wiki/Session-Options#controlling-dependencies) modifiers.
+The two modifiers `-track` and `-dependencies` both default to 'On'.
+
+* If `-track` is 'On', the project will be recognised by Acre-Desktop commands by its project space and editor changes to items within the project will be saved. If 'Off', the project will be forgotten as soon as opened.
+* If `-dependencies` is 'On', projects specified in the configuration parameter `Open←` will be opened before the project that specifies them. If 'Off', the `Open←` parameter will be ignored.
 
 If the target projectspace already exists, it is completely overwritten (replaced).
 
@@ -103,9 +108,9 @@ Note that `]acre.Redo` is disabled if `KeepHistory←'Off'`
 
 ## Erase
 
-`]Acre.Erase (namespace|item[s])`
+`]Acre.Erase (namespace.*|item[s]) [-confirm]`
 
-Erase one or more items named explicitly or all members of a namespace and its sub-tree.  
+Erase one or more items named explicitly or all members of a namespace (suffixed with `.*`) and its sub-tree.
 
 In case of possible typing errors if the argument resolves to more than 50 items confirmation is sought as:
 ```
