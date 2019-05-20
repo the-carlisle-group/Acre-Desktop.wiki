@@ -28,7 +28,7 @@ The three modifiers `-casecode`, `-keephistory` and `-variables` all default to 
 * If `-casecode` is 'On', item file names will be written with `case codes.`
 * If `-keephistory` is 'On', changes to items will be written additionally to _changefiles_ which are then subject to additionally activated commands `]Changes`, `]PurgeHistory`, `]Redo`, `]Restore` and `]Undo.`
 * If `-variables` is 'On', any variables existing in the project-space will be included in the source.
-* The three modifiers and their values will be preserved as the homogenous configuration parameters `CaseCode`, `KeepHistory` and `Variables`.
+* The three modifiers and their values will be preserved as the homonymous configuration parameters `CaseCode`, `KeepHistory` and `Variables`.
  
 The project folder must not exist. If you want to override an existing project folder, you must first delete it in the operating system. 
 
