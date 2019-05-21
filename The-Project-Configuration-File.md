@@ -84,9 +84,13 @@ In either case the `]SetChanged` command will be honoured as will changes to a v
 ### SCMexit
 **SCMexit** is a string that is either empty or contains the fully qualified name (_FQN_) of a defined function.
 If the function exists it will be called dyadically and will be expected to return a result. 
-* Its right argument will be the _FQN_ of the edited item, its original value, its newly edited value and the full path name of the sourcefile that is expected to contain it.
+* Its right argument will be...
+  * [1] the _FQN_ of the edited item
+  * [2] its original value
+  * [3] its newly edited value 
+  * [4] the full path name of the sourcefile that is expected to contain it
 * Its left argument will be a clone of the internal namespace represented by the config file associated with the tracked project to which the item belongs; this is provided in case the exit function requires reserved or non-reserved values from the config file. 
-* Its result may be anything but two specific results cause different behaviour:
-* Boolean Scalar or 1-vec **1** tells acre not to continue, assuming that the exit function has performed the necessary processing, but to exit leaving the editor.
-* Boolean Scalar or 1-vec **0** tells acre not to continue, assuming that the exit function has performed the necessary processing, but to remain in the editor.
-* Any other result leaves acre to carry out its normal processing saving the item to its sourcefile and to a changefile if [keephistory](#KeepHistory) is "On".
+* Its result may be anything, but two specific results cause different behaviour:
+  * Boolean scalar or 1-item vector `1` tells acre not to continue, assuming that the exit function has performed the necessary processing, but to exit the editor.
+  * Boolean scalar or 1-item vector `0` tells acre not to continue, assuming that the exit function has performed the necessary processing, but to remain in the editor.
+  * Any other result leaves acre to carry out its normal processing saving the item to its sourcefile and to a changefile if [keephistory](#KeepHistory) is "On".
