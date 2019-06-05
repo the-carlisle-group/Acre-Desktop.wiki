@@ -8,7 +8,7 @@
 | EditArray | Edit any named array. In APLAN if not regular text. | item |
 | Erase | Erase an item, items or a space from a tracked project | item(s) \| space | -confirm |
 | FromAPLAN | Evaluate an APLAN expression | name \| "expression" |
-| Log | Hide, show, clear or request all or n msgs from the log | hide \| show \| file \| clear \| all \| find "string" \| number |
+| Log | Hide, show, clear or request all or n msgs from the log | **hide** \| **show** \| **file** \| **clear** \| **all** \| **find** "string" \| number |
 | OpenProject | Load project code into ws for development | folder [space] | -dependencies -track |
 | Projects | List spaces & folders of all tracked projects. | | -when |
 | PurgeHistory | Fix changes to a tracked project | space \| item |
