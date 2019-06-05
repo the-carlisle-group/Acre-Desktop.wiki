@@ -24,11 +24,11 @@ For option values and defaults - see individual commands in [Command Reference](
 
 ## Configuration Parameters
 
-|Parameter      |Description                                      |Default
-|---------------|-------------------------------------------------|---------------------------
-|CaseCode       |Should acre add case codes to filenames?         |'Off' (vs 'On')
-|KeepHistory    |Should acre keep a local history of all changes? |'Off' (vs 'On')
-|Open           |A list of additional projects to open.           |''
-|ProjectSpace   |The namespace for the project.                   |Defined by `]CreateProject`
-|Startup        |An expression to execute on open.                |''
-|Variables      |Should acre save edited variables?               |'Off' (vs 'On')
+| Parameter   | Description                                      | Default
+|-------------|--------------------------------------------------|---------------------------
+|CaseCode     | Should acre add case codes to filenames?         | 'Off' (vs 'On')
+|KeepHistory  | Should acre keep a local history of all changes? | 'Off' (vs 'On')
+|Open         | A list of additional projects to open.           | ''
+|ProjectSpace | The namespace for the project.                   | Defined by `]CreateProject`
+|Startup      | An expression to execute on open.                | ''
+|Variables    | Should acre save newly edited variables?         | 'Off' (vs 'On')
