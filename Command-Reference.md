@@ -36,6 +36,8 @@ The minimum requirement for a folder to be considered a project folder is the ex
 
 If the project space does not contain an item called `quadVars` a scripted namespace will be created with that name that will reset the system variables `⎕IO` `⎕ML` and `⎕WX` in the project space to their current values when the project is next opened. It may be amended, cloned or deleted. Cloning it into sub-spaces will easily allow the controlling of the environment further down the space-tree.
 
+* NB. If you are creating a project from an existing code-base that contains necessary global variables it is important to specify `-variables=On` otherwise they will _not_ be saved with the project. Variables created subsequently will be saved automatically unless the configuration parameter is changed to  `Variables←'Off'`.
+
 ## OpenProject
  
 `]Acre.OpenProject projectfolder [projectspace] [-track] [-dependencies]`
@@ -80,7 +82,7 @@ In the former case the use of the `-when` modifier will add the modified date to
 
 In the latter case if the `-when` modifier is given a date-time then only source code changed since will appear. The naked switch causes version numbers and dates only to be returned.
 
-Note that `]acre.Changes` is disabled if `KeepHistory←'Off'`
+* NB. `]acre.Changes` is disabled if `KeepHistory←'Off'`
 
 ## PurgeHistory
 
@@ -88,7 +90,7 @@ Note that `]acre.Changes` is disabled if `KeepHistory←'Off'`
 
 Purge change history for a project or an item. Only existing _change_ or _delete_ files are removed - for the entire project or the named item. Change files will continue to be created or incremented. To stop the creation of history set the configuration parameter: `Keephistory←Off`
 
-Note that `]acre.PurgeHistory` is disabled if `KeepHistory←'Off'`
+* NB. `]acre.PurgeHistory` is disabled if `KeepHistory←'Off'`
 
 ## Undo
 
@@ -96,7 +98,7 @@ Note that `]acre.PurgeHistory` is disabled if `KeepHistory←'Off'`
 
 Undo most recent change to an item. Subject to local change history.
 
-Note that `]acre.Undo` is disabled if `KeepHistory←'Off'`
+* NB. `]acre.Undo` is disabled if `KeepHistory←'Off'`
 
 ## Redo
 
@@ -104,7 +106,7 @@ Note that `]acre.Undo` is disabled if `KeepHistory←'Off'`
 
 Redo the most recent undo.
 
-Note that `]acre.Redo` is disabled if `KeepHistory←'Off'`
+* NB. `]acre.Redo` is disabled if `KeepHistory←'Off'`
 
 ## Erase
 
@@ -131,7 +133,7 @@ The need for confirmation can be precluded by supplying the code `-confirm="off"
 
 Restore a deleted item from the local change history of a tracked project.
 
-Note that `]acre.Restore` is disabled if `KeepHistory←'Off'`
+* NB. `]acre.Restore` is disabled if `KeepHistory←'Off'`
 
 ## Refresh
 
@@ -141,7 +143,7 @@ Bring into the project space of a tracked project any changes made to its _APLSo
 
 As most projects are probably well within the limits of a machine's cache, re-opening a project and thus bringing in changes and losing deletions is usually very quick. The reason `Refresh` exists anyway is to maintain the integrity of the session, including the __SI__ stack and any temporary items not intended to be stored, while bringing in essential external changes. To reopen the project would either destroy or severely disrupt such a session.
 
-**NB** Because acre has no way to distinguish between items erased from source externally during the session and items created temporarily within the session `Refresh` does _not_ attempt to erase. To attempt to do so would militate against the reason for the command's existence.
+* NB. Because acre has no way to distinguish between items erased from source externally during the session and items created temporarily within the session `Refresh` does _not_ attempt to erase. To attempt to do so would militate against the reason for the command's existence.
 
 ## SetChanged
 
@@ -156,7 +158,7 @@ Acre automatically saves members of tracked projects when they are changed in th
 
 `name` or `expression` should evaluate to an _APL array_. The result is a **CR** separated character string in _APL Array Notation_ "_APLAN_" that encodes that _APL array_.
 
-> If `expression` contains blanks, quotes (`''`), brackets (`[]`), diamonds (`⋄`) or hyphens (`-`) it should be further quoted.
+* If `expression` contains blanks, quotes (`''`), brackets (`[]`), diamonds (`⋄`) or hyphens (`-`) it should be further quoted.
 
 ## FromAPLAN
 
@@ -164,7 +166,7 @@ Acre automatically saves members of tracked projects when they are changed in th
 
 `name` or `expression` should evaluate to a character string, matrix or list of strings in _APL Array Notation_. The result is the _APL array_ encoded by the source.
 
-> If `expression` contains blanks, quotes (`''`), brackets (`[]`), diamonds (`⋄`) or hyphens (`-`) it should be further quoted.
+* If `expression` contains blanks, quotes (`''`), brackets (`[]`), diamonds (`⋄`) or hyphens (`-`) it should be further quoted.
 
 ## EditArray
 
@@ -192,9 +194,8 @@ Escape sequences may be present in or added to the source file or edit array tha
 │   \r   │ return         │
 └────────┴────────────────┘
 ```
-> If a changed array is in a tracked project it will be saved to the project. An _APLAN_ encoded array may be changed in such a way that it qualifies subsequently as a character string, matrix or list. In this case it will be saved as that different type in the project. The next time the project is opened a "multiple files" message is likely to ensue.
-
-> If invalid _APLAN_ is entered a DOMAIN, SYNTAX or VALUE ERROR may be generated.
+* If a changed array is in a tracked project it will be saved to the project. An _APLAN_ encoded array may be changed in such a way that it qualifies subsequently as a character string, matrix or list. In this case it will be saved as that different type, its file being renamed accordingly.
+* If invalid _APLAN_ is entered a DOMAIN, SYNTAX or VALUE ERROR may be generated.
 
 ## Log
 
@@ -220,4 +221,4 @@ The session-log keeps only the most recent 1000 rows when new rows are added.
 `]acre.Close projectspace`
 
 The project in `projectspace` is closed in the sense that acre stops tracking it. The project space is untouched and all of the code remains in place. The result is the number of projects still open (tracked).
-> note: although they _may_ be the same the argument to `Close` is the project space path while that of `OpenProject` is the project folder path. 
+* NB. although they _may_ be the same the argument to `Close` is the project space path while that of `OpenProject` is the project folder path. 
