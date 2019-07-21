@@ -1,4 +1,5 @@
 
+* [AfterSave](#aftersave)
 * [CreateProject](#createproject)
 * [OpenProject](#openproject)
 * [Projects](#projects)
@@ -16,6 +17,15 @@
 * [EditArray](#editarray)
 * [Log](#log)
 * [Close](#close)
+
+## AfterSave
+
+`]Acre.AfterSave [string]`
+
+Set or query `aftersave` setting; the name of the function which, if extant, will run after _acre_ has saved an edited item to file. (See ?????). 
+* If _string_ is missing return the current setting.
+* If _string_ is a name (`0≤⎕nc`) then replace _and return_ the previous value.
+* Otherwise set the value to null and return the previous value. 
 
 ## CreateProject
 
