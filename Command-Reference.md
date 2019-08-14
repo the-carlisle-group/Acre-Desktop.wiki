@@ -271,10 +271,10 @@ The command/function is a self inverse:
 
 `]acre.Sourcefile item(s)`
 
-Return putative sourcefile name of each supplied item name in a tracked project. Neither the item no the file has to exist. The file is that which would contain the current value of the item.
+Return the names of the sourcefiles that would contain the current definition of each supplied item name belonging in a tracked project. Neither the item nor the file has to exist.
 ```
-      ]acre.Sourcefile #.project.Space.ItemName
- C:/library/project/APLSource/Space-1/ItemName-11.* 
+      ]acre.Sourcefile #.project.SubSpace.ItemName
+ C:/library/project/APLSource/SubSpace-9/ItemName-11.* 
 ```
 * If the item existed its file extension would reflect its APL type.
 
@@ -282,26 +282,60 @@ Return putative sourcefile name of each supplied item name in a tracked project.
 
 `]acre.Changefile item(s)`
 
-Return putative changefile name of each supplied item name in a tracked project. Neither the item no the file has to exist. The file is that which would contain the history of the item were it to be changed.
+Return the names of the changefiles that would contain the history of each supplied item name were it to be changed in a tracked project. Neither the item nor the file has to exist.
 ```
-      ]acre.Changefile #.project.Space.ItemName
- C:/library/project/.acre/changes/Space-1.ItemName-11.*.change 
+      ]acre.Changefile #.project.SubSpace.ItemName
+ C:/library/project/.acre/changes/SubSpace-9.ItemName-11.*.change 
 ```
+* If the item existed the asterisk would be replaced by the file extension that would apply to its sourcefile.
 * NB. `]acre.Changefile` is disabled if `KeepHistory←'Off'`
 
 ## Deletefile
 
 `]acre.Deletefile item(s)`
 
-Return putative deletefile name of each supplied item name in a tracked project. Neither the item no the file has to exist. The file is that which would contain the history of the item were it to be **]ERASE**d.
+Return the names of the deletefiles that would contain the history of each supplied item name were it to be **]ERASE**d from a tracked project. Neither the item nor the file has to exist.
 ```
-      ]acre.Deletefile #.project.Space.ItemName
- C:/library/project/.acre/changes/Space-1.ItemName-11.*.delete
+      ]acre.Deletefile #.project.SubSpace.ItemName
+ C:/library/project/.acre/changes/SubSpace-9.ItemName-11.*.delete
 ```
+* If the item existed the asterisk would be replaced by the file extension that would apply to its sourcefile.
 * NB. `]acre.Deletefile` is disabled if `KeepHistory←'Off'`
 
 ## Itemname
 
 `]acre.Itemname sourcefile(s)`
 
-Full or relative namespace path of item in putative sourcefile
+Return the names of the items whose current definition would be held in each supplied sourcefile name. Neither the item nor the file has to exist.
+```
+      ]itemname Space-1/SubSpace-9/ItemName-11.* 
+ Space.SubSpace.ItemName 
+      ]itemname C:/library/project/APLSource/Space-1/SubSpace-9/ItemName-11.* 
+ #.projectSpace.Space.SubSpace.ItemName 
+```
+In the first example above acre does not recognise the putative file as positively belonging to any tracked project so it converts only that part it can see.
+
+In the second the project is open so acre can prefix the project space to the path below _APLSource_.
+
+## Nameclass
+
+`]acre.Nameclass item(s)`
+
+Return the nameclass of the item(s) whose names are supplied. The items do not have to be in a tracked project.
+Actually returned is the file extension that would be applied to the sourcefile associated with the item:
+```
+.array, .aplf, .aplo, .apln, .aplc, .apli, .charlist, .charmat, .charstring or .*
+```
+but see [table of file types](https://github.com/the-carlisle-group/Acre-Desktop/wiki/Item-types-and-File-types#full-list-of-recognised-file-extensions).
+
+## Version
+
+`]acre.Version`
+
+Return the version of acre currently running in this Dyalog session as a charlist with items:
+
+**'Acre'** (semantic-version-number (_major_._minor_._patch_+_build_) ) (build-date) (build-time)
+```
+      ]acre.Version                                                        
+ Acre  5.2.0+239  2019-08-14  11.15 
+```
