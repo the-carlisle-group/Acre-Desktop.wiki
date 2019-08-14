@@ -78,9 +78,10 @@ List tracked projects. Acre displays the project namespace, the project folder, 
 
 ## Stats
 
-`]Stats projectspace`
+`]Stats projectspace [-all]`
 
-Display detailed project statistics, including number of functions, variables, etc.
+Display detailed project statistics, including number of functions, variables, etc. 
+* flag `-all` for the command, `('all' 1)` for the function, returns stats for all open projects
 
 ## Changes
 
@@ -126,7 +127,7 @@ Erase one or more items named explicitly or all members of a namespace (suffixed
 
 In case of possible typing errors if the argument resolves to more than 50 items confirmation is sought as:
 ```
-      ]acre.erase project.space
+      ]acre.erase project.space.*
 This will erase 243 items
 please restart within 1 minute with code: -confirm="code"
 ```
@@ -147,13 +148,16 @@ Restore a deleted item from the local change history of a tracked project.
 
 ## Refresh
 
-`]Acre.Refresh projectspace` 
+`]Acre.Refresh projectspace [-all]` 
 
-Bring into the project space of a tracked project any changes made to its _APLSource/_ folder since the previous `]OpenProject` or `]Refresh`. If `KeepHistory` is `On` then add or append to change files.
+Bring into the project space of a tracked project any changes made to its _APLSource/_ folder since it was previously opened or refreshed during this session. If `KeepHistory` is `On` then add or append to change files. Returns the names of changed items.
 
-As most projects are probably well within the limits of a machine's cache, re-opening a project and thus bringing in changes and losing deletions is usually very quick. The reason `Refresh` exists anyway is to maintain the integrity of the session, including the __SI__ stack and any temporary items not intended to be stored, while bringing in essential external changes. To reopen the project would either destroy or severely disrupt such a session.
+As most projects are probably well within the limits of a machine's cache, re-opening a project and thus bringing in changes and losing deletions* is usually very quick. The reason `Refresh` exists anyway is to maintain the integrity of the session, including the __SI__ stack and any temporary items not intended to be stored, while bringing in essential external changes. To reopen the project would either destroy or severely disrupt such a session.
 
 * NB. Because acre has no way to distinguish between items erased from source externally during the session and items created temporarily within the session `Refresh` does _not_ attempt to erase. To attempt to do so would militate against the reason for the command's existence.
+
+* flag `-all` for the command, `('all' 1)` for the function, refreshes all open projects.
+
 
 ## SetChanged
 
@@ -228,7 +232,16 @@ The session-log keeps only the most recent 1000 rows when new rows are added.
 
 ## Close
 
-`]acre.Close projectspace`
-
+`]acre.Close projectspace [-all]`
+_
 The project in `projectspace` is closed in the sense that acre stops tracking it. The project space is untouched and all of the code remains in place. The result is the number of projects still open (tracked).
-* NB. although they _may_ be the same the argument to `Close` is the project space path while that of `OpenProject` is the project folder path. 
+* NB. although they _may_ be the same, the argument to `Close` is the project space path while that of `OpenProject` is the project folder path.
+* flag `-all` for the command, `('all' 1)` for the function, closes all open projects.
+
+## Config
+
+`]acre.Config projectspace [-all]`
+
+A clone of the namespace representing the project's configurartion file is returned. At the time of writing a similar clone is created in the project space under the name "_project_**AcreConfig**" on opening the project.
+
+* flag `-all` for the command, `('all' 1)` for the function, returns a list of spaces one for each open project.
