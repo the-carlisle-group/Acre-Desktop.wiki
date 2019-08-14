@@ -45,10 +45,10 @@ can also be called as:
 
 Note:
 * _functions_ are ambivalent requiring a right argument and permitting a left 'though currently there is no use made of the latter
-* thus functions mirroring commands that taking no argument require at least ''
-* _arguments_ of the command must be individually quoted
-* _options_ are specified as depth-2 name-value pairs
-* _flags_ (value-free options) if specified must also be pairs in order to distinguish them (by depth) from arguments.
+* thus functions mirroring commands that take no argument, require at least ''
+* _arguments_ are individual charstrings
+* _options_ (_modifiers_) are specified as depth-2 name-value pairs
+* _flags_ (_switches_) (value-free options) if specified must also be pairs in order to distinguish them (by depth) from arguments.
 
 e.g.
 
