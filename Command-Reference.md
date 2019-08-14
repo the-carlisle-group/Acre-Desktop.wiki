@@ -1,22 +1,30 @@
 
-* [AfterSave](#aftersave)
+* [AfterSave](#aftersave)        
+* [CaseCode](#casecode)          
+* [Changefile](#changefile)      
+* [Changes](#changes)            
+* [Close](#close)                
+* [Config](#config)              
 * [CreateProject](#createproject)
-* [OpenProject](#openproject)
-* [Projects](#projects)
-* [Stats](#stats)
-* [Changes](#changes)
-* [PurgeHistory](#purgehistory)
-* [Undo](#undo)
-* [Redo](#redo)
-* [Erase](#erase)
-* [Restore](#restore)
-* [Refresh](#refresh)
-* [SetChanged](#setchanged)
-* [ToAPLAN](#toaplan)
-* [FromAPLAN](#fromaplan)
-* [EditArray](#editarray)
-* [Log](#log)
-* [Close](#close)
+* [Deletefile](#deletefile)      
+* [EditArray](#editarray)        
+* [Erase](#erase)                
+* [FromAPLAN](#fromaplan)        
+* [Itemname](#itemname)          
+* [Log](#log)                    
+* [Nameclass](#nameclass)        
+* [OpenProject](#openproject)    
+* [Projects](#projects)          
+* [PurgeHistory](#purgehistory)  
+* [Redo](#redo)                  
+* [Refresh](#refresh)            
+* [Restore](#restore)            
+* [SetChanged](#setchanged)      
+* [Sourcefile](#sourcefile)      
+* [Stats](#stats)                
+* [ToAPLAN](#toaplan)            
+* [Undo](#undo)                  
+* [Version](#version)            
 
 ## AfterSave
 
@@ -245,3 +253,55 @@ The project in `projectspace` is closed in the sense that acre stops tracking it
 A clone of the namespace representing the project's configurartion file is returned. At the time of writing a similar clone is created in the project space under the name "_project_**AcreConfig**" on opening the project.
 
 * flag `-all` for the command, `('all' 1)` for the function, returns a list of spaces one for each open project.
+
+## CaseCode
+
+`]acre.CaseCode item(s)`
+
+Toggle supplied names between case-coded and not
+```
+      ]casecode #.zero.One.tWo.THree.foUr.NinETynIne
+ #.zero-0.One-1.tWo-2.THree-3.foUr-4.NinETynIne-99 
+```
+The command/function is a self inverse:
+* if any supplied name contains a hyphen "-" then capitalise all names according to case-codes present
+* otherwise add case-codes to all supplied names. 
+
+## Sourcefile
+
+`]acre.Sourcefile item(s)`
+
+Return putative sourcefile name of each supplied item name in a tracked project. Neither the item no the file has to exist. The file is that which would contain the current value of the item.
+```
+      ]acre.Sourcefile #.project.Space.ItemName
+ C:/library/project/APLSource/Space-1/ItemName-11.* 
+```
+* If the item existed its file extension would reflect its APL type.
+
+## Changefile
+
+`]acre.Changefile item(s)`
+
+Return putative changefile name of each supplied item name in a tracked project. Neither the item no the file has to exist. The file is that which would contain the history of the item were it to be changed.
+```
+      ]acre.Changefile #.project.Space.ItemName
+ C:/library/project/.acre/changes/Space-1.ItemName-11.*.change 
+```
+* NB. `]acre.Changefile` is disabled if `KeepHistory←'Off'`
+
+## Deletefile
+
+`]acre.Deletefile item(s)`
+
+Return putative deletefile name of each supplied item name in a tracked project. Neither the item no the file has to exist. The file is that which would contain the history of the item were it to be **]ERASE**d.
+```
+      ]acre.Deletefile #.project.Space.ItemName
+ C:/library/project/.acre/changes/Space-1.ItemName-11.*.delete
+```
+* NB. `]acre.Deletefile` is disabled if `KeepHistory←'Off'`
+
+## Itemname
+
+`]acre.Itemname sourcefile(s)`
+
+Full or relative namespace path of item in putative sourcefile
