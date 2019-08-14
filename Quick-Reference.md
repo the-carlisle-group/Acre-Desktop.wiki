@@ -2,7 +2,7 @@
 
 | Command | Description | Syntax | Options |                               
 |---------|-------------|--------|---------|
-| AfterSave | Specify or query callback to run after saving to file | #.function.name | ''
+| AfterSave | Specify or query callback to run after saving to file | #.function.name \| ''
 | CaseCode | Toggle names between case-coded and not | item(s) | 
 | Changefile | Putative changefile name(s) of item(s) in tracked project | item(s) | 
 | Changes | List changed items in project or changes to one | space \| item | -when[=]
