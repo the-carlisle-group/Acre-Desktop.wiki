@@ -234,14 +234,14 @@ All acre messages and blocks of messages are now added to the beginning of a ses
 
 Once created the log-file continues to grow. Acre's only interaction is to append to it so long as it exists. The user can delete, edit, move or rename it.
 
-The `)CLEAR` system command currently removes the window but without destroying the log. exactly as the `]Log hide` command.
+The `)CLEAR` system command currently removes the window but without destroying the log exactly as the `]Log hide` command.
 
 The session-log keeps only the most recent 1000 rows when new rows are added.
 
 ## Close
 
 `]acre.Close projectspace [-all]`
-_
+
 The project in `projectspace` is closed in the sense that acre stops tracking it. The project space is untouched and all of the code remains in place. The result is the number of projects still open (tracked).
 * NB. although they _may_ be the same, the argument to `Close` is the project space path while that of `OpenProject` is the project folder path.
 * flag `-all` for the command, `('all' 1)` for the function, closes all open projects.
