@@ -6,58 +6,68 @@ Acre creates this file for you when you use the `]CreateProject` command.
 If you are creating a project from scratch in the operating system,
 you may create it yourself.
 
-The file format may be an APLAN object or a JSON namespace. For example this:
+The file format may be a JSON object or an APLAN or scripted namespace. For example this:
 
 ~~~
-[
-      ProjectName←'FlipDB'
-      ProjectSpace←'#.CarlisleRumba'
-      Open←'Rumba' 'Utilities'
-      StartUp←'Initialize'
-      KeepHistory←'On'
-      CaseCode←'On'
-      SCMexit←''
-      Variables←'Off'
-      MyCustomField←'possibly required by ancillary software'
-]
+{
+  "CaseCode": "On",
+  "Dependencies": [
+    "Rumba",
+    "Utilities"
+  ],
+  "KeepHistory": "On",
+  "MyCustomField": "possibly required by ancillary software",
+  "ProjectSpace": "#.CarlisleRumba",
+  "StartUp": "Initialize",
+  "Variables": "Off"
+}
 ~~~
 
 is equivalent to this:
 
 ~~~
-{
-      "ProjectName": "FlipDB",
-      "ProjectSpace": "#.CarlisleRumba",
-      "Open": ["Rumba", "Utilities"],
-      "StartUp": "Initialize",
-      "KeepHistory": "On",
-      "CaseCode": "On"
-      "SCMexit": "",
-      "Variables": "Off",
-      "MyCustomField": "possibly required by ancillary software"
-}
+[
+   CaseCode←'On'
+   Dependencies←('Rumba')('Utilities')
+   KeepHistory←'On'
+   MyCustomField←'possibly required by ancillary software'
+   ProjectSpace←'#.CarlisleRumba'
+   StartUp←'Initialize'
+   Variables←'Off'
+]
 ~~~
-
+and this:
+```
+:NameSpace
+   CaseCode←'On'
+   Dependencies←('Rumba')('Utilities')
+   KeepHistory←'On'
+   MyCustomField←'possibly required by ancillary software'
+   ProjectSpace←'#.CarlisleRumba'
+   StartUp←'Initialize'
+   Variables←'Off'
+:EndNamespace
+```
 Notes:
-
 * Any validly named values can be added to the file but a limited few are expected and reserved by acre.
-* The default is the APLAN format.
-* The JSON format is deprecated and will be removed in a future release.
-* JSON was introduced only in Dyalog 15.0, so if you need to use acre with older versions than 15.0 then you must avoid JSON anyway.
-* The same is true for versions 17.0 or later where the JSON related _I-beams_ have been replaced with system function `⎕JSON` that is not expected to be implemented in acre.
-
+* The default is now JSON format since acre 6.0.0. Formerly it was APLAN.
+* JSON was introduced only in Dyalog 14.1, so if you need to use acre with older versions than 14.1 then you must avoid JSON.
+* From Dyalog 14.1 to 16.0 JSON was implemented as a pair of I-Beams. Dyalog 16.0 introduced `⎕JSON` and 17.0 withdrew the I-Beams. Acre's emulation machanism handles this correctly.
 ## Reserved Configuration Parameters
 * [ProjectSpace](#ProjectSpace)
 * [Open](#Open)
+* [Dependencies](#Dependencies)
 * [StartUp](#StartUp)
 * [CaseCode](#CaseCode)
 * [KeepHistory](#KeepHistory)
 * [Variables](#Variables)
-* [SCMexit](#SCMexit)
+* [SCMExit](#SCMExit)
 ### ProjectSpace
 **ProjectSpace** is the fully qualified path of the namespace for the project. This defaults to a root level namespace named after the last node name of the project folder. This parameter is overridden if a second argument is supplied by the `]OpenProject` command.
 ### Open
-**Open**   is a list of zero or more additional projects to open. Each item of the list is a simple string equivalent to the command string that would follow a `]OpenProject ...` command. It will contain the project folder and optionally the target namespace and the `-track` and `-dependencies` modifiers.
+**Open** is now deprecated and is being replaced by [Dependencies](#Dependencies). At present (v6.0.0) both may be specified but a non-empty `Dependencies` takes precedence over `Open`.
+### Dependencies
+**Dependencies** is a list of zero or more additional projects to open. Each item of the list is a simple string equivalent to the command string that would follow a `]OpenProject ...` command. It will contain the project folder and optionally the target namespace and the `-track` and `-dependencies` modifiers.
 
 The project folder may be fully qualified or relative to the main project folder. If the path of the project folder contains blanks it must be double-quoted within the enclosing quotes.
 ### Startup
@@ -82,15 +92,4 @@ If the `-variables` modifier is specified in `]CreateProject` then its value is 
 In either case the `]SetChanged` command will be honoured as will changes to a variable already having an associated source file.
 
 ### SCMexit
-**SCMexit** is a string that is either empty or contains the fully qualified name (_FQN_) of a defined function.
-If the function exists it will be called dyadically and will be expected to return a result. 
-* Its right argument will be...
-  * [1] the _FQN_ of the edited item
-  * [2] its original value
-  * [3] its newly edited value 
-  * [4] the full path name of the sourcefile that is expected to contain it
-* Its left argument will be a clone of the internal namespace represented by the config file associated with the tracked project to which the item belongs; this is provided in case the exit function requires reserved or non-reserved values from the config file. 
-* Its result may be anything, but two specific results cause different behaviour:
-  * Boolean scalar or 1-item vector `1` tells acre not to continue, assuming that the exit function has performed the necessary processing, but to exit the editor.
-  * Boolean scalar or 1-item vector `0` tells acre not to continue, assuming that the exit function has performed the necessary processing, but to remain in the editor.
-  * Any other result leaves acre to carry out its normal processing saving the item to its sourcefile and to a changefile if [keephistory](#KeepHistory) is "On".
+**SCMexit** has been withdrawn. It is replaced by an _optional_ parameter `AfterSave` which can be set for a single project in the configuration file but can be set globally for all projects that do _not_ specify it for themselves using the `]AfterSave` command.
