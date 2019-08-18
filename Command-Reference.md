@@ -33,10 +33,14 @@
 Set or query `aftersave` setting; the name of the function which, if extant, will run after _acre_ has saved an edited item to file. (See ?????). 
 * If _string_ is missing or empty return the current setting.
 * If _string_ is a name (`0≤⎕nc`) then replace _and return_ the previous value.
-* Otherwise set the value to null and return the previous value. 
+* Otherwise set the value to null and return the previous value.
 
+The named function, if it exists, must conform as follows:
+* it must be dyadic or ambivalent. 
+* its left argument will be a clone of the internal namespace representing the config file associated with the tracked project to which the item belongs; this is provided in case the exit function requires reserved or non-reserved values from the config file.
+* its right argument will be the two-item list **(**_edited item path.name_**)(**_source file path/name_**)** which will already have been saved.
+* Its result may be a charString or charList which will be used, if non-empty as one or more log messages. Prefixing one or more of them with a "⎕" character will force them all also to the session.
 ## CreateProject
-
 `]Acre.CreateProject projectfolder projectspace [-casecode] [-keephistory] [-variables]`
 
 Create a new project *projectfolder* with source code in *projectspace*.
