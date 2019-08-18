@@ -31,6 +31,8 @@
 `]Acre.AfterSave [string]`
 
 Set or query `aftersave` setting; the name of the function which, if `3=#.⎕NC`, will run after _acre_ has saved an edited item to file.
+
+The `aftersave` setting set by this command is global for all projects opened subsequently that do _not_ specify it for themselves using the optional homonymous `AfterSave` configuration parameter. It does not affect projects that were already open. 
 * If _string_ is missing or empty return the current setting.
 * If _string_ is a name (`0≤⎕nc`) then replace _and return_ the previous value.
 * Otherwise set the value to null and return the previous value.
@@ -39,14 +41,13 @@ The named function must conform as follows:
 * it must be dyadic or ambivalent. 
 * its left argument will be a clone of the internal namespace representing the config file associated with the tracked project to which the item belongs; this is provided in case the exit function requires reserved or non-reserved values from the config file.
 * its right argument will be the two-item list **(**_edited item path.name_**)(**_source file path/name_**)** which will already have been saved.
-* Its result will be a charString or charList which will be used, if non-empty, as one or more log messages. Prefixing one or more of them with a "⎕" character will force them all also to the session.
+* its result will be a charString or charList which will be used, if non-empty, as one or more log messages. Prefixing one or more of them with a "⎕" character will force them all also to the session.
 ## CreateProject
 `]Acre.CreateProject projectfolder projectspace [-casecode] [-keephistory] [-variables]`
 
 Create a new project *projectfolder* with source code in *projectspace*.
 
 The three modifiers `-casecode`, `-keephistory` and `-variables` all default to 'Off'.
-
 * If `-casecode` is 'On', item file names will be written with `case codes.`
 * If `-keephistory` is 'On', changes to items will be written additionally to _changefiles_ which are then subject to additionally activated commands `]Changes`, `]PurgeHistory`, `]Redo`, `]Restore` and `]Undo.`
 * If `-variables` is 'On', any variables existing in the project-space will be included in the source.
@@ -57,7 +58,6 @@ The project folder must not exist. If you want to override an existing project f
 The minimum requirement for a folder to be considered a project folder is the existence of a sub folder named *APLSource* or a text file named acre.config. It is thus very easy to create a project by hand in the operating system.
 
 If the project space does not contain an item called `quadVars` a scripted namespace will be created with that name that will reset the system variables `⎕IO` `⎕ML` and `⎕WX` in the project space to their current values when the project is next opened. It may be amended, cloned or deleted. Cloning it into sub-spaces will easily allow the controlling of the environment further down the space-tree.
-
 * NB. If you are creating a project from an existing code-base that contains necessary global variables it is important to specify `-variables=On` otherwise they will _not_ be saved with the project. Variables created subsequently will be saved automatically unless the configuration parameter is changed to  `Variables←'Off'`.
 
 ## OpenProject
@@ -67,7 +67,6 @@ If the project space does not contain an item called `quadVars` a scripted names
 Open *projectfolder* into the *projectspace*, if provided, else into the projectspace specified in acre.config file, if provided, else into a root level namespace named after the last node name of the project folder.
 
 The two modifiers `-track` and `-dependencies` both default to 'On'.
-
 * If `-track` is 'On', the project will be recognised by Acre-Desktop commands by its project space and editor changes to items within the project will be saved. If 'Off', the project will be forgotten as soon as opened.
 * If `-dependencies` is 'On', projects specified in the configuration parameter `Open←` will be opened before the project that specifies them. If 'Off', the `Open←` parameter will be ignored.
 
@@ -104,7 +103,6 @@ Display recent changes to a project or to a specific item. If a project space is
 In the former case the use of the `-when` modifier will add the modified date to each item name. If the modifier is given a date-time value then only those items changed since that date will appear. 
 
 In the latter case if the `-when` modifier is given a date-time then only source code changed since will appear. The naked switch causes version numbers and dates only to be returned.
-
 * NB. `]acre.Changes` is disabled if `KeepHistory←'Off'`
 
 ## PurgeHistory
@@ -112,7 +110,6 @@ In the latter case if the `-when` modifier is given a date-time then only source
 `]PurgeHistory (projectspace|item)`
 
 Purge change history for a project or an item. Only existing _change_ or _delete_ files are removed - for the entire project or the named item. Change files will continue to be created or incremented. To stop the creation of history set the configuration parameter: `Keephistory←Off`
-
 * NB. `]acre.PurgeHistory` is disabled if `KeepHistory←'Off'`
 
 ## Undo
@@ -120,7 +117,6 @@ Purge change history for a project or an item. Only existing _change_ or _delete
 `]Acre.Undo item`
 
 Undo most recent change to an item. Subject to local change history.
-
 * NB. `]acre.Undo` is disabled if `KeepHistory←'Off'`
 
 ## Redo
@@ -128,7 +124,6 @@ Undo most recent change to an item. Subject to local change history.
 `]Acre.Redo item`
 
 Redo the most recent undo.
-
 * NB. `]acre.Redo` is disabled if `KeepHistory←'Off'`
 
 ## Erase
@@ -155,7 +150,6 @@ The need for confirmation can be precluded by supplying the code `-confirm="off"
 `]Acre.Restore item`
 
 Restore a deleted item from the local change history of a tracked project.
-
 * NB. `]acre.Restore` is disabled if `KeepHistory←'Off'`
 
 ## Refresh
@@ -165,7 +159,6 @@ Restore a deleted item from the local change history of a tracked project.
 Bring into the project space of a tracked project any changes made to its _APLSource/_ folder since it was previously opened or refreshed during this session. If `KeepHistory` is `On` then add or append to change files. Returns the names of changed items.
 
 As most projects are probably well within the limits of a machine's cache, re-opening a project and thus bringing in changes and losing deletions* is usually very quick. The reason `Refresh` exists anyway is to maintain the integrity of the session, including the __SI__ stack and any temporary items not intended to be stored, while bringing in essential external changes. To reopen the project would either destroy or severely disrupt such a session.
-
 * NB. Because acre has no way to distinguish between items erased from source externally during the session and items created temporarily within the session `Refresh` does _not_ attempt to erase. To attempt to do so would militate against the reason for the command's existence.
 
 * flag `-all` for the command, `('all' 1)` for the function, refreshes all open projects.
@@ -183,7 +176,6 @@ Acre automatically saves members of tracked projects when they are changed in th
 `]acre.ToAPLAN name|"expression"`
 
 `name` or `expression` should evaluate to an _APL array_. The result is a **CR** separated character string in _APL Array Notation_ "_APLAN_" that encodes that _APL array_.
-
 * If `expression` contains blanks, quotes (`''`), brackets (`[]`), diamonds (`⋄`) or hyphens (`-`) it should be further quoted.
 
 ## FromAPLAN
@@ -191,7 +183,6 @@ Acre automatically saves members of tracked projects when they are changed in th
 `]acre.FromAPLAN name|"expression"`
 
 `name` or `expression` should evaluate to a character string, matrix or list of strings in _APL Array Notation_. The result is the _APL array_ encoded by the source.
-
 * If `expression` contains blanks, quotes (`''`), brackets (`[]`), diamonds (`⋄`) or hyphens (`-`) it should be further quoted.
 
 ## EditArray
