@@ -92,4 +92,4 @@ If the `-variables` modifier is specified in `]CreateProject` then its value is 
 In either case the `]SetChanged` command will be honoured as will changes to a variable already having an associated source file.
 
 ### SCMexit
-**SCMexit** has been withdrawn. It is replaced by an _optional_ parameter `AfterSave` which can be set for a single project in the configuration file but can be set globally for all projects that do _not_ specify it for themselves using the [\]AfterSave](https://github.com/the-carlisle-group/Acre-Desktop/wiki/Command-Reference/#aftersave) command.
+**SCMexit** has been withdrawn. It is replaced by an _optional_ parameter `AfterSave` which can be set for a single project in the configuration file but can be set globally for all projects opened subsequently that do _not_ specify it for themselves using the [\]AfterSave](https://github.com/the-carlisle-group/Acre-Desktop/wiki/Command-Reference/#aftersave) command.
