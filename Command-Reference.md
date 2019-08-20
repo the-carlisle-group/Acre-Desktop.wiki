@@ -6,7 +6,7 @@
 * [Close](#close)                
 * [Config](#config)              
 * [CreateProject](#createproject)
-* [Deletefile](#deletefile)      
+* [Deletefile](#deletefile)
 * [EditArray](#editarray)        
 * [Erase](#erase)                
 * [FromAPLAN](#fromaplan)        
@@ -85,10 +85,9 @@ A tracked project is closed by expunging its projectspace or by opening another 
 
 `]Acre.Projects [-when]`
 
-List tracked projects. Acre displays the project namespace, the project folder, and possibly other useful information for each project. The `-when` flag adds the most recent `OpenProject` or `Refresh` date.time for each project.
+List tracked projects. Acre displays the project namespace, the project folder, and possibly other useful information for each project. In order of their opening. The `-when` flag adds the most recent `OpenProject` or `Refresh` [date-time](#date-time) for each project.
 
 ## Stats
-
 `]Stats projectspace [-all]`
 
 Display detailed project statistics, including number of functions, variables, etc. 
@@ -100,9 +99,9 @@ Display detailed project statistics, including number of functions, variables, e
 
 Display recent changes to a project or to a specific item. If a project space is provided, a list of names of recently changed items is displayed. If a specific item is provided, a list of the changed source code is displayed.
 
-In the former case the use of the `-when` modifier will add the modified date to each item name. If the modifier is given a date-time value then only those items changed since that date will appear. 
+In the former case the use of the `-when` modifier will add the modified date to each item name. If the modifier is given a [date-time](#date-time) value then only those items changed since that date will appear. 
 
-In the latter case if the `-when` modifier is given a date-time then only source code changed since will appear. The naked switch causes version numbers and dates only to be returned.
+In the latter case if the `-when` modifier is given a [date-time](#date-time) then only source code changed since will appear. The naked switch causes version numbers and dates only to be returned.
 * NB. `]acre.Changes` is disabled if `KeepHistory←'Off'`
 
 ## PurgeHistory
@@ -333,4 +332,17 @@ Return the version of acre currently running in this Dyalog session as a charlis
 ```
       ]acre.Version                                                        
  Acre  5.2.0+239  2019-08-14  11.15 
+```
+----
+### date-time
+**date-times** represent dates as YYYY MM DD hh mm ss. The format is quite relaxed where any of the separators `-/ :.` or none can be used _in any position_. The digits are most significant from the left so any trailing values can be elided. 
+
+Examples:
+```
+'2019-08-20 09:55:07' ⍝ including blanks must be quoted
+'2019/08/20.09'       ⍝ assumes time of 09:00:00
+'2019082009'          ⍝ as above, no separator required even between day and hour
+'20190820'            ⍝ start of day
+'201908'              ⍝ start of month
+'2019'                ⍝ start of year
 ```
