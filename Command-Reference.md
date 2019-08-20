@@ -1,3 +1,4 @@
+All of the following commands are mirrored in a set of functions in `⎕SE.acre` that require the same data and return identical results. The format of the arguments and options necessarily differs between the user-commands and the "API" functions as those of the former always comprise a character string while those of the latter are expected to form a list of the separate "arguments" (items) and option name-value pairs.
 * [AfterSave](#aftersave)
 * [CaseCode](#casecode)          
 * [Changefile](#changefile)
