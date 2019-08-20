@@ -1,7 +1,6 @@
-
-* [AfterSave](#aftersave)        
+* [AfterSave](#aftersave)
 * [CaseCode](#casecode)          
-* [Changefile](#changefile)      
+* [Changefile](#changefile)
 * [Changes](#changes)            
 * [Close](#close)                
 * [Config](#config)              
@@ -25,9 +24,7 @@
 * [ToAPLAN](#toaplan)            
 * [Undo](#undo)                  
 * [Version](#version)            
-
 ## AfterSave
-
 `]Acre.AfterSave [string]`
 
 Set or query `aftersave` setting; the name of the function which, if `3=#.⎕NC`, will run after _acre_ has saved an edited item to file.
@@ -38,7 +35,7 @@ The `aftersave` setting set by this command is global for all projects opened su
 * Otherwise set the value to null and return the previous value.
 
 The named function must conform as follows:
-* it must be dyadic or ambivalent. 
+* it must be dyadic or ambivalent - it must accept a left argument - and _must return a result_. 
 * its left argument will be a clone of the internal namespace representing the config file associated with the tracked project to which the item belongs; this is provided in case the exit function requires reserved or non-reserved values from the config file.
 * its right argument will be the two-item list **(**_edited item path.name_**)(**_source file path/name_**)** which will already have been saved.
 * its result will be a charString or charList which will be used, if non-empty, as one or more log messages. Prefixing one or more of them with a "⎕" character will force them all also to the session.
@@ -59,9 +56,7 @@ The minimum requirement for a folder to be considered a project folder is the ex
 
 If the project space does not contain an item called `quadVars` a scripted namespace will be created with that name that will reset the system variables `⎕IO` `⎕ML` and `⎕WX` in the project space to their current values when the project is next opened. It may be amended, cloned or deleted. Cloning it into sub-spaces will easily allow the controlling of the environment further down the space-tree.
 * NB. If you are creating a project from an existing code-base that contains necessary global variables it is important to specify `-variables=On` otherwise they will _not_ be saved with the project. Variables created subsequently will be saved automatically unless the configuration parameter is changed to  `Variables←'Off'`.
-
 ## OpenProject
- 
 `]Acre.OpenProject projectfolder [projectspace] [-track] [-dependencies]`
 
 Open *projectfolder* into the *projectspace*, if provided, else into the projectspace specified in acre.config file, if provided, else into a root level namespace named after the last node name of the project folder.
@@ -80,13 +75,10 @@ A project may not be tracked underneath another tracked project.
 The `Startup` configuration parameter of the project being opened *but not those of its dependencies* is executed in the project space.
 
 A tracked project is closed by expunging its projectspace or by opening another project into the same target space.
-
 ## Projects
-
 `]Acre.Projects [-when]`
 
 List tracked projects. Acre displays the project namespace, the project folder, and possibly other useful information for each project. In order of their opening. The `-when` flag adds the most recent `OpenProject` or `Refresh` [date-time](#date-time) for each project.
-
 ## Stats
 `]Stats projectspace [-all]`
 
@@ -124,23 +116,21 @@ Undo most recent change to an item. Subject to local change history.
 
 Redo the most recent undo.
 * NB. `]acre.Redo` is disabled if `KeepHistory←'Off'`
-
 ## Erase
+`]Acre.Erase (namespace.*|item[s]) [-confirm] [-recursive]`
 
-`]Acre.Erase (namespace.*|item[s]) [-confirm]`
-
-Erase one or more items named explicitly or all members of a namespace (suffixed with `.*`) and its sub-tree.
+Erase one or more items named explicitly or all members of a namespace and its sub-tree if the `-recursive` flag is used.
 
 In case of possible typing errors if the argument resolves to more than 50 items confirmation is sought as:
 ```
-      ]acre.erase project.space.*
+      ]acre.erase project.space.subspace -recursive
 This will erase 243 items
 please restart within 1 minute with code: -confirm="code"
 ```
 where "code" is a case-agnostic alphanumeric string.
 Repeat the command as:
 ```
-      ]acre.erase project.space -confirm="code"
+      ]acre.erase project.space.subspace -confirm="code" -recursive
 ```
 The need for confirmation can be precluded by supplying the code `-confirm="off"` when first issuing the command however many items there are.
 
@@ -161,17 +151,11 @@ As most projects are probably well within the limits of a machine's cache, re-op
 * NB. Because acre has no way to distinguish between items erased from source externally during the session and items created temporarily within the session `Refresh` does _not_ attempt to erase. To attempt to do so would militate against the reason for the command's existence.
 
 * flag `-all` for the command, `('all' 1)` for the function, refreshes all open projects.
-
-
 ## SetChanged
-
 `]acre.SetChanged aplname1 [aplname2,....] `
 
 Acre automatically saves members of tracked projects when they are changed in the editor. But items changed in any other way or copied into the project from elsewhere are unknown to acre. Members of tracked projects named in the argument of `SetChanged` are treated similarly being saved to the source folder and if `KeepHistory` is `On` added also to change files.
-
-
 ## ToAPLAN
-
 `]acre.ToAPLAN name|"expression"`
 
 `name` or `expression` should evaluate to an _APL array_. The result is a **CR** separated character string in _APL Array Notation_ "_APLAN_" that encodes that _APL array_.
