@@ -121,6 +121,7 @@ Undo most recent change to an item. Subject to local change history.
 
 Redo the most recent undo.
 * NB. `]acre.Redo` is disabled if `KeepHistory←'Off'`
+
 ## Erase
 `]Acre.Erase (namespace.*|item[s]) [-confirm] [-recursive]`
 
@@ -133,6 +134,7 @@ This will erase 243 items
 please restart within 1 minute with code: -confirm="code"
 ```
 where "code" is a case-agnostic alphanumeric string.
+
 Repeat the command as:
 ```
       ]acre.erase project.space.subspace -confirm="code" -recursive
@@ -156,28 +158,28 @@ As most projects are probably well within the limits of a machine's cache, re-op
 * NB. Because acre has no way to distinguish between items erased from source externally during the session and items created temporarily within the session `Refresh` does _not_ attempt to erase. To attempt to do so would militate against the reason for the command's existence.
 
 * flag `-all` for the command, `('all' 1)` for the function, refreshes all open projects.
+
 ## SetChanged
 `]acre.SetChanged aplname1 [aplname2,....] `
 
 Acre automatically saves members of tracked projects when they are changed in the editor. But items changed in any other way or copied into the project from elsewhere are unknown to acre. Members of tracked projects named in the argument of `SetChanged` are treated similarly being saved to the source folder and if `KeepHistory` is `On` added also to change files.
+
 ## ToAPLAN
 `]acre.ToAPLAN name|"expression"`
 
-`name` or `expression` should evaluate to an _APL array_. The result is a **CR** separated character string in _APL Array Notation_ "_APLAN_" that encodes that _APL array_.
+`name` or `expression` should evaluate to an _APL array_. The result is a **CR** separated character string in [APL Array Notation](https://github.com/the-carlisle-group/Acre-Desktop/wiki/APL-Array-Notation) "_APLAN_" that encodes that _APL array_.
 * If `expression` contains blanks, quotes (`''`), brackets (`[]`), diamonds (`⋄`) or hyphens (`-`) it should be further quoted.
-
 ## FromAPLAN
-
 `]acre.FromAPLAN name|"expression"`
 
-`name` or `expression` should evaluate to a character string, matrix or list of strings in _APL Array Notation_. The result is the _APL array_ encoded by the source.
+`name` or `expression` should evaluate to a character string, matrix or list of strings in [APL Array Notation](https://github.com/the-carlisle-group/Acre-Desktop/wiki/APL-Array-Notation). The result is the _APL array_ encoded by the source.
 * If `expression` contains blanks, quotes (`''`), brackets (`[]`), diamonds (`⋄`) or hyphens (`-`) it should be further quoted.
 
 ## EditArray
 
 `]acre.EditArray name`
 
-`name` should be the (qualified) name of any array. The value of the array is presented in a modal instance of the Dyalog Editor identically to the way it would be stored in a source file. A character string, matrix or list of strings is presented _as-is_. Any other array is encoded in _APL Array Notation_ and presented as a list of strings.
+`name` should be the (qualified) name of any array. The value of the array is presented in a modal instance of the Dyalog Editor identically to the way it would be stored in a source file. A character string, matrix or list of strings is presented _as-is_. Any other array is encoded in [APL Array Notation](https://github.com/the-carlisle-group/Acre-Desktop/wiki/APL-Array-Notation) and presented as a list of strings.
 
 The user may edit the value.
 
