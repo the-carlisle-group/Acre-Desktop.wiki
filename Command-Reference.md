@@ -3,6 +3,7 @@ All of the following commands are mirrored in a set of functions (_API_) in `⎕
       ]acre.Command arg1 arg2 -flag -opt1=val1
       ⎕SE.acre.Command 'arg1' 'arg2' ('flag' 1) ('opt1' 'val1')
 ```
+For commands and functions that expect _names_ as argument, fully qualified (starting with **_'#.'_**) are best supplied but if the command or function is called from elsewhere than the root (**_#_**) then acre will prefix that location to any name starting otherwise than **_'#.'_**.
 * [AfterSave](#aftersave)
 * [CaseCode](#casecode)          
 * [Changefile](#changefile)
@@ -168,12 +169,15 @@ Acre automatically saves members of tracked projects when they are changed in th
 `]acre.ToAPLAN name|"expression"`
 
 `name` or `expression` should evaluate to an _APL array_. The result is a **CR** separated character string in [APL Array Notation](https://github.com/the-carlisle-group/Acre-Desktop/wiki/APL-Array-Notation) "_APLAN_" that encodes that _APL array_.
-* If `expression` contains blanks, quotes (`''`), brackets (`[]`), diamonds (`⋄`) or hyphens (`-`) it should be further quoted.
+* For the command the expresson should be quoted, with "double-quotes" if it contains 'singles' and vice versa. 
+* For the function both the name and the expression - whichever is supplied - must be quoted.
+
 ## FromAPLAN
 `]acre.FromAPLAN name|"expression"`
 
 `name` or `expression` should evaluate to a character string, matrix or list of strings in [APL Array Notation](https://github.com/the-carlisle-group/Acre-Desktop/wiki/APL-Array-Notation). The result is the _APL array_ encoded by the source.
-* If `expression` contains blanks, quotes (`''`), brackets (`[]`), diamonds (`⋄`) or hyphens (`-`) it should be further quoted.
+* For the command the expresson should be quoted, with "double-quotes" if it contains 'singles' and vice versa. 
+* For the function both the name and the expression - whichever is supplied - must be quoted.
 
 ## EditArray
 
