@@ -334,13 +334,13 @@ Return the version of acre currently running in this Dyalog session as a charlis
 
 Examples:
 ```
-'2019-08-20 09:55:07' ⍝ including blanks must be quoted
-'2019-08-20T09:55:07' ⍝ is not supported
+'2019-08-20 09:55:07' ⍝ full date-time
 '2019/08/20.09.55'    ⍝ start of minute
-'2019/08/20.09'       ⍝ start of hour
+'2019-08-20.09'       ⍝ start of hour
 '2019082009'          ⍝ as above, no separator required even between day and hour
 '20190820'            ⍝ start of day
 '201908'              ⍝ start of month
 '2019'                ⍝ start of year
+'2019-08-20T09:55:07' ⍝ is NOT supported
 ```
-`(⍕⎕TS)~' '` is perfectly adequate.
+If it is required to program the date-time `{,'ZI4,5(ZI2)'⎕FMT ↑,↓6⍴⍵}` and `{14 0⍕100⊥6⍴⍵}` both give `20190820095507` for the above.
