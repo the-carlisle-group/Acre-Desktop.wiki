@@ -343,4 +343,4 @@ Examples:
 '2019'                ⍝ start of year
 '2019-08-20T09:55:07' ⍝ is NOT supported
 ```
-If it is required to program the date-time `{,'ZI4,5(ZI2)'⎕FMT ↑,↓6⍴⍵}` and `{14 0⍕100⊥6⍴⍵}` both give `20190820095507` for the above.
+If it is required to program the date-time `{1↓0⍕100⊥6⍴⍵}` gives `20190820095507` for the above and is the simplest yet found.
