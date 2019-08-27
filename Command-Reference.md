@@ -165,6 +165,8 @@ As most projects are probably well within the limits of a machine's cache, re-op
 
 Acre automatically saves members of tracked projects when they are changed in the editor. But items changed in any other way or copied into the project from elsewhere are unknown to acre. Members of tracked projects named in the argument of `SetChanged` are treated similarly being saved to the source folder and if `KeepHistory` is `On` added also to change files.
 
+`SetChanged` is one of the two ways to circumvent the bar on storing _variables_ in a project when its **Variables** configuration parameter is "Off". Once saved further edit changes will continue to be saved.
+
 ## ToAPLAN
 `]acre.ToAPLAN name|"expression"`
 
@@ -205,7 +207,8 @@ Escape sequences may be present in or added to the source file or edit array tha
 │   \r   │ return         │
 └────────┴────────────────┘
 ```
-* If a changed array is in a tracked project it will be saved to the project. An _APLAN_ encoded array may be changed in such a way that it qualifies subsequently as a character string, matrix or list. In this case it will be saved as that different type, its file being renamed accordingly.
+* `EditArray` is one of the two ways to circumvent the bar on storing _variables_ in a project when its **Variables** configuration parameter is "Off". Once saved further edit changes will continue to be saved.
+* An _APLAN_ encoded array may be changed in such a way that it qualifies subsequently as a character string, matrix or list. In this case it will be saved as that different type, its file being renamed accordingly.
 * If invalid _APLAN_ is entered a DOMAIN, SYNTAX or VALUE ERROR may be generated.
 
 ## Log
