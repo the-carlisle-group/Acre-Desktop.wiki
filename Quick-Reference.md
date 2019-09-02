@@ -11,7 +11,7 @@
 | CreateProject | Create a new project | folder space | -casecode:off -keephistory:off -variables:off | 
 | Deletefile | Putative deletefile name(s) of item(s) in tracked project | item(s) | 
 | EditArray | Edit any named array. In APLAN if not regular text. | item | 
-| Erase | Erase an item, items or a space from a tracked project | item(s) \| space | -confirm: | 
+| Erase | Erase an item, items or a space from a tracked project | item(s) \| space | -confirm: -recursive| 
 | FromAPLAN | Evaluate an APLAN expression | name \| "expression" | 
 | Itemname | Full or relative ns path of item in putative sourcefile | sourcefile(s) | 
 | Log | Hide, show, clear or query the log | hide \| show \| file \| clear \| all \| number\| find "string" | 
