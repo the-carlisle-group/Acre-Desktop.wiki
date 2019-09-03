@@ -1,5 +1,6 @@
 Navigate this page:
 * [Overview](#overview)
+* [Specification](#specification)
 * [Examples](#examples)
 * [Tips and Tricks](#tips-and-tricks)
 * [Edge Conditions](#edge-conditions)
@@ -28,6 +29,27 @@ An array is specified by listing out its major cells (sub-arrays) recursively.
 Traditional APL literals are valid in an APLAN array, but APLAN is not traditional APL. APLAN is integrated with traditional APL in that any sub-array of an APLAN array may be traditional APL, and vice versa. In other words, APL array notation and APLAN notation can be mixed and matched.  
 
 If an array or sub array can be represented in traditional APL as a literal, it may and often should be.  
+
+## Specification
+```
+value:      scalar | list | array | space
+scalar:     number | character | space | ⊂ value
+number:     as defined for APL
+character:  as defined for APL
+space:      [ ⋄ pair ⋄ ... ]
+     :      [   pair
+                ...  ]
+pair:       name ← value
+name:       as defined for APL
+list:       ( ⋄ value ⋄ ... )
+    :       (   value
+                ...   )
+array:      [ ⋄ cell ⋄ ... ]
+     :      [   cell
+                ...  ]
+cell:       list | array | space
+n.b an empty space is notated as: [ ⋄ ← ]
+```
 
 ## Examples
 A vector of numeric vectors is easy in APL:
