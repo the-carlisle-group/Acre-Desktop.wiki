@@ -252,8 +252,14 @@ A clone of the namespace representing the project's configurartion file is retur
 
 Toggle supplied names between case-coded and not
 ```
-      ]casecode #.zero.One.tWo.THree.foUr.NinETynIne
- #.zero-0.One-1.tWo-2.THree-3.foUr-4.NinETynIne-99 
+      ]casecode #.abcdefghijklmnopqrstuvwxyz-abc
+ #.abCDEFgHiJkLmnopqrstuvwxyz 
+      ]casecode #.abCDEFgHiJkLmnopqrstuvwxyz 
+ #.abCDEFgHiJkLmnopqrstuvwxyz-abc 
+      ]casecode #.zero-0.one-1.two-2.three-3.four-4.five-5.six-6.seven-7.eight-8.nine-9
+ #.zero.One.tWo.THree.foUr.FiVe.sIX.SEVen.eigHt.NinE 
+      ]casecode #.zero.One.tWo.THree.foUr.FiVe.sIX.SEVen.eigHt.NinE 
+ #.zero-0.One-1.tWo-2.THree-3.foUr-4.FiVe-5.sIX-6.SEVen-7.eigHt-8.NinE-9 
 ```
 The command/function is a self inverse:
 * if any supplied name contains a hyphen "-" then capitalise all names according to case-codes present
