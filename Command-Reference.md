@@ -161,9 +161,11 @@ As most projects are probably well within the limits of a machine's cache, re-op
 * flag `-all` for the command, `('all' 1)` for the function, refreshes all open projects.
 
 ## SetChanged
-`]acre.SetChanged aplname1 [aplname2,....] `
+`]acre.SetChanged aplname1 [aplname2,....] -recursive`
 
 Acre automatically saves members of tracked projects when they are changed in the editor. But items changed in any other way or copied into the project from elsewhere are unknown to acre. Members of tracked projects named in the argument of `SetChanged` are treated similarly being saved to the source folder and if `KeepHistory` is `On` added also to change files.
+
+To save all members of a namespace, name the space as the only argument and add the `-recursive` flag. All appropriate members of the space and its sub-tree will be saved.
 
 `SetChanged` is one of the two ways to circumvent the bar on storing _variables_ in a project when its **Variables** configuration parameter is "Off". Once saved further edit changes will continue to be saved.
 
