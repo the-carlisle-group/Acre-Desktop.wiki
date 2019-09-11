@@ -215,10 +215,10 @@ Escape sequences may be present in or added to the source file or edit array tha
 
 `]acre.Log hide`\|`show`\|`file`\|`clear`\|`all`\|`find`\| no. of rows
 
-All acre messages and blocks of messages are now added to the beginning of a session-log displayed in a separate window that appears during the first command of a session; and also appended to a log-file _if it exists_. The log-file is located in the `/acre/` subfolder of the user's local folder that is the result of `#.GetEnvironment'localappdata'`
+All acre messages and blocks of messages are now added to the beginning of a session-log displayed in a separate window that appears during the first command of a session; and also appended to a log-file, _if it exists_, when it will be located in the acre installation folder whose default is the `acre/` subfolder of the user's local folder that is the result of `#.GetEnvironment'localappdata'`
 * `hide` - removes the window 'though messages continue to be added to the log.
 * `show` - reinstates the window with the entire session-log in place.
-* `file` - return log-file name and _create if missing_.
+* `file` - returns the log-file name and _creates it if missing_.
 * `clear` - removes all messages from the session-log whether currently showing or not.
 * `all` - returns the entire contents of the session-log.
 * `find` "string" - returns all session-log entries that contain "string".
