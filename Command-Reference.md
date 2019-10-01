@@ -124,23 +124,12 @@ Redo the most recent undo.
 * NB. `]acre.Redo` is disabled if `KeepHistory←'Off'`
 
 ## Erase
-`]Acre.Erase (namespace.*|item[s]) [-confirm] [-recursive]`
+`]Acre.Erase (namespace|item[s]) [-recursive]`
 
-Erase one or more items named explicitly or all members of a namespace and its sub-tree if the `-recursive` flag is used.
+Erase one or more items from a tracked project. Items should be named explicitly or all members of a namespace and its sub-tree can be erased if the `-recursive` flag is used.
 
-In case of possible typing errors if the argument resolves to more than 50 items confirmation is sought as:
-```
-      ]acre.erase project.space.subspace -recursive
-This will erase 243 items
-please restart within 1 minute with code: -confirm="code"
-```
-where "code" is a case-agnostic alphanumeric string.
-
-Repeat the command as:
-```
-      ]acre.erase project.space.subspace -confirm="code" -recursive
-```
-The need for confirmation can be precluded by supplying the code `-confirm="off"` when first issuing the command however many items there are.
+* If `KeepHistory←'On'` acre will create a .delete-file or append to a .change-file renaming it to .delete that will contain the latest version of the item. This is then a candidate for the [restore](#restore) command or function.
+* Erasing items with the system command `)ERASE` or function `⎕EX` will have no lasting effect as acre is unaware of the loss. Such items will be returned the next time the project is [opened](#openproject) or [refreshed](#refresh).
 
 ## Restore
 
