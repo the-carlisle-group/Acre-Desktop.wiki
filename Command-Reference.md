@@ -156,7 +156,7 @@ Acre automatically saves members of tracked projects when they are changed in th
 
 To save all members of a namespace, name the space as the only argument and add the `-recursive` flag. All appropriate members of the space and its sub-tree will be saved.
 
-`SetChanged` is one of the two ways to circumvent the bar on storing _variables_ in a project when its **Variables** configuration parameter is "Off". Once saved further edit changes will continue to be saved.
+`SetChanged` is one of the two ways (the other being `EditArray`) to circumvent the bar on storing _variables_ in a project when its **Variables** configuration parameter is "Off". Once saved further edit changes will continue to be saved.
 
 ## ToAPLAN
 `]acre.ToAPLAN name|"expression"`
