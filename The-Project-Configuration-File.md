@@ -68,9 +68,9 @@ Notes:
 **Open** is now deprecated and is being replaced by [Dependencies](#Dependencies). At present (v6.0.0) both may be specified but a non-empty `Dependencies` takes precedence over `Open`.
 ### Dependencies
 **Dependencies** is a list of zero or more additional projects to open. Either all items of the list are simple strings or all are namespaces.
-* Each string will contain the name of the dependency's project folder and optionally the target project space after a blank.  
-* Each namespace will contain a string called "name" being the name of the dependency's project folder and optionally one called "space" being the target project space.
-* The `-track` and `-dependencies` modifiers are not permitted in the Dependencies config parameter as dependencies automatically inherit the same values as the project that requires them.
+* Each string will contain the name of the dependency's project-folder and optionally the target project-space after a blank.  
+* Each namespace will contain, among other things, a string called "name" being the name of the dependency's project-folder and optionally one called "space" being the target project-space.
+* The `-track` and `-dependencies` modifiers are neither required nor permitted in the Dependencies config parameter as dependencies automatically inherit the same values as the project that requires them.
 ### Startup
 **StartUp**  is an expression to be executed in the project namespace of a tracked project, after all included projects are opened. Function calls should be fully qualified or relative to the project space.
 ### CaseCode
