@@ -97,9 +97,9 @@ Display detailed project statistics, including number of functions, variables, e
 
 Display recent changes to a project or to a specific item. If a project space is provided, a list of names of recently changed items is displayed. If a specific item is provided, a list of the changed source code is displayed.
 
-In the former case the use of the `-when` modifier will add the modified date to each item name. If the modifier is given a [date-time](#date-time) value then only those items changed since that date will appear. 
+In the former case the use of the `-when` modifier will add the modified date to each item name. If the modifier is given a [date-time](#date-time) value then only those items changed from that time will appear. 
 
-In the latter case if the `-when` modifier is given a [date-time](#date-time) then only source code changed since will appear. The naked switch causes version numbers and dates only to be returned.
+In the latter case if the `-when` modifier is given a [date-time](#date-time) then only source code changed from that time will appear. The naked switch causes version numbers and dates only to be returned.
 * NB. `]acre.Changes` is disabled if `KeepHistory←'Off'`
 
 ## PurgeHistory
