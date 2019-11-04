@@ -330,7 +330,7 @@ Return the version of acre currently running in this Dyalog session as a charlis
 ```
 ----
 ### date-time
-**date-times** represent dates as **YYYY MM DD hh mm ss** in local time. The format is quite relaxed where any of the separators `-/ :.` or none can be used _in any position_. The digits are most significant from the left so any trailing values can be elided. 
+On output **date-times** represent dates as **YYYY-MM-DD hh:mm:ss** [⍟] in local time. On input the format is quite relaxed where any of the separators `-/ :.` or none can be used _in any position_. The digits are most significant from the left so any trailing values can be elided. 
 
 Examples:
 ```
@@ -344,3 +344,5 @@ Examples:
 '2019-08-20T09:55:07' ⍝ is NOT supported
 ```
 If it is required to program the date-time `{1↓0⍕100⊥6⍴⍵}` gives `20190820095507` for the above and is the simplest yet found.
+
+* It is important to note that date-times have one second precision. Particularly with respect to the `when` modifier two events occurring less than one second apart may be recorded as simultaneous.
