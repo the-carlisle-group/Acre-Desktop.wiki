@@ -60,7 +60,7 @@ The project folder must not exist. If you want to override an existing project f
 
 The minimum requirement for a folder to be considered a project folder is the existence of a sub folder named *APLSource* or a text file named acre.config. It is thus very easy to create a project by hand in the operating system.
 
-If the project space does not contain an item called `quadVars` a scripted namespace will be created with that name that will reset the system variables `⎕IO` `⎕ML` and `⎕WX` in the project space to their current values when the project is next opened. It may be amended, cloned or deleted. Cloning it into sub-spaces will easily allow the controlling of the environment further down the space-tree.
+Unless they already contain an item called `quadVars` a scripted namespace will be created with that name in the project space and all subspaces that differ from their parents in the values of the system variables `⎕IO` `⎕ML` and `⎕WX`. The script will reset those vars to their original values whenever the project is opened. The script may be amended, cloned or deleted. Cloning it into sub-spaces will easily allow the controlling of the environment further down the space-tree.
 * NB. If you are creating a project from an existing code-base that contains necessary global variables it is important to specify `-variables=On` otherwise they will _not_ be saved with the project. Variables created subsequently will be saved automatically unless the configuration parameter is changed to  `Variables←'Off'`.
 ## OpenProject
 `]Acre.OpenProject projectfolder [projectspace] [-track] [-dependencies]`
