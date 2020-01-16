@@ -1,3 +1,4 @@
+# This page is now completely redundant.
 Navigate this page:
 
 
