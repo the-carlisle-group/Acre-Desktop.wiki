@@ -8,7 +8,7 @@ Acre Desktop classifies items as:
 * interface
 * script
 
-and originally used these as file name extensions for identification. Thus the type of an item was known from simply examining the file name extension. Although these are still valid for naming files on creation Acre Desktop will now rename some of them to the default filetypes recommended by Dyalog:
+and originally used these as file name extensions for identification. Thus the type of an item was known from simply examining the file name extension. Although these are still valid for naming files on creation Acre Desktop will now rename them to the default filetypes recommended by Dyalog:
 
 original | filetype
 -------- | --------
