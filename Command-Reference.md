@@ -313,7 +313,7 @@ In the second the project is open so acre can prefix the project space to the pa
 Return the nameclass of the item(s) whose names are supplied. The items do not have to be in a tracked project.
 Actually returned is the file extension that would be applied to the sourcefile associated with the item:
 ```
-.array, .aplf, .aplo, .apln, .aplc, .apli, .charlist, .charmat, .charstring or .*
+.apla, .aplf, .aplo, .apln, .aplc, .apli, .charlist, .charmat, .charstring or .*
 ```
 but see [table of file types](https://github.com/the-carlisle-group/Acre-Desktop/wiki/Item-types-and-File-types#full-list-of-recognised-file-extensions).
 
