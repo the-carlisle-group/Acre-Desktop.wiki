@@ -8,7 +8,7 @@ For commands and functions that expect _names_ as argument, fully qualified (sta
 * [CaseCode](#casecode)          
 * [Changefile](#changefile)
 * [Changes](#changes)
-* [Closeacre](#close)                
+* [CloseProject](#closeproject)                
 * [Config](#config)              
 * [CreateProject](#createproject)
 * [Deletefile](#deletefile)
@@ -222,12 +222,12 @@ The `)CLEAR` system command currently removes the window but without destroying 
 
 The session-log keeps only the most recent 1000 rows when new rows are added.
 
-## Close
+## CloseProject
 
-`]acre.Close projectspace [-all]`
+`]acre.CloseProject projectspace [-all]`
 
 The project in `projectspace` is closed in the sense that acre stops tracking it. The project space is untouched and all of the code remains in place. The result is the number of projects still open (tracked).
-* NB. although they _may_ be the same, the argument to `Close` is the project space path while that of `OpenProject` is the project folder path.
+* NB. although they _may_ be the same, the argument to `CloseProject` is the project space path while that of `OpenProject` is the project folder path.
 * flag `-all` for the command, `('all' 1)` for the function, closes all open projects.
 
 ## Config
