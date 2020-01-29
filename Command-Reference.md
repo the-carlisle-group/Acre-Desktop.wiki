@@ -8,7 +8,7 @@ For commands and functions that expect _names_ as argument, fully qualified (sta
 * [CaseCode](#casecode)          
 * [Changefile](#changefile)
 * [Changes](#changes)
-* [Close](#close)                
+* [Closeacre](#close)                
 * [Config](#config)              
 * [CreateProject](#createproject)
 * [Deletefile](#deletefile)
@@ -22,7 +22,8 @@ For commands and functions that expect _names_ as argument, fully qualified (sta
 * [Projects](#projects)          
 * [PurgeHistory](#purgehistory)  
 * [Redo](#redo)                  
-* [Refresh](#refresh)            
+* [Refresh](#refresh)
+* [Removeacre](#removeacre)
 * [Restore](#restore)            
 * [SetChanged](#setchanged)      
 * [Sourcefile](#sourcefile)      
@@ -328,6 +329,17 @@ Return the version of acre currently running in this Dyalog session as a charlis
       ]acre.Version                                                        
  Acre  5.2.0+239  2019-08-14  11.15 
 ```
+
+## Removeacre
+
+`]acre.Removeacre`
+
+Close all tracked projects and remove the `⎕SE.acre` namespace resetting `⎕SE` as found.
+```
+      ]ACRE.Removeacre
+Now safe to save session without acre
+```
+
 ----
 ### date-time
 On output **date-times** represent dates as **YYYY-MM-DD hh:mm:ss** [⍟] in local time. On input the format is quite relaxed where any of the separators `-/ :.` or none can be used _in any position_. The digits are most significant from the left so any trailing values can be elided. 
