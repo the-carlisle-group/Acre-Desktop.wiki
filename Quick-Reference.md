@@ -6,7 +6,7 @@
 | CaseCode | Toggle names between case-coded and not | item(s) | 
 | Changefile | Putative changefile name(s) of item(s) in tracked project | item(s) | 
 | Changes | List changed items in project or changes to one | space \| item | -when[=]
-| Close | Close (stop tracking) a tracked project | space | -all
+| CloseProject | Close (stop tracking) a tracked project | space | -all
 | Config | Clone of project configuration namespace | space | 
 | CreateProject | Create a new project | folder space | -casecode:off -keephistory:off -variables:off | 
 | Deletefile | Putative deletefile name(s) of item(s) in tracked project | item(s) | 
@@ -21,6 +21,7 @@
 | PurgeHistory | Fix changes to a tracked project | space \| item | 
 | Redo | Re-apply last undone change. | item(s) | 
 | Refresh | Update tracked project with source changes since previous | space | -all | 
+| Removeacre | Close all projects and remove acre from ⎕SE resetting as found              
 | Restore | Bring back items ]erased | item | 
 | SetChanged | Write items as if changed in the editor | item(s) \| space | 
 | Sourcefile | Putative sourcefile name(s) of item(s) in tracked project | item(s) | 
@@ -63,8 +64,8 @@ In all other respects the command and the API call should be the same both in pr
 | Parameter   | Description                                      | Default
 |-------------|--------------------------------------------------|---------------------------
 |CaseCode     | Should acre add case codes to filenames?         | 'Off' (vs 'On')
+|Dependencies | A list of additional projects to open.           | ''
 |KeepHistory  | Should acre keep a local history of all changes? | 'Off' (vs 'On')
-|Open         | A list of additional projects to open.           | ''
 |ProjectSpace | The namespace for the project.                   | Defined by `]CreateProject`
 |Startup      | An expression to execute on open.                | ''
 |Variables    | Should acre save newly edited variables?         | 'Off' (vs 'On')
