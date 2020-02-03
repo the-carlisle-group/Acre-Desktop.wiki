@@ -55,17 +55,14 @@ Notes:
 * From Dyalog 14.1 to 16.0 JSON was implemented as a pair of I-Beams. Dyalog 16.0 introduced `⎕JSON` and 17.0 withdrew the I-Beams. Acre's emulation machanism handles this correctly.
 ## Reserved Configuration Parameters
 * [ProjectSpace](#ProjectSpace)
-* [Open](#Open)
 * [Dependencies](#Dependencies)
 * [StartUp](#StartUp)
 * [CaseCode](#CaseCode)
 * [KeepHistory](#KeepHistory)
 * [Variables](#Variables)
-* [SCMExit](#SCMExit)
+* [AfterSave](#AfterSave)
 ### ProjectSpace
 **ProjectSpace** is the fully qualified path of the namespace for the project. This defaults to a root level namespace named after the last node name of the project folder. This parameter is overridden if a second argument is supplied by the `]OpenProject` command.
-### Open
-**Open** is now deprecated and is being replaced by [Dependencies](#Dependencies). At present (v6.0.0) both may be specified but a non-empty `Dependencies` takes precedence over `Open`.
 ### Dependencies
 **Dependencies** is a list of zero or more additional projects to open. Either all items of the list are simple strings or all are namespaces.
 * Each string will contain the name of the dependency's project-folder and optionally the target project-space after a blank.  
@@ -92,5 +89,5 @@ If the `-variables` modifier is specified in `]CreateProject` then its value is 
 
 In either case the `]SetChanged` command will be honoured as will changes to a variable already having an associated source file.
 
-### SCMexit
-**SCMexit** has been withdrawn. It is replaced by an _optional_ parameter `AfterSave` which can be set for a single project in the configuration file but can be set globally for all projects opened subsequently that do _not_ specify it for themselves using the [\]AfterSave](https://github.com/the-carlisle-group/Acre-Desktop/wiki/Command-Reference/#aftersave) command.
+### AfterSave
+**AfterSave** is an _optional_ parameter which can be set for a single project in its configuration file but can be set globally for all projects opened subsequently that do _not_ specify it for themselves. If set, its value is the name of a globally accessible function to be called by acre after an edit. see [\]AfterSave](https://github.com/the-carlisle-group/Acre-Desktop/wiki/Command-Reference/#aftersave)
