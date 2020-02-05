@@ -107,21 +107,21 @@ In the latter case if the `-when` modifier is given a [date-time](#date-time) th
 
 `]PurgeHistory (projectspace|item)`
 
-Purge change history for a project or an item. Only existing _change_ or _delete_ files are removed - for the entire project or the named item. Change files will continue to be created or incremented. To stop the creation of history set the configuration parameter: `Keephistory←Off`
+Purge change history for a project or an item. Only existing _change_ or _delete_ files are removed - for the entire project or the named item. Change files will continue to be created or incremented. To stop the creation of history set the configuration parameter: `Keephistory←'Off'`
 * NB. `]acre.PurgeHistory` is disabled if `KeepHistory←'Off'`
 
 ## Undo
 
 `]Acre.Undo item`
 
-Undo most recent change to an item. Subject to local change history.
+Undo the most recent change to an item in a tracked project.
 * NB. `]acre.Undo` is disabled if `KeepHistory←'Off'`
 
 ## Redo
 
 `]Acre.Redo item`
 
-Redo the most recent undo.
+Redo the most recently undone change to an item in a tracked project.
 * NB. `]acre.Redo` is disabled if `KeepHistory←'Off'`
 
 ## Erase
