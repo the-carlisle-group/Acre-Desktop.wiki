@@ -4,6 +4,8 @@ All of the following commands are mirrored in a set of functions (_API_) in `⎕
       ⎕SE.acre.Command 'arg1' 'arg2' ('flag' 1) ('opt1' 'val1')
 ```
 For commands and functions that expect _names_ as argument, fully qualified (starting with **_'#.'_**) are best supplied but if the command or function is called from elsewhere than the root (**_#_**) then acre will prefix that location to any name starting otherwise than **_'#.'_**.
+
+Commands and functions both issue messages to a session log - and a log file if extant. (see [Log](#log)). Commands only may cause some more urgent messages to be displayed also in the Dyalog session.
 * [AfterSave](#aftersave)
 * [CaseCode](#casecode)          
 * [Changefile](#changefile)
