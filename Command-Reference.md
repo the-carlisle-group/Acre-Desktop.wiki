@@ -3,6 +3,11 @@ All of the following commands are mirrored in a set of functions (_API_) in `⎕
       ]acre.Command arg1 arg2 -flag -opt1=val1
       ⎕SE.acre.Command 'arg1' 'arg2' ('flag' 1) ('opt1' 'val1')
 ```
+If no arguments are provided but only a single option or flag, as with the **_-all_** flag where arguments are redundant, when the _function_ is called the option must be enclosed so as to be provided to the framework as a single entity:
+```
+      ]acre.Refresh -all
+      ⎕SE.acre.Refresh ⊂'all' 1
+```
 For commands and functions that expect _names_ as argument, fully qualified (starting with **_'#.'_**) are best supplied but if the command or function is called from elsewhere than the root (**_#_**) then acre will prefix that location to any name starting otherwise than **_'#.'_**.
 
 Commands and functions both issue messages to a session log - and a log file if extant. (see [Log](#log)). Commands only may cause some more urgent messages to be displayed also in the Dyalog session.
@@ -10,8 +15,7 @@ Commands and functions both issue messages to a session log - and a log file if 
 * [CaseCode](#casecode)          
 * [Changefile](#changefile)
 * [Changes](#changes)
-* [CloseProject](#closeproject)                
-* [Config](#config)              
+* [CloseProject](#closeproject)                          
 * [CreateProject](#createproject)
 * [Deletefile](#deletefile)
 * [EditArray](#editarray)        
@@ -231,14 +235,6 @@ The session-log keeps only the most recent 1000 rows when new rows are added.
 The project in `projectspace` is closed in the sense that acre stops tracking it. The project space is untouched and all of the code remains in place. The result is the number of projects still open (tracked).
 * NB. although they _may_ be the same, the argument to `CloseProject` is the project space path while that of `OpenProject` is the project folder path.
 * flag `-all` for the command, `('all' 1)` for the function, closes all open projects.
-
-## Config
-
-`]acre.Config projectspace [-all]`
-
-A clone of the namespace representing the project's configurartion file is returned. At the time of writing a similar clone is created in the project space under the name "_project_**AcreConfig**" on opening the project.
-
-* flag `-all` for the command, `('all' 1)` for the function, returns a list of spaces one for each open project.
 
 ## CaseCode
 
