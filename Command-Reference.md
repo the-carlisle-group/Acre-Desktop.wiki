@@ -40,9 +40,9 @@ Commands and functions both issue messages to a session log - and a log file if 
 ## AfterSave
 `]Acre.AfterSave [string]`
 
-Set or query `aftersave` setting; the name of the function which, if `3=#.⎕NC`, will run after _acre_ has saved an edited item to file.
+Set or query `aftersave` _session_ parameter; the name of the function which, if `3=#.⎕NC`, will run after _acre_ has saved an edited item to file.
 
-The `aftersave` setting set by this command is global for all projects opened subsequently that do _not_ specify it for themselves using the optional homonymous `AfterSave` configuration parameter. It does not affect projects that were already open. 
+The setting is global for all projects opened subsequently that do _not_ specify it for themselves using the optional homonymous `AfterSave` configuration parameter. It does not affect projects that were already open. 
 * If _string_ is missing or empty return the current setting.
 * If _string_ is a name (`0≤⎕nc`) then replace _and return_ the previous value.
 * Otherwise set the value to null and return the previous value.
