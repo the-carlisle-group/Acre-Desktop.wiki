@@ -55,20 +55,21 @@ The named function must conform as follows:
 ## CreateProject
 `]Acre.CreateProject projectfolder projectspace [-casecode] [-keephistory] [-variables]`
 
-Create a new project *projectfolder* with source code in *projectspace*.
+Create a new project *projectfolder* with source code in space-tree *projectspace*.
 
 The three modifiers `-casecode`, `-keephistory` and `-variables` all default to 'Off'.
 * If `-casecode` is 'On', item file names will be written with `case codes.`
 * If `-keephistory` is 'On', changes to items will be written additionally to _changefiles_ which are then subject to additionally activated commands `]Changes`, `]PurgeHistory`, `]Redo`, `]Restore` and `]Undo.`
-* If `-variables` is 'On', any variables existing in the project-space will be included in the source.
-* The three modifiers and their values will be preserved as the homonymous configuration parameters `CaseCode`, `KeepHistory` and `Variables`.
+* If `-variables` is 'On', any variables existing in the project-space will be included in the source _and not otherwise_.
+* If `-variables` is _not_ 'On', they will _not_ be saved with the project.
+* Two of the modifiers - `casecode` and `-keephistory` - with their values will be preserved as the homonymous configuration parameters `CaseCode` and `KeepHistory`.
  
 The project folder must not exist. If you want to override an existing project folder, you must first delete it in the operating system. 
 
 The minimum requirement for a folder to be considered a project folder is the existence of a sub folder named *APLSource* or a text file named acre.config. It is thus very easy to create a project by hand in the operating system.
 
 Unless they already contain an item called `quadVars` a scripted namespace will be created with that name in the project space and all subspaces that differ from their parents in the values of the system variables `⎕IO` `⎕ML` and `⎕WX`. The script will reset those vars to their original values whenever the project is opened. The script may be amended, cloned or deleted. Cloning it into sub-spaces will easily allow the controlling of the environment further down the space-tree.
-* NB. If you are creating a project from an existing code-base that contains necessary global variables it is important to specify `-variables=On` otherwise they will _not_ be saved with the project. Variables created subsequently will be saved automatically unless the configuration parameter is changed to  `Variables←'Off'`.
+* NB. Acre automatically saves defined operations (fns & ops) and scripts (spaces, classes & interfaces) when created or changed in the editor but variables created after the project exists will need to be saved with [SetChanged](#setchanged) after which changes to them will be saved from the editor.
 ## OpenProject
 `]Acre.OpenProject projectfolder [projectspace] [-track] [-dependencies]`
 
