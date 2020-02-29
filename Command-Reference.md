@@ -162,7 +162,7 @@ As most projects are probably well within the limits of a machine's cache, re-op
 
 Acre automatically saves members of tracked projects when they are changed in the editor. But items changed in any other way or copied into the project from elsewhere are unknown to acre. Members of tracked projects named in the argument of `SetChanged` are treated similarly being saved to the source folder and if `KeepHistory` is `On` added also to change files.
 
-To save all members of a namespace, name the space as the only argument and add the `-recursive` flag. All appropriate members of the space and its sub-tree will be saved.
+To save all members of a namespace, name the space as the only argument and add the `-recursive` flag. All appropriate members of the space and its sub-tree will be saved. That **_includes variables_** because it is assumed that with syntax you really want to save all stuff in the namespace and, in the event the `-recursive` flag is set, all sub namespaces. If you have variables but don't want them saved and tracked then delete them from the workspace before issuing the `SetChanged` command.
 
 `SetChanged` is one of the two ways (the other being [`EditArray`](#editarray)) to circumvent the bar on storing _variables_ in a project when its **Variables** configuration parameter is "Off". Once saved further edit changes will continue to be saved.
 
