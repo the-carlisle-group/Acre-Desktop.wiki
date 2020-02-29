@@ -77,7 +77,7 @@ Open *projectfolder* into the *projectspace*, if provided, else into the project
 
 The two modifiers `-track` and `-dependencies` both default to 'On'.
 * If `-track` is 'On', the project will be recognised by Acre-Desktop commands by its project space and editor changes to items within the project will be saved. If 'Off', the project will be forgotten as soon as opened.
-* If `-dependencies` is 'On', projects specified in the configuration parameter `Open←` will be opened before the project that specifies them. If 'Off', the `Open←` parameter will be ignored.
+* If `-dependencies` is 'On', projects specified in the configuration parameter `Dependencies←` will be opened before the project that specifies them. If 'Off', the `Dependencies←` parameter will be ignored.
 
 If the target projectspace already exists, it is completely overwritten (replaced).
 
