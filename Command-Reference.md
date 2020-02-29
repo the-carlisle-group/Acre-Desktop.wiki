@@ -164,7 +164,7 @@ Acre automatically saves members of tracked projects when they are changed in th
 
 To save all members of a namespace, name the space as the only argument and add the `-recursive` flag. All appropriate members of the space and its sub-tree will be saved. That **_includes variables_** because it is assumed that with syntax you really want to save all stuff in the namespace and, in the event the `-recursive` flag is set, all sub namespaces. If you have variables but don't want them saved and tracked then delete them from the workspace before issuing the `SetChanged` command.
 
-`SetChanged` is one of the two ways (the other being [`EditArray`](#editarray)) to circumvent the bar on storing _variables_ in a project when its **Variables** configuration parameter is "Off". Once saved further edit changes will continue to be saved.
+* `SetChanged` is one of the two ways (the other being [`EditArray`](#editarray)) to save a newly created variable. Once saved further edit changes will continue to be saved.
 
 ## ToAPLAN
 `]acre.ToAPLAN name|"expression"`
@@ -206,7 +206,7 @@ Escape sequences may be present in or added to the source file or edit array tha
 │   \r   │ return         │
 └────────┴────────────────┘
 ```
-* `EditArray` is one of the two ways (the other being [`SetChanged`](#setchanged)) to circumvent the bar on storing _variables_ in a project when its **Variables** configuration parameter is "Off". Once saved further edit changes will continue to be saved.
+* `EditArray` is one of the two ways (the other being [`SetChanged`](#setchanged)) to save a newly created variable. Once saved further edit changes will continue to be saved.
 * An _APLAN_ encoded array may be changed in such a way that it qualifies subsequently as a character string, matrix or list. In this case it will be saved as that different type, its file being renamed accordingly.
 * If invalid _APLAN_ is entered a DOMAIN, SYNTAX or VALUE ERROR may be generated.
 
