@@ -8,8 +8,5 @@
   * [Local Change History](Local-Change-History)
   * [Quick Reference](Quick-Reference)
   * [GitHub and Acre Desktop](GitHub-and-Acre-Desktop)
-* Misc
-  * [Advanced features](Advanced-features)
-  * [Session Options](Session-Options)
 * [Command Reference](Command-Reference)
 * [Test cases](Test-cases)
