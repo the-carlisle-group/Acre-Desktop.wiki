@@ -1,4 +1,4 @@
-All of the following commands are mirrored in a set of functions (_API_) in `⎕SE.acre` that require the same data and return identical results. The format of the arguments and options necessarily differs between the user-commands and the API-functions as those of the former always comprise a character string while those of the latter are expected to form a list of the separate "arguments" (items) and option name-value pairs. For illustration the following two statements would be equivalent.
+All of the following commands are mirrored in a set of functions (_API_) in `⎕SE.acre` that require the same data and return identical results. The format of the arguments and options necessarily differs between the user-commands and the API-functions as those of the former always comprise a character string while those of the latter are expected to form a list of the separate "arguments" (items) and optional name-value pairs. For illustration the following two statements would be equivalent.
 ```
       ]acre.Command arg1 arg2 -flag -opt1=val1
       ⎕SE.acre.Command 'arg1' 'arg2' ('flag' 1) ('opt1' 'val1')
