@@ -24,14 +24,19 @@ Each one of these item types, with the exception of array, is stored in a text f
 Arrays are a special case. Acre Desktop introduces 
 APLAN ([APL Array Notation](https://github.com/the-carlisle-group/Acre-Desktop/wiki/APL-Array-Notation)) to define arrays in code, similar to JSON. Such items are stored with the extension `.apla`. The APL programmer is free to remain blissfully unaware of APLAN, and let ACRE Desktop read and write arrays.
 
-In addition, Acre Desktop defines three additional extensions for commonly occurring array types:
+In addition, Acre Desktop defines three additional extensions for commonly occurring array types -
 
 * charlist - for a vector of simple character vectors
 * charmat - for a simple character matrix
 * charstring - for a simple character string
 
-No notation or special syntax is used for these. These are just text files where where each line
-represents either an item in a vector, a row in a matrix or a substring separated by lineends (U+000D).
+No notation or special syntax is used for these. These are just text files where where each line represents either an item in a vector, a row in a matrix or a substring separated by lineends (U+000D). If on creating a project with variables or on adding a new variable to an existing project a variable conforms to one of these types, acre will designate it as such and give it the requisite extension. Otherwise it will be formatted with APLAN by default.
+
+\- and one for very large arrays that would take an excessively long time to evaluate from APLAN:
+
+* binary - for very large read-only arrays 
+
+This can only be created from an existing array at the same time as a new project is created that contains it. It requires the `-variables` option with the value `Binary`.
 
 ## Resolving Inconsistent Extension and Content
 Acre Desktop will attempt to fix the item in the file according to the extension. 
@@ -44,7 +49,8 @@ This is true for operators masquerading as functions (and vice versa), and class
 
 File extension | ⎕NC | APL type 
 -------------- | --- | --------
-.apla | 2.1 | numeric, mixed and nested arrays, scalars and character arrays of more than 2 dimensions.
+.apla | 2.1 | numeric, mixed and nested arrays, scalars and character arrays of more than 2 dimensions
+.binary | 2.1 | large read-only arrays
 .charstring | 2.1 | simple character string optionally with CR (U+000D) separators
 .charmat | 2.1 | simple 2-D character matrix
 .charlist | 2.1 | depth-2 list of character strings
