@@ -36,7 +36,7 @@ No notation or special syntax is used for these. These are just text files where
 
 * binary - for very large read-only arrays 
 
-This can only be created from an existing array at the same time as a new project is created that contains it. It requires the `-variables` option with the value `Binary`.
+This can only be created from an existing array at the same time as a new project is created that contains it; and in that case all existing arrays are stored in that way. It requires the `-variables` option with the value `Binary`.
 
 ## Resolving Inconsistent Extension and Content
 Acre Desktop will attempt to fix the item in the file according to the extension. 
