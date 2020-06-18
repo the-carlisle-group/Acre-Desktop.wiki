@@ -60,11 +60,11 @@ Create a new project *projectfolder* with source code in space-tree *projectspac
 The three modifiers `-casecode`, `-keephistory` and `-variables` all default to 'Off'.
 * If `-casecode` is 'On', item file names will be written with `case codes.`
 * If `-keephistory` is 'On', changes to items will be written additionally to _changefiles_ which are then subject to additionally activated commands `]Changes`, `]PurgeHistory`, `]Redo`, `]Restore` and `]Undo.`
-* If `-variables` is 'On', any variables existing in the project-space will be included in the source _and not otherwise_.
-* If `-variables` is _not_ 'On', they will _not_ be saved with the project.
+* If `-variables` is 'On' or 'Binary', any variables existing in the project-space will be included in the source _and not otherwise_.
+* If `-variables` is 'On', they will be stored encoded in APLAN with the extension '.apla'. If `-variables` is 'Binary' they will be stored unencoded each in its own component file with the extension '.binary'.
 * Two of the modifiers - `casecode` and `-keephistory` - with their values will be preserved as the homonymous configuration parameters `CaseCode` and `KeepHistory`.
  
-The project folder must not exist. If you want to override an existing project folder, you must first delete it in the operating system. 
+The project folder must not exist. If you want to override an existing project folder, you must either first delete it in the operating system or, if it contains required resources, create the project in a new folder and move the contents to the old, deleting the new.
 
 The minimum requirement for a folder to be considered a project folder is the existence of a sub folder named *APLSource* or a text file named acre.config. It is thus very easy to create a project by hand in the operating system.
 
