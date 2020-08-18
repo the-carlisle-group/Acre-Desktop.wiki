@@ -12,6 +12,7 @@ For commands and functions that expect _names_ as argument, fully qualified (sta
 
 Commands and functions both issue messages to a session log - and a log file if extant. (see [Log](#log)). Commands only may cause some more urgent messages to be displayed also in the Dyalog session.
 * [AfterSave](#aftersave)
+* [BeforeFix](#beforefix)
 * [CaseCode](#casecode)          
 * [Changefile](#changefile)
 * [Changes](#changes)
@@ -52,6 +53,23 @@ The named function must conform as follows:
 * its left argument will be a clone of the internal namespace representing the config file associated with the tracked project to which the item belongs; this is provided in case the exit function requires reserved or non-reserved values from the config file.
 * its right argument will be the two-item list **(**_edited item path.name_**)(**_source file path/name_**)** which will already have been saved.
 * its result should be a [charString, charMat or charList](https://github.com/the-carlisle-group/Acre-Desktop/wiki/Item-types-and-File-types) which will be used, if non-empty, as one or more log messages. Prefixing one or more of them with a "⎕" character will force them all also to the session.
+
+## BeforeFix
+`]Acre.BeforeFix [string]`
+
+Set or query `beforefix` _session_ parameter; the name of the function which, if `3=#.⎕NC`, will run before _Dyalog_ has fixed an edited item.
+
+The setting is global for all projects opened subsequently that do _not_ specify it for themselves using the optional homonymous `BeforeFix` configuration parameter. It does not affect projects that were already open. 
+* If _string_ is missing or empty return the current setting.
+* If _string_ is a name (`0≤⎕nc`) then replace _and return_ the previous value.
+* Otherwise set the value to null and return the previous value.
+
+The named function must conform as follows:
+* it must be dyadic or ambivalent - it must accept a left argument - and _must return a result_. 
+* its left argument will be a clone of the internal namespace representing the config file associated with the tracked project to which the item belongs; this is provided in case the exit function requires reserved or non-reserved values from the config file.
+* its right argument will be the three-item list **(**_edited item path.name_**)(**_source file path/name_**)(**_edited_value_**)** which _not_ already have been fixed.
+* its result should be a [charString, charMat or charList](https://github.com/the-carlisle-group/Acre-Desktop/wiki/Item-types-and-File-types) which will be used, if non-empty, as one or more log messages. Prefixing one or more of them with a "⎕" character will force them all also to the session.
+
 ## CreateProject
 `]Acre.CreateProject projectfolder projectspace [-casecode] [-keephistory] [-variables]`
 
